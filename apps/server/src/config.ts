@@ -26,10 +26,10 @@ export const config = {
   webDist: resolve(repoRoot, "apps/web/dist"),
   fixturesDir: resolve(repoRoot, "fixtures"),
   artifactsDir: resolve(repoRoot, "artifacts"),
-  port: Number(process.env.LUBAN_PORT ?? 4310),
+  port: Number(process.env.LUBAN_PORT ?? 4390),
   host: process.env.LUBAN_HOST ?? "127.0.0.1",
   piBin: process.env.LUBAN_PI_BIN ?? "pi",
-  piProvider: process.env.LUBAN_PI_PROVIDER ?? "cc-switch-deep-seek",
+  piProvider: process.env.LUBAN_PI_PROVIDER ?? "deepseek",
   piModel: process.env.LUBAN_PI_MODEL ?? "deepseek-flash",
   piExtension:
     process.env.LUBAN_PI_EXTENSION ??
