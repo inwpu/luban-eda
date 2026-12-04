@@ -123,7 +123,10 @@ export default function App() {
     if (!res.ok) return;
     const data = (await res.json()) as Run[];
     setRuns(data);
-    if (!selectedRef.current && data[0]) setSelectedId(data[0].id);
+    if (!selectedRef.current && data[0]) {
+      setSelectedId(data[0].id);
+      setSelectedCaseId(data[0].caseId);
+    }
   }, []);
 
   const refreshCases = useCallback(async () => {
