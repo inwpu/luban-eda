@@ -1,0 +1,30 @@
+{
+  "change_id": "OFFICIAL-READONLY-001",
+  "base_project": "fixtures/case-official/官方示例_波形产生与变换.eprj2",
+  "request": {
+    "type": "custom",
+    "description": "只读巡检官方示例：读取 33 个器件 / 16 个网络，导出网表与 BOM，运行 DRC；不写入工程"
+  },
+  "locked": {
+    "nets": [],
+    "components": []
+  },
+  "constraints": {},
+  "allowed_changes": [
+    {
+      "op": "update_attribute",
+      "targets": [],
+      "reason": "只读巡检；不允许写入工程。真实改版时在此列出允许变更"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "report_only",
+    "drc": "report_only",
+    "locked_unchanged": "strict",
+    "netlist_diff": "report_only",
+    "bom_delta": "report_only",
+    "datasheet_invariants": "skip",
+    "evidence_hash": "required"
+  }
+}

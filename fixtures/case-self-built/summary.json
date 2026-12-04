@@ -112,5 +112,16 @@
       "status": "skipped",
       "detail": "read-only; no write approval required"
     }
-  ]
+  ],
+  "locked": {
+    "nets": [
+      "VCC",
+      "LED_A",
+      "GND"
+    ],
+    "components": [
+      "R1",
+      "D1"
+    ]
+  }
 }

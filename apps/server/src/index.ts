@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { config } from "./config.ts";
 import { EventBus } from "./events.ts";
 import { ModelConfigStore } from "./model-config.ts";
+import { collectHealth } from "./health.ts";
 import { RunManager } from "./runner.ts";
 import { Store } from "./store.ts";
 
@@ -72,12 +73,13 @@ async function caseList(): Promise<
         summary = undefined;
       }
       const drc = (summary?.drc ?? {}) as { error?: number; warning?: number };
-      let hasPreview = false;
-      try {
-        hasPreview = (await stat(join(dir, "preview.png"))).isFile();
-      } catch {
-        hasPreview = false;
-      }
+      const has = async (name: string) => {
+        try {
+          return (await stat(join(dir, name))).isFile();
+        } catch {
+          return false;
+        }
+      };
       result.push({
         id,
         title: String(summary?.title ?? id),
@@ -85,7 +87,11 @@ async function caseList(): Promise<
         netCount: Number(summary?.netCount ?? 0),
         drcError: Number(drc.error ?? 0),
         drcWarning: Number(drc.warning ?? 0),
-        hasPreview
+        hasPreview: await has("preview.png"),
+        hasBom: await has("bom.xlsx"),
+        hasNetlist: await has("netlist.json"),
+        hasDrc: await has("drc.json"),
+        hasContract: await has("contract.json")
       });
     }
     return result.sort((a, b) => a.id.localeCompare(b.id));
@@ -110,6 +116,39 @@ app.get("/api/config", async () => ({
 }));
 
 app.get("/api/cases", async () => caseList());
+
+app.get("/api/stats", async () => {
+  const runs = store.listRuns(500);
+  const cases = await caseList();
+  const passed = runs.filter((run) => run.status === "passed").length;
+  const failed = runs.filter((run) => run.status === "failed").length;
+  const aborted = runs.filter((run) => run.status === "aborted").length;
+  const running = runs.filter((run) => ["running", "queued", "waiting_approval"].includes(run.status)).length;
+  const durations = runs
+    .filter((run) => run.finishedAt)
+    .map((run) => new Date(run.finishedAt as string).getTime() - new Date(run.startedAt).getTime())
+    .filter((ms) => Number.isFinite(ms) && ms >= 0);
+  const byModel = new Map<string, number>();
+  for (const run of runs) byModel.set(run.model, (byModel.get(run.model) ?? 0) + 1);
+  return {
+    totalRuns: runs.length,
+    passed,
+    failed,
+    aborted,
+    running,
+    liveRuns: runs.filter((run) => run.mode === "live").length,
+    mockRuns: runs.filter((run) => run.mode === "mock").length,
+    passRate: passed + failed > 0 ? passed / (passed + failed) : 0,
+    avgDurationMs: durations.length
+      ? Math.round(durations.reduce((sum, value) => sum + value, 0) / durations.length)
+      : 0,
+    caseCount: cases.length,
+    models: [...byModel.entries()].map(([model, count]) => ({ model, count })).sort((a, b) => b.count - a.count),
+    recent: runs.slice(0, 8)
+  };
+});
+
+app.get("/api/doctor", async () => collectHealth());
 
 app.get<{ Params: { id: string } }>("/api/cases/:id/summary", async (request, reply) => {
   const id = safeCaseId(request.params.id);
@@ -152,6 +191,31 @@ app.get<{ Params: { id: string } }>("/api/cases/:id/netlist", async (request, re
     return reply.type("application/json").send(data);
   } catch {
     return reply.code(404).send({ error: "netlist not found" });
+  }
+});
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/contract", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
+  try {
+    const data = await readFile(join(config.fixturesDir, id, "contract.json"), "utf8");
+    return reply.type("application/json").send(data);
+  } catch {
+    return reply.code(404).send({ error: "contract not found" });
+  }
+});
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/bom", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
+  try {
+    const data = await readFile(join(config.fixturesDir, id, "bom.xlsx"));
+    return reply
+      .type("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+      .header("content-disposition", `attachment; filename="${id}-bom.xlsx"`)
+      .send(data);
+  } catch {
+    return reply.code(404).send({ error: "bom not found" });
   }
 });
 

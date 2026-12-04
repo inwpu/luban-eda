@@ -1,0 +1,30 @@
+{
+  "change_id": "SELF-BUILT-READONLY-001",
+  "base_project": "fixtures/case-self-built/project/LubanSelfBuilt3 1796354047240.eprj3",
+  "request": {
+    "type": "custom",
+    "description": "只读巡检 R1 + LED 电路：读取 VCC / LED_A / GND，导出网表与 BOM，运行 DRC；不写入工程"
+  },
+  "locked": {
+    "nets": ["VCC", "LED_A", "GND"],
+    "components": ["R1", "D1"]
+  },
+  "constraints": {},
+  "allowed_changes": [
+    {
+      "op": "update_attribute",
+      "targets": [],
+      "reason": "只读巡检；不允许写入工程。真实改版时在此列出允许变更"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "report_only",
+    "drc": "report_only",
+    "locked_unchanged": "strict",
+    "netlist_diff": "report_only",
+    "bom_delta": "report_only",
+    "datasheet_invariants": "skip",
+    "evidence_hash": "required"
+  }
+}
