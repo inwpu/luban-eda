@@ -112,7 +112,8 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | Commit | 内容 |
 | --- | --- |
 | `fc40b4a` | 真实 ECO：AHT20 + MOSFET 输出，32 器件 / 18 网络 |
-| 待提交 | PCB 板框/布局/布线/DRC/Gerber + Web PCB 页 |
+| `e64fce1` | PCB：板框/布局/290 走线/23 过孔/DRC 0/Gerber + Web PCB 页 |
+| `8c56f0d` | 引脚级 ECO 验证 + 6 个故障注入单测（13/13） |
 | `bfdaaf7` | 自建板上调为 25 器件 USB-C STM32 节点 |
 | `6e92380` | Web 重构为六页面控制台 |
 | `d4a2792` | 统计 / 健康检查 / 案例产物接口 |
