@@ -80,5 +80,37 @@
         ]
       }
     ]
-  }
+  },
+  "verification": [
+    {
+      "level": "V0",
+      "status": "passed",
+      "detail": "source records validated"
+    },
+    {
+      "level": "V1",
+      "status": "passed",
+      "detail": "ERC/DRC 0 error / 2 warning (non-fatal)"
+    },
+    {
+      "level": "V2",
+      "status": "skipped",
+      "detail": "read-only inspection; no change applied"
+    },
+    {
+      "level": "V3",
+      "status": "skipped",
+      "detail": "no change applied"
+    },
+    {
+      "level": "V4",
+      "status": "skipped",
+      "detail": "optional SPICE"
+    },
+    {
+      "level": "V5",
+      "status": "skipped",
+      "detail": "read-only; no write approval required"
+    }
+  ]
 }
