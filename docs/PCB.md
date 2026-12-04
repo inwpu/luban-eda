@@ -54,3 +54,26 @@
 
 > 说明：PCB 布局目前是自动布局基线；原理图、网表、BOM、ECO 验证已经完整，
 > 布局美观度/电源完整性/EMC 属于后续人工优化项。
+
+## 从零建板：OpenWrt MT7688 五口路由开发板
+
+`case-router` 是智能体从空工程构建的完整板卡，不是改版：
+
+| 项 | 结果 |
+| --- | --- |
+| 板框 | 160 × 100 mm，2 层 |
+| 封装 | 39/39 从原理图导入 |
+| 走线 | 567 段 |
+| 过孔 | 63 个 |
+| DRC | 2 项（USB 连接器焊盘与板框间距），其余 0 |
+| 制造文件 | Gerber / 坐标 / BOM / PDF |
+| 3D | 嘉立创 3D 预览截图；STEP 24.4MB（gzip 4.8MB）、OBJ 1.4MB |
+
+布局按功能分区：5 个 RJ45 一字排布在板边，主控居中，电源与接口分区。
+
+3D 预览通过 `pcb_Document.openPcb3DPreview` 打开，STEP 通过
+`pcb_ManufactureData.get3DFile('...','step',['Component Model'],'Outfit',true)`
+生成；STEP 超过 CLI 8MB 结果上限，改用
+`sys_FileSystem.saveFileToFileSystem` 直接写入客户端文档目录。
+
+产物位于 `fixtures/case-router/pcb/`，3D 截图见 `docs/demo-router-3d.png`。

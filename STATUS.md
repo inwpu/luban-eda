@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 工业输入 + 回滚 | ✅ 完成 | 案例 B/C、12–24V 工业输入、中断回滚 E 已完成 |
+| M2 案例 B/C + 工业输入 + 回滚 + 从零建板 | ✅ 完成 | 案例 B/C、工业输入、中断回滚；OpenWrt MT7688 五口路由板从零构建（39 器件/43 网络/PCB/3D） |
 | M3 多模型 + MCP | 🟡 部分完成 | MCP Server 已实现并实测；多模型矩阵待做 |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -114,7 +114,18 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 实测：客户端列出 6 个工具；打开工业输入工程返回 `Board2 / Schematic2 / PCB2`；导出 110,275 字节网表；引脚交换校验返回 2 处不匹配；
 - 宿主提供模型，鲁班只提供 EDA/验证工具，实现与 Claude Code / Codex / Trae 等生态的解耦接入。
 
-### 2.10 工程质量
+### 2.10 从零建板：OpenWrt MT7688 五口路由开发板
+
+- 输入：`designs/luban-router.json`（39 器件、43 网络、PCB 坐标）；
+- 智能体工具：`board_create_project` / `board_add_parts` / `board_label_nets` / `board_export_netlist` / `board_sync_pcb` / `board_route_pcb` / `board_export_pcb` / `board_3d_preview`；
+- 原理图：网络标签贴在引脚端点并朝器件外侧，避免相邻引脚误连；网表 39 器件 / 43 网络；
+- PCB：160×100mm、2 层，5×RJ45 一字排布，567 走线 / 63 过孔；
+- 3D：嘉立创 3D 预览截图 + STEP（24.4MB，gzip 后 4.8MB）+ OBJ；
+- 智能体真实运行：`run-1796373398575-c439421f` **passed**，网表校验 39/43，PCB 520 走线 / 48 过孔；
+- 智能体在校验中发现两处设计规格缺陷并报告：`SYS_LED` 漏连 `D2.1`、USB-A 焊盘越过板框；两项已修复并重建；
+- 结果：`fixtures/case-router/`。
+
+### 2.11 工程质量
 
 - `npm run typecheck` 通过；
 - `npm test` **17/17** 通过（含 ECO 验证器故障注入 6 项、回滚 4 项）；

@@ -164,6 +164,36 @@ Agent 在 6P 产品上执行：
 
 ![工业输入板 PCB](fixtures/case-industrial-node/pcb/preview.png)
 
+## 从零建板：OpenWrt MT7688 五口路由开发板
+
+前面的案例都是改版。这个案例让智能体**从空工程开始**，独立完成一块可运行 OpenWrt 的路由器开发板。
+
+智能体拿到的只有一份设计规格（`designs/luban-router.json`），没有任何现成工程：
+
+- 主控：MT7688 核心板 L107（LCC-61，内置 5 口 10/100 PHY、USB 2.0、2.4G WiFi、UART）；
+- 网络：5× RJ45（HR911105A 带变压器）、USB-A、UART/I2C 排针、复位/WPS 按键、电源/系统/5×链路 LED；
+- 电源：12V DC 输入 → 保险丝/TVS → LM2596 5V → AMS1117 3.3V；
+- 板卡：160×100mm、2 层。
+
+智能体通过 `board_*` 工具执行：
+
+1. `board_create_project` 创建工程与板子；
+2. `board_add_parts` 按立创料号放置 **39 个器件**；
+3. `board_label_nets` 为 **43 个网络**打标签（5 组以太网差分、USB、UART、I2C、电源）；
+4. `board_export_netlist` 导出并校验 39 器件 / 43 网络；
+5. `board_sync_pcb` 导入、按功能分区布局；
+6. `board_route_pcb` 自动布线：**567 走线 / 63 过孔**；
+7. `board_export_pcb` 导出 Gerber、坐标、BOM、PDF、STEP；
+8. `board_3d_preview` 打开嘉立创 3D 预览。
+
+结果工程见 `fixtures/case-router/`（含真实工程、网表、制造文件、OBJ 与 STEP）。
+
+![路由板 3D](docs/demo-router-3d.png)
+
+> 真实运行中，智能体在校验网表时发现设计规格漏连了系统 LED 的阳极
+> （`SYS_LED` 只有 `U1.39` 与 `R2.2`，缺 `D2.1`），并指出 USB 连接器焊盘越过板框。
+> 两项都已回写到设计规格与布局。这是“验证门控”在从零建板场景里的直接价值。
+
 ## 中断与回滚
 
 ECO 运行可以随时中止，服务端按以下顺序收尾：
@@ -351,6 +381,8 @@ Pi Extension: eda_* / eco_*
 | `apps/server` | Fastify + WebSocket + SQLite 事件库 |
 | `apps/web` | React 控制台（DAG / 事件 / 验证阶梯） |
 | `packages/contracts` | Zod schema：契约 / patch / 事件 |
+| `designs/` | 从零建板的设计规格（器件/网络/PCB 坐标） |
+| `apps/server/src/mcp.ts` | MCP Server（6 个工具） |
 | `packages/eda` | EDA CLI 封装 |
 | `packages/pi-luban` | Pi 扩展 + Skills + Prompts |
 | `fixtures` | 测试案例、真实网表/BOM/PNG/DRC、PCB/Gerber、契约 |
@@ -369,6 +401,7 @@ Pi Extension: eda_* / eco_*
 | `case-usbc-16p` | 自建基线 | USB-C 16P 全功能连接器版本（32 器件 / 18 网络） | 16P 基线，VBUS/GND/CC 连通 |
 | `case-connector-costdown` | Agent 真实 ECO 生成 | USB-C **16P → 6P** 电源专用连接器降本（32 器件 / 18 网络） | 非 Pin-to-Pin；引脚 -13；CC1/CC2 保持 5.1k；PCB 290 走线 / DRC 0 |
 | `case-industrial-node` | Agent 真实 ECO 生成 | **12–24V 工业输入**：端子 + 保险丝 + TVS + LM2596 5V Buck（40 器件 / 20 网络） | 0 意外网络；5V 反馈 10k/3.24k；保留 3.3V LDO 与全部负载；**120×80mm PCB 336 走线 / 20 过孔 / DRC 0** |
+| `case-router` | Agent 从零建板 | **OpenWrt MT7688 五口路由开发板**：39 器件 / 43 网络 / 160×100mm PCB | 5×RJ45、USB、UART/I2C、12V→5V→3.3V；567 走线 / 63 过孔；Gerber/BOM/PDF/OBJ/STEP；3D 预览 |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |

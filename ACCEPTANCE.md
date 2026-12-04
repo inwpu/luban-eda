@@ -38,6 +38,10 @@
 | 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹 | 工作区与历史扫描干净 | ✅ |
 | 14 | 文档完整 | 中文 README、安装/运行/预期结果、视频 | README + `docs/DEMO.md` | 🟡 视频待录 |
 | 15 | 赛事合规 | 新立项、真实连续 commit、话题标签 | 持续 commit（见 STATUS 关键提交表） | 🟡 视频待录 |
+| 16 | 从零建板 | 空工程 → 39 器件 / 43 网络 / PCB 布局布线 | `fixtures/case-router` + `designs/luban-router.json` | ✅ |
+| 16.1 | 路由板完整性 | MT7688 五口 PHY、USB、UART/I2C、12V→5V→3.3V 电源 | 网表 + `eco_verify` 等价检查 | ✅ |
+| 16.2 | 3D 模拟 | 嘉立创 3D 预览 + STEP/OBJ 导出 | `docs/demo-router-3d.png`、`pcb/board.step.gz`、`pcb/board.obj` | ✅ |
+| 16.3 | 布线质量 | 567 走线 / 63 过孔；DRC 仅板框-连接器 2 项告警 | `fixtures/case-router/pcb` | ✅ |
 
 ## 进度
 
