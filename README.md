@@ -124,6 +124,24 @@ Pi Extension: eda_* / eco_*
 - 预留 OpenAI-compatible 接口，可接 OpenAI / Anthropic / Gemini / Qwen / 本地 vLLM / Ollama；
 - 模型名、版本、参数、耗时、成本写入运行记录，便于横向复现。
 
+### 配置 DeepSeek provider
+
+Pi 的 provider 名称必须与 `pi --list-models` 输出一致。先确认：
+
+```bash
+pi --list-models | grep -i deepseek
+```
+
+然后在 `.env.local` 中设置：
+
+```bash
+LUBAN_PI_PROVIDER=<provider-name>
+LUBAN_PI_MODEL=<model-id>
+```
+
+如果使用 Pi 的自定义 provider，请确保 `~/.pi/agent/models.json` 中已配置
+`baseUrl`、`api`、`apiKey`。不要把 `models.json` 或真实 Key 提交到仓库。
+
 ## 安全与合规
 
 - API Key 只放在 `.env.local`，`.gitignore` 排除；
