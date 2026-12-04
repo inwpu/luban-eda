@@ -21,6 +21,8 @@
 7. 输出可复核的 **ECO 报告**与证据哈希；
 8. 失败自动回滚，关键写入需要人工批准。
 
+![Luban Web 控制台：真实原理图、器件/网络、DRC 与验证阶梯](docs/demo.png)
+
 ## 为什么不是换壳
 
 2026 年的板级 AI 工作（HWE-Bench、PCBSchemaGen、ChatSCH）主要解决“从零生成”；RTL 层的增量改版（IncreRTL、Spec-driven Hardware Evolution）已经有人做，但**板级 `.eprj3` 的增量改版 + 约束保持 + 可验证性仍是空白**。鲁班的切入点是：
