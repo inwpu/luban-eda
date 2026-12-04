@@ -8,6 +8,7 @@ export const ChangeOpSchema = z.enum([
   "remove_component",
   "add_wire",
   "remove_wire",
+  "connect_net",
   "rename_net",
   "add_net"
 ]);

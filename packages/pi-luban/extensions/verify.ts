@@ -11,6 +11,24 @@ export interface DrcItem {
   type?: string;
 }
 
+export interface ElectricalSpec {
+  /** Net name -> nominal voltage (V). */
+  rails?: Record<string, number>;
+  /** Feedback dividers: Vout = Vref * (1 + Rtop/Rbottom). */
+  dividers?: Array<{
+    name: string;
+    vref: number;
+    rTop: number;
+    rBottom: number;
+    expectedVout: number;
+    tolerancePct?: number;
+  }>;
+  /** Component voltage rating vs the rail it sits on. */
+  limits?: Array<{ designator: string; maxVoltage: number; net: string }>;
+  /** Nets that must have a resistor to the given rail. */
+  pullups?: Array<{ net: string; rail: string }>;
+}
+
 export interface VerifyInput {
   before: NetlistFile;
   after: NetlistFile;
@@ -20,6 +38,7 @@ export interface VerifyInput {
   allowedChangedNets: string[];
   lockedComponents: string[];
   expectedNetPins?: Record<string, string[]>;
+  electrical?: ElectricalSpec;
 }
 
 export interface VerifyCheck {
@@ -139,6 +158,63 @@ export function verifyEco(input: VerifyInput): VerifyResult {
       detail: `${componentCount} (expected ${input.expectedComponentCount})`
     }
   ];
+
+  const electrical = input.electrical;
+  if (electrical) {
+    const components = Object.values(input.after.components ?? {});
+    for (const divider of electrical.dividers ?? []) {
+      const vout = divider.vref * (1 + divider.rTop / divider.rBottom);
+      const tolerance = divider.tolerancePct ?? 5;
+      const errorPct =
+        divider.expectedVout === 0
+          ? 100
+          : (Math.abs(vout - divider.expectedVout) / divider.expectedVout) * 100;
+      checks.push({
+        level: "V3",
+        name: `divider: ${divider.name}`,
+        status: errorPct <= tolerance ? "passed" : "failed",
+        detail: `vout ${vout.toFixed(3)}V vs expected ${divider.expectedVout}V (${errorPct.toFixed(2)}%, tolerance ${tolerance}%)`
+      });
+    }
+    for (const limit of electrical.limits ?? []) {
+      const rail = electrical.rails?.[limit.net];
+      const status =
+        rail === undefined
+          ? "failed"
+          : rail <= limit.maxVoltage
+            ? "passed"
+            : "failed";
+      checks.push({
+        level: "V3",
+        name: `max voltage: ${limit.designator}`,
+        status,
+        detail:
+          rail === undefined
+            ? `rail ${limit.net} has no defined voltage`
+            : `${limit.net}=${rail}V vs ${limit.designator} max ${limit.maxVoltage}V`
+      });
+    }
+    for (const pullup of electrical.pullups ?? []) {
+      let found: string | undefined;
+      for (const component of components) {
+        const ref = String(component.props?.Designator ?? "");
+        if (!/^R/i.test(ref)) continue;
+        const nets = Object.values(component.pinInfoMap ?? {})
+          .map((pin) => String(pin.net ?? ""))
+          .filter(Boolean);
+        if (nets.includes(pullup.net) && nets.includes(pullup.rail)) {
+          found = ref;
+          break;
+        }
+      }
+      checks.push({
+        level: "V3",
+        name: `pull-up: ${pullup.net}`,
+        status: found ? "passed" : "failed",
+        detail: found ? `via ${found}` : `no resistor between ${pullup.net} and ${pullup.rail}`
+      });
+    }
+  }
 
   return {
     passed: checks.every((check) => check.status === "passed"),

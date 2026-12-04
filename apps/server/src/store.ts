@@ -3,6 +3,27 @@ import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import type { Run, RunEvent, RunStatus, EventType } from "@luban/contracts";
 
+export interface KnowledgeRecord {
+  id: string;
+  runId: string;
+  caseId: string;
+  op: string;
+  target: string;
+  before: string;
+  after: string;
+  net: string;
+  verified: boolean;
+  createdAt: string;
+}
+
+export interface KnowledgeFilter {
+  op?: string;
+  target?: string;
+  caseId?: string;
+  net?: string;
+  limit?: number;
+}
+
 export interface ArtifactRecord {
   id: string;
   runId: string;
@@ -54,6 +75,21 @@ export class Store {
         status TEXT NOT NULL,
         created_at TEXT NOT NULL
       );
+      CREATE TABLE IF NOT EXISTS knowledge (
+        id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL,
+        case_id TEXT NOT NULL,
+        op TEXT NOT NULL,
+        target TEXT NOT NULL,
+        before TEXT NOT NULL DEFAULT '',
+        after TEXT NOT NULL DEFAULT '',
+        net TEXT NOT NULL DEFAULT '',
+        verified INTEGER NOT NULL DEFAULT 0,
+        created_at TEXT NOT NULL,
+        UNIQUE(run_id, op, target, before, after)
+      );
+      CREATE INDEX IF NOT EXISTS idx_knowledge_op_target ON knowledge(op, target);
+      CREATE INDEX IF NOT EXISTS idx_knowledge_case ON knowledge(case_id);
     `);
   }
 
@@ -182,6 +218,65 @@ export class Store {
     this.db
       .prepare(`INSERT INTO approvals (id, run_id, status, created_at) VALUES (?, ?, ?, ?)`)
       .run(`${runId}-${Date.now()}`, runId, status, new Date().toISOString());
+  }
+
+  addKnowledge(record: KnowledgeRecord): void {
+    this.db
+      .prepare(
+        `INSERT OR IGNORE INTO knowledge (id, run_id, case_id, op, target, before, after, net, verified, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      )
+      .run(
+        record.id,
+        record.runId,
+        record.caseId,
+        record.op,
+        record.target,
+        record.before,
+        record.after,
+        record.net,
+        record.verified ? 1 : 0,
+        record.createdAt
+      );
+  }
+
+  listKnowledge(filter: KnowledgeFilter = {}): KnowledgeRecord[] {
+    const clauses: string[] = ["verified = 1"];
+    const params: Array<string | number> = [];
+    if (filter.op) {
+      clauses.push("op = ?");
+      params.push(filter.op);
+    }
+    if (filter.target) {
+      clauses.push("target = ?");
+      params.push(filter.target);
+    }
+    if (filter.caseId) {
+      clauses.push("case_id = ?");
+      params.push(filter.caseId);
+    }
+    if (filter.net) {
+      clauses.push("net = ?");
+      params.push(filter.net);
+    }
+    const limit = Math.min(Math.max(filter.limit ?? 20, 1), 200);
+    const rows = this.db
+      .prepare(
+        `SELECT * FROM knowledge WHERE ${clauses.join(" AND ")} ORDER BY created_at DESC LIMIT ${limit}`
+      )
+      .all(...params) as Array<Record<string, unknown>>;
+    return rows.map((row) => ({
+      id: String(row.id),
+      runId: String(row.run_id),
+      caseId: String(row.case_id),
+      op: String(row.op),
+      target: String(row.target),
+      before: String(row.before),
+      after: String(row.after),
+      net: String(row.net),
+      verified: Number(row.verified) === 1,
+      createdAt: String(row.created_at)
+    }));
   }
 
   close(): void {

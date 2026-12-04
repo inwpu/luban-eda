@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { Type } from "typebox";
 import type { ExtensionAPI, ToolResult } from "./types.ts";
-import { buildNetMap, verifyEco, type NetlistFile } from "./verify.ts";
+import { buildNetMap, verifyEco, type ElectricalSpec, type NetlistFile } from "./verify.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -451,6 +451,42 @@ return { netlist, bom, png, drc };
   });
 
   pi.registerTool({
+    name: "eco_reuse",
+    label: "Reuse verified patches",
+    description:
+      "Query the verified-patch reuse index before planning. Only patches from runs whose verification checks all passed are indexed; use them as precedent, never as proof.",
+    parameters: Type.Object({
+      op: Type.Optional(Type.String({ description: "add_component | remove_component | replace_component | connect_net" })),
+      target: Type.Optional(Type.String()),
+      net: Type.Optional(Type.String()),
+      caseId: Type.Optional(Type.String()),
+      limit: Type.Optional(Type.Number({ default: 10 }))
+    }),
+    async execute(_id, params) {
+      try {
+        const base = process.env.LUBAN_SERVER_URL ?? `http://127.0.0.1:${process.env.LUBAN_PORT ?? 4390}`;
+        const query = new URLSearchParams();
+        for (const key of ["op", "target", "net", "caseId", "limit"] as const) {
+          const value = params[key];
+          if (value !== undefined) query.set(key, String(value));
+        }
+        const response = await fetch(`${base}/api/knowledge?${query.toString()}`, {
+          signal: AbortSignal.timeout(10_000)
+        });
+        if (!response.ok) throw new Error(`${response.status} ${await response.text()}`);
+        const items = (await response.json()) as Array<Record<string, unknown>>;
+        return ok({ count: items.length, items }, { count: items.length });
+      } catch (error) {
+        return {
+          content: [{ type: "text", text: JSON.stringify({ error: String(error) }) }],
+          details: { ok: false },
+          isError: true
+        };
+      }
+    }
+  });
+
+  pi.registerTool({
     name: "eco_verify",
     label: "Verify ECO",
     description:
@@ -463,7 +499,10 @@ return { netlist, bom, png, drc };
       expectedNets: Type.Array(Type.String()),
       allowedChangedNets: Type.Array(Type.String()),
       lockedComponents: Type.Array(Type.String()),
-      expectedNetPins: Type.Optional(Type.Record(Type.String(), Type.Array(Type.String())))
+      expectedNetPins: Type.Optional(Type.Record(Type.String(), Type.Array(Type.String()))),
+      electrical: Type.Optional(
+        Type.Any({ description: "Electrical invariants: {rails, dividers, limits, pullups}" })
+      )
     }),
     async execute(_id, params) {
       const before = JSON.parse(await readFile(String(params.beforeNetlistPath), "utf8")) as NetlistFile;
@@ -479,7 +518,8 @@ return { netlist, bom, png, drc };
         expectedNets: params.expectedNets as string[],
         allowedChangedNets: params.allowedChangedNets as string[],
         lockedComponents: params.lockedComponents as string[],
-        expectedNetPins: params.expectedNetPins as Record<string, string[]> | undefined
+        expectedNetPins: params.expectedNetPins as Record<string, string[]> | undefined,
+        electrical: params.electrical as ElectricalSpec | undefined
       });
       return ok(result, { phase: "verify", passed: result.passed, checks: result.checks });
     }

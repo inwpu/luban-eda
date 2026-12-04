@@ -1,0 +1,47 @@
+{
+  "change_id": "ROUTER-BOARD-001",
+  "base_project": "fixtures/case-router/project/LubanRouter87253.eprj3",
+  "request": {
+    "type": "custom",
+    "description": "从空工程构建 OpenWrt MT7688 五口路由开发板：5×RJ45、USB、UART/I2C、12V→5V→3.3V 电源，160×100mm PCB"
+  },
+  "locked": {
+    "nets": [],
+    "components": []
+  },
+  "constraints": {
+    "board_mm": [
+      160,
+      100
+    ],
+    "soc": "MT7688",
+    "ethernet_ports": 5,
+    "input_v": 12,
+    "rails_v": [
+      5.0,
+      3.3
+    ]
+  },
+  "allowed_changes": [
+    {
+      "op": "add_component",
+      "targets": [],
+      "reason": "从零建板：允许放置设计规格中的全部器件"
+    },
+    {
+      "op": "add_wire",
+      "targets": [],
+      "reason": "从零建板：允许连接设计规格中的全部网络"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "zero_new_errors",
+    "drc": "report_only",
+    "locked_unchanged": "report_only",
+    "netlist_diff": "subset_of_allowed",
+    "bom_delta": "expected_within_tolerance",
+    "datasheet_invariants": "skip",
+    "evidence_hash": "required"
+  }
+}

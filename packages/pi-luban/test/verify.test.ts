@@ -100,3 +100,73 @@ test("fails on a DRC error", () => {
   assert.equal(result.passed, false);
   assert.ok(result.checks.some((check) => check.name === "ERC/DRC" && check.status === "failed"));
 });
+
+test("V3 divider check passes for a 10k/3.24k 5V feedback", () => {
+  const result = verifyEco({
+    ...baseInput,
+    electrical: {
+      dividers: [
+        { name: "buck 5V", vref: 1.23, rTop: 10_000, rBottom: 3240, expectedVout: 5.0, tolerancePct: 5 }
+      ]
+    }
+  });
+  assert.ok(result.checks.some((check) => check.name === "divider: buck 5V" && check.status === "passed"));
+});
+
+test("V3 divider check fails for a wrong feedback ratio", () => {
+  const result = verifyEco({
+    ...baseInput,
+    electrical: {
+      dividers: [
+        { name: "buck 5V", vref: 1.23, rTop: 10_000, rBottom: 4700, expectedVout: 5.0, tolerancePct: 5 }
+      ]
+    }
+  });
+  assert.equal(result.passed, false);
+  assert.ok(result.checks.some((check) => check.name === "divider: buck 5V" && check.status === "failed"));
+});
+
+test("V3 voltage rating fails when the rail exceeds the part rating", () => {
+  const result = verifyEco({
+    ...baseInput,
+    electrical: {
+      rails: { VIN_24V: 24 },
+      limits: [{ designator: "C10", maxVoltage: 16, net: "VIN_24V" }]
+    }
+  });
+  assert.equal(result.passed, false);
+  assert.ok(result.checks.some((check) => check.name === "max voltage: C10" && check.status === "failed"));
+});
+
+test("V3 voltage rating passes with headroom", () => {
+  const result = verifyEco({
+    ...baseInput,
+    electrical: {
+      rails: { VIN_24V: 24 },
+      limits: [{ designator: "C10", maxVoltage: 50, net: "VIN_24V" }]
+    }
+  });
+  assert.ok(result.checks.some((check) => check.name === "max voltage: C10" && check.status === "passed"));
+});
+
+test("V3 pull-up check fails when no resistor bridges the net and rail", () => {
+  const result = verifyEco({ ...baseInput, electrical: { pullups: [{ net: "I2C_SCL", rail: "3V3" }] } });
+  assert.ok(result.checks.some((check) => check.name === "pull-up: I2C_SCL" && check.status === "failed"));
+});
+
+test("V3 pull-up check passes when a resistor bridges the net and rail", () => {
+  const withPullup = netlist({
+    U2: { "42": "I2C_SCL", "43": "I2C_SDA", "16": "FAN_GATE" },
+    U4: { "3": "I2C_SCL", "4": "I2C_SDA" },
+    R9: { "1": "FAN_GATE", "2": "FAN_GATE" },
+    Q1: { "1": "FAN_GATE" },
+    R10: { "1": "I2C_SCL", "2": "3V3" }
+  });
+  const result = verifyEco({
+    ...baseInput,
+    after: withPullup,
+    expectedComponentCount: 5,
+    electrical: { pullups: [{ net: "I2C_SCL", rail: "3V3" }] }
+  });
+  assert.ok(result.checks.some((check) => check.name === "pull-up: I2C_SCL" && check.status === "passed"));
+});

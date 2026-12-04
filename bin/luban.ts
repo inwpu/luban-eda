@@ -1,11 +1,15 @@
 #!/usr/bin/env -S npx tsx
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { cp, readFile, writeFile, mkdir } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { ChangeContractSchema } from "@luban/contracts";
 import { LcedaCli } from "../packages/eda/src/index.ts";
+import { Store } from "../apps/server/src/store.ts";
+import { config } from "../apps/server/src/config.ts";
+import { verifyEco, type ElectricalSpec, type NetlistFile } from "../packages/pi-luban/extensions/verify.ts";
 
 const execFileAsync = promisify(execFile);
 const repoRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -183,6 +187,264 @@ async function run(args: string[]): Promise<number> {
   }
 }
 
+
+function argOf(args: string[], flag: string): string | undefined {
+  const index = args.indexOf(flag);
+  return index >= 0 ? args[index + 1] : undefined;
+}
+
+function fixtureDir(caseId: string): string {
+  return join(repoRoot, "fixtures", caseId);
+}
+
+async function readJson<T>(path: string): Promise<T> {
+  return JSON.parse(await readFile(path, "utf8")) as T;
+}
+
+function countNetlist(netlist: NetlistFile): { components: number; nets: number } {
+  const components = Object.keys(netlist.components ?? {}).length;
+  const nets = new Set<string>();
+  for (const component of Object.values(netlist.components ?? {})) {
+    for (const pin of Object.values(component.pinInfoMap ?? {})) {
+      if (pin.net) nets.add(pin.net);
+    }
+  }
+  return { components, nets: nets.size };
+}
+
+async function initCase(args: string[]): Promise<number> {
+  const caseId = argOf(args, "--case");
+  if (!caseId) {
+    console.error("usage: luban init --case <id> [--dest <dir>]");
+    return 2;
+  }
+  const source = fixtureDir(caseId);
+  if (!existsSync(source)) {
+    console.error(`fixture not found: ${source}`);
+    return 1;
+  }
+  const dest = argOf(args, "--dest") ?? join(repoRoot, "workspace", "cases", caseId);
+  await mkdir(dirname(dest), { recursive: true });
+  await cp(source, dest, { recursive: true });
+  console.log(`initialized ${caseId} -> ${dest}`);
+  return 0;
+}
+
+async function validateCase(args: string[]): Promise<number> {
+  const caseId = argOf(args, "--case");
+  if (!caseId) {
+    console.error("usage: luban validate --case <id>");
+    return 2;
+  }
+  const dir = fixtureDir(caseId);
+  const checks: Array<{ name: string; ok: boolean; detail: string }> = [];
+  const add = (name: string, ok: boolean, detail: string) => checks.push({ name, ok, detail });
+
+  const contractPath = join(dir, "contract.json");
+  let contract: unknown = undefined;
+  try {
+    contract = await readJson(contractPath);
+    const parsed = ChangeContractSchema.safeParse(contract);
+    add("contract", parsed.success, parsed.success ? "schema ok" : JSON.stringify(parsed.error.issues).slice(0, 200));
+  } catch (error) {
+    add("contract", false, String(error));
+  }
+
+  let netlist: NetlistFile | undefined;
+  try {
+    netlist = await readJson<NetlistFile>(join(dir, "netlist.json"));
+    const counts = countNetlist(netlist);
+    add("netlist", counts.components > 0 && counts.nets > 0, `${counts.components} components / ${counts.nets} nets`);
+    const summary = await readJson<{ componentCount?: number; netCount?: number }>(join(dir, "summary.json")).catch(() => undefined);
+    const summaryOk = !summary || (summary.componentCount === counts.components && summary.netCount === counts.nets);
+    add("summary", summaryOk, summary ? `${summary.componentCount}/${summary.netCount} vs netlist ${counts.components}/${counts.nets}` : "summary.json missing (allowed)");
+  } catch (error) {
+    add("netlist", false, String(error));
+  }
+
+  add("drc", existsSync(join(dir, "drc.json")), existsSync(join(dir, "drc.json")) ? "drc.json present" : "drc.json missing");
+  add("preview", existsSync(join(dir, "preview.png")), existsSync(join(dir, "preview.png")) ? "preview.png present" : "preview.png missing");
+
+  for (const check of checks) console.log(`${check.ok ? "✓" : "✗"} ${check.name.padEnd(10)} ${check.detail}`);
+  const failed = checks.filter((check) => !check.ok);
+  console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`);
+  return failed.length === 0 ? 0 : 1;
+}
+
+async function planCase(args: string[]): Promise<number> {
+  const caseId = argOf(args, "--case");
+  if (!caseId) {
+    console.error("usage: luban plan --case <id> [--json]");
+    return 2;
+  }
+  try {
+    const contract = ChangeContractSchema.parse(await readJson(join(fixtureDir(caseId), "contract.json")));
+    const plan = {
+      caseId,
+      changeId: (contract as { change_id?: string }).change_id,
+      request: contract.request,
+      locked: contract.locked,
+      allowedChanges: contract.allowed_changes,
+      verify: contract.verify,
+      plannedPatches: contract.allowed_changes.reduce((sum, change) => sum + Math.max(1, change.targets?.length ?? 0), 0),
+      dryRun: true
+    };
+    if (args.includes("--json")) {
+      console.log(JSON.stringify(plan, null, 2));
+    } else {
+      console.log(`case        ${caseId}`);
+      console.log(`change      ${plan.changeId ?? "(none)"}`);
+      console.log(`request     ${contract.request.type}: ${contract.request.description}`);
+      console.log(`locked      nets=${contract.locked.nets.length} components=${contract.locked.components.length}`);
+      for (const change of contract.allowed_changes) {
+        console.log(`allowed     ${change.op} targets=${change.targets?.join(",") || "(any)"} reason=${change.reason}`);
+      }
+      console.log(`patches     ${plan.plannedPatches} (dry-run, no project writes)`);
+    }
+    return 0;
+  } catch (error) {
+    console.error(String(error));
+    return 1;
+  }
+}
+
+async function verifyCase(args: string[]): Promise<number> {
+  const caseId = argOf(args, "--case");
+  const beforePath = argOf(args, "--before");
+  const afterPath = argOf(args, "--after") ?? (caseId ? join(fixtureDir(caseId), "netlist.json") : undefined);
+  if (!beforePath || !afterPath) {
+    console.error("usage: luban verify --before <netlist.json> [--after <netlist.json>] [--case <id>] [--allowed a,b] [--expected-count n]");
+    return 2;
+  }
+  try {
+    const before = await readJson<NetlistFile>(beforePath);
+    const after = await readJson<NetlistFile>(afterPath);
+    const contract = caseId
+      ? ChangeContractSchema.parse(await readJson(join(fixtureDir(caseId), "contract.json")))
+      : undefined;
+    const afterCounts = countNetlist(after);
+    const allowed = argOf(args, "--allowed");
+    const electricalPath = argOf(args, "--electrical");
+    const electrical = electricalPath
+      ? await readJson<ElectricalSpec>(electricalPath)
+      : undefined;
+    const result = verifyEco({
+      before,
+      after,
+      drc: [],
+      expectedComponentCount: Number(argOf(args, "--expected-count") ?? afterCounts.components),
+      expectedNets: contract?.locked.nets ?? [],
+      allowedChangedNets: allowed ? allowed.split(",").map((item) => item.trim()).filter(Boolean) : [],
+      lockedComponents: contract?.locked.components ?? [],
+      expectedNetPins: undefined,
+      electrical
+    });
+    console.log(JSON.stringify(result, null, 2));
+    return result.passed ? 0 : 1;
+  } catch (error) {
+    console.error(String(error));
+    return 1;
+  }
+}
+
+async function reportCase(args: string[]): Promise<number> {
+  const caseId = argOf(args, "--case");
+  const runId = argOf(args, "--run");
+  if (!caseId && !runId) {
+    console.error("usage: luban report --case <id> | --run <runId> [--out <file>]");
+    return 2;
+  }
+  const store = new Store(join(config.dataDir, "luban.sqlite"));
+  try {
+    const run = runId
+      ? store.getRun(runId)
+      : store.listRuns(200).find((item) => item.caseId === caseId);
+    if (!run) {
+      console.error("run not found");
+      return 1;
+    }
+    const events = store.getEvents(run.id);
+    const artifacts = store.listArtifacts(run.id);
+    const verification = events.filter((event) => event.type === "verification_result");
+    const patches = events.filter((event) => event.type === "patch_applied");
+    const errors = events.filter((event) => event.type === "error");
+    const lines = [
+      `# ECO Report — ${run.caseId}`,
+      "",
+      `- run: ${run.id}`,
+      `- mode: ${run.mode}`,
+      `- model: ${run.model}`,
+      `- status: ${run.status}${run.result ? ` (${run.result})` : ""}`,
+      `- started: ${run.startedAt}`,
+      `- finished: ${run.finishedAt ?? "-"}`,
+      "",
+      "## Verification",
+      ""
+    ];
+    if (verification.length === 0) lines.push("(no verification events)");
+    for (const event of verification) {
+      const payload = event.payload as Record<string, unknown>;
+      lines.push(`- ${payload.level ?? ""} ${payload.name ?? ""}: ${payload.status ?? ""} — ${payload.detail ?? ""}`);
+    }
+    lines.push("", "## Changes", "");
+    if (patches.length === 0) lines.push("(no patch events)");
+    for (const event of patches) {
+      const patch = (event.payload as { patch?: Record<string, unknown> }).patch ?? {};
+      lines.push(`- ${patch.op ?? "?"} ${patch.target ?? ""} — ${patch.reason ?? ""}`);
+    }
+    lines.push("", "## Artifacts", "");
+    if (artifacts.length === 0) lines.push("(no stored artifacts)");
+    for (const artifact of artifacts) {
+      lines.push(`- ${artifact.name}: ${artifact.path} sha256=${artifact.sha256.slice(0, 16)}…`);
+    }
+    if (errors.length) {
+      lines.push("", "## Errors", "");
+      for (const event of errors) lines.push(`- ${String((event.payload as { message?: string }).message ?? "")}`);
+    }
+    const out = argOf(args, "--out") ?? join(repoRoot, "artifacts", run.id, "REPORT.md");
+    await mkdir(dirname(out), { recursive: true });
+    await writeFile(out, lines.join("\n") + "\n");
+    console.log(`report written: ${out}`);
+    return 0;
+  } finally {
+    store.close();
+  }
+}
+
+async function testCases(args: string[]): Promise<number> {
+  if (!args.includes("--mock")) {
+    const { stdout } = await execFileAsync("npm", ["test"], { cwd: repoRoot, timeout: 180_000 });
+    console.log(stdout.trim());
+    return 0;
+  }
+  const cases = (argOf(args, "--cases") ?? "case-self-built,case-sensor-node,case-mcu-substitution")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  let failed = 0;
+  for (const caseId of cases) {
+    try {
+      const created = (await api("/api/runs", {
+        method: "POST",
+        body: JSON.stringify({ caseId, mode: "mock", autoApprove: true })
+      })) as { id: string };
+      let status = "queued";
+      for (let index = 0; index < 120; index++) {
+        const current = (await api(`/api/runs/${created.id}`)) as { status: string };
+        status = current.status;
+        if (["passed", "failed", "aborted"].includes(status)) break;
+        await new Promise((resolve) => setTimeout(resolve, 500));
+      }
+      console.log(`${status === "passed" ? "✓" : "✗"} ${caseId.padEnd(24)} ${status}`);
+      if (status !== "passed") failed++;
+    } catch (error) {
+      console.log(`✗ ${caseId.padEnd(24)} ${String(error)}`);
+      failed++;
+    }
+  }
+  return failed === 0 ? 0 : 1;
+}
+
 async function main(): Promise<void> {
   await loadEnv();
   const [command, ...args] = process.argv.slice(2);
@@ -206,18 +468,38 @@ async function main(): Promise<void> {
       return;
     }
     case "test":
-      console.log("Run: npm test");
+      process.exitCode = await testCases(args);
+      return;
+    case "init":
+      process.exitCode = await initCase(args);
+      return;
+    case "validate":
+      process.exitCode = await validateCase(args);
+      return;
+    case "plan":
+      process.exitCode = await planCase(args);
+      return;
+    case "verify":
+      process.exitCode = await verifyCase(args);
+      return;
+    case "report":
+      process.exitCode = await reportCase(args);
       return;
     default:
       console.log(`Luban EDA
 Usage:
   luban doctor             check node/pi/lceda/deepseek/workspace
   luban self-test          EDA headless open/invoke/close
+  luban init --case <id>   copy a fixture into workspace/cases
+  luban validate --case <id>  check contract/netlist/summary/drc consistency
+  luban plan --case <id>   dry-run: show contract, locks and allowed changes
+  luban verify --before <netlist> [--after <netlist>] [--case <id>]
+  luban report --case <id> | --run <runId>  write ECO report from the event store
   luban run --case <id>    run through the local server
   luban run --live         DeepSeek read-only smoke run
+  luban test [--mock]      unit tests, or mock main cases through the server
   luban ui                 instructions to start the web console
-  luban mcp                MCP server on stdio (list/verify/open/export/snapshot/rollback)
-  luban test               run unit tests`);
+  luban mcp                MCP server on stdio (list/verify/open/export/snapshot/rollback)`);
   }
 }
 

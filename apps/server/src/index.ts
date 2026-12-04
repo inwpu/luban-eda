@@ -322,6 +322,19 @@ app.get<{ Params: { id: string }; Querystring: { after?: string } }>(
   }
 );
 
+app.get<{
+  Querystring: { op?: string; target?: string; caseId?: string; net?: string; limit?: string };
+}>("/api/knowledge", async (request) => {
+  const limit = Number(request.query.limit ?? 20);
+  return store.listKnowledge({
+    op: request.query.op,
+    target: request.query.target,
+    caseId: request.query.caseId,
+    net: request.query.net,
+    limit: Number.isFinite(limit) ? limit : 20
+  });
+});
+
 app.get<{ Params: { id: string } }>("/api/runs/:id/artifacts", async (request) => {
   return store.listArtifacts(request.params.id);
 });

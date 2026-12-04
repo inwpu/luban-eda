@@ -225,6 +225,40 @@ export class RunManager {
       finishedAt: new Date().toISOString()
     });
     this.emit(runId, "run_finished", { result, reason: reason ?? "" });
+    if (result === "passed") this.indexVerifiedPatches(runId);
+  }
+
+  /**
+   * Only patches from a fully verified run enter the reuse index: every
+   * verification_result must have passed and at least one must exist.
+   */
+  private indexVerifiedPatches(runId: string): void {
+    const run = this.store.getRun(runId);
+    if (!run) return;
+    const events = this.store.getEvents(runId);
+    const checks = events.filter((event) => event.type === "verification_result");
+    if (checks.length === 0) return;
+    const allPassed = checks.every(
+      (event) => String((event.payload as { status?: string }).status ?? "") === "passed"
+    );
+    if (!allPassed) return;
+    for (const event of events) {
+      if (event.type !== "patch_applied") continue;
+      const patch = (event.payload as { patch?: Record<string, unknown> }).patch;
+      if (!patch) continue;
+      this.store.addKnowledge({
+        id: randomUUID(),
+        runId,
+        caseId: run.caseId,
+        op: String(patch.op ?? ""),
+        target: String(patch.target ?? ""),
+        before: String(patch.before ?? ""),
+        after: String(patch.after ?? ""),
+        net: String(patch.net ?? ""),
+        verified: true,
+        createdAt: new Date().toISOString()
+      });
+    }
   }
 
   private async loadContract(caseId: string): Promise<Record<string, unknown>> {
