@@ -125,7 +125,15 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 智能体在校验中发现两处设计规格缺陷并报告：`SYS_LED` 漏连 `D2.1`、USB-A 焊盘越过板框；两项已修复并重建；
 - 结果：`fixtures/case-router/`。
 
-### 2.11 智能体入口与记忆
+### 2.11 复杂载板压力验证（CM5）
+
+- 设计规格：`designs/cm5-carrier.json`（145 器件 / 151 网络 / 30 对差分 / 电源时序 / 12 类故障）；
+- 原理图：从零构建完成，网表 145 器件 / 151 网络，625 个网络标签 0 冲突；
+- 验证：12 类故障注入 12/12 拦截（差分极性/交换、MDI 线序、分压、耐压、上拉、时序、缺失网络、引脚不平衡、意外网络、器件数）；
+- PCB：160×100mm、4 层，145 封装导入，自动布局完成；布线进行中；
+- 文档：`docs/STRESS.md` / `docs/STRESS.json`。
+
+### 2.12 智能体入口与记忆
 
 - CLI：`init` / `validate` / `plan` / `verify`（支持 `--electrical`）/ `report` / `test --mock` / `bench`；
 - 评测：`packages/benchmark` 输出 `result.json` + JUnit，与 `tests/expected/<case>.json` 比对；
@@ -134,7 +142,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - V3 手册约束：分压比、器件耐压、上拉电阻可执行检查，错误分压/耐压被直接拦截；
 - 验证文档：`docs/VERIFICATION.md`。
 
-### 2.12 工程质量
+### 2.13 工程质量
 
 - `npm run typecheck` 通过；
 - `npm test` **28/28** 通过（故障注入 6 项、回滚 4 项、知识索引 4 项、V3 电气约束 6 项、benchmark 1 项）；

@@ -47,6 +47,8 @@
 | 19 | V3 电气约束 | 分压比 / 器件耐压 / 上拉电阻可执行检查 | `verify.ts` + 6 个单测 | ✅ |
 | 20 | 评测运行器 | result.json + JUnit，与 expected 比对 | `packages/benchmark` + `tests/expected/` | ✅ |
 | 21 | 运行对比 | 两次运行并排：状态/模型/耗时/验证/变更/产物/错误 | Web `/compare` + `docs/demo-compare.png` | ✅ |
+| 22 | 复杂载板 | 145 器件 / 151 网络 / 30 对差分从零构建 | `fixtures/case-cm5-carrier` + `designs/cm5-carrier.json` | ✅ |
+| 23 | 故障注入（复杂板） | 12 类故障全部拦截（差分/分压/耐压/时序/上拉/网络/器件数） | `docs/STRESS.md` | ✅ 12/12 |
 
 ## 进度
 

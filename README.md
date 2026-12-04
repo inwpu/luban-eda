@@ -194,6 +194,22 @@ Agent 在 6P 产品上执行：
 > （`SYS_LED` 只有 `U1.39` 与 `R2.2`，缺 `D2.1`），并指出 USB 连接器焊盘越过板框。
 > 两项都已回写到设计规格与布局。这是“验证门控”在从零建板场景里的直接价值。
 
+## 复杂载板压力验证：CM5 工业边缘网关
+
+从零构建的 145 器件载板（`designs/cm5-carrier.json`），接口取 2026 主流标准：USB3.0×2、PCIe 2.0 x1、2.5GbE、HDMI 2.0×2、MIPI DSI/CSI、CAN FD、RS-485、USB-C PD。
+
+- 原理图：145 器件 / 151 网络 / **30 对差分**（PCIe/USB3/HDMI/MIPI/MDI）；
+- 电源时序：5V → 3V3 → 1V8 → 0V9；PD、载板 EEPROM、RTC、风扇、监控；
+- 故障注入：差分极性、差分对交换、MDI 线序、分压、耐压、上拉、时序、缺失网络、引脚不平衡、意外网络、器件数等 **12 类，12/12 被拦截**；
+- 细节与修复记录见 [`docs/STRESS.md`](docs/STRESS.md)。
+
+| 检查 | 示例失败定位 |
+| --- | --- |
+| 差分极性 | `USB3_0_TX_N: expected [J2.40, J8.8], got [J2.42, J8.8]` |
+| 分压 | `divider: 3V3 buck — vout 2.502V vs expected 3.3V (24.18%)` |
+| 耐压 | `max voltage: C1 — 3V3=3.3V vs C1 max 1.6V` |
+| 时序 | `power: order — actual 5V -> 1V8 -> 3V3 vs expected 5V -> 3V3 -> 1V8` |
+
 ## 中断与回滚
 
 ECO 运行可以随时中止，服务端按以下顺序收尾：
