@@ -1,21 +1,98 @@
 import Fastify from "fastify";
 import websocket from "@fastify/websocket";
 import fastifyStatic from "@fastify/static";
+import cookie from "@fastify/cookie";
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { readFile, readdir, stat } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { config } from "./config.ts";
 import { EventBus } from "./events.ts";
+import { ModelConfigStore } from "./model-config.ts";
 import { RunManager } from "./runner.ts";
 import { Store } from "./store.ts";
 
 const store = new Store(join(config.dataDir, "luban.sqlite"));
 const bus = new EventBus();
 const runs = new RunManager(store, bus);
+const modelConfigs = new ModelConfigStore();
 
 const app = Fastify({ logger: false });
-
+await app.register(cookie);
 await app.register(websocket);
+
+app.addHook("onRequest", async (request, reply) => {
+  const existing = request.cookies.luban_sid;
+  const sid = existing && /^[a-zA-Z0-9-]+$/.test(existing) ? existing : randomUUID();
+  if (!existing) {
+    reply.setCookie("luban_sid", sid, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: 60 * 60 * 24
+    });
+  }
+  (request as unknown as { lubanSid: string }).lubanSid = sid;
+});
+
+function sidOf(request: { cookies?: Record<string, string | undefined>; lubanSid?: string }): string {
+  return (
+    (request as unknown as { lubanSid: string }).lubanSid ??
+    request.cookies?.luban_sid ??
+    "anonymous"
+  );
+}
+
+function safeCaseId(id: string): string | undefined {
+  return /^[a-zA-Z0-9._-]+$/.test(id) ? id : undefined;
+}
+
+async function caseList(): Promise<
+  Array<{
+    id: string;
+    title: string;
+    componentCount: number;
+    netCount: number;
+    drcError: number;
+    drcWarning: number;
+    hasPreview: boolean;
+  }>
+> {
+  try {
+    const entries = await readdir(config.fixturesDir, { withFileTypes: true });
+    const result = [];
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const id = entry.name;
+      const dir = join(config.fixturesDir, id);
+      let summary: Record<string, unknown> | undefined;
+      try {
+        summary = JSON.parse(await readFile(join(dir, "summary.json"), "utf8"));
+      } catch {
+        summary = undefined;
+      }
+      const drc = (summary?.drc ?? {}) as { error?: number; warning?: number };
+      let hasPreview = false;
+      try {
+        hasPreview = (await stat(join(dir, "preview.png"))).isFile();
+      } catch {
+        hasPreview = false;
+      }
+      result.push({
+        id,
+        title: String(summary?.title ?? id),
+        componentCount: Number(summary?.componentCount ?? 0),
+        netCount: Number(summary?.netCount ?? 0),
+        drcError: Number(drc.error ?? 0),
+        drcWarning: Number(drc.warning ?? 0),
+        hasPreview
+      });
+    }
+    return result.sort((a, b) => a.id.localeCompare(b.id));
+  } catch {
+    return [];
+  }
+}
 
 app.get("/api/health", async () => ({
   ok: true,
@@ -32,21 +109,89 @@ app.get("/api/config", async () => ({
   hasDeepSeekKey: Boolean(process.env.DEEPSEEK_API_KEY)
 }));
 
-app.get("/api/cases", async () => {
+app.get("/api/cases", async () => caseList());
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/summary", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
   try {
-    const entries = await readdir(config.fixturesDir, { withFileTypes: true });
-    return entries
-      .filter((e) => e.isDirectory())
-      .map((e) => ({ id: e.name, title: e.name, path: join(config.fixturesDir, e.name) }));
+    const data = await readFile(join(config.fixturesDir, id, "summary.json"), "utf8");
+    return reply.type("application/json").send(data);
   } catch {
-    return [];
+    return reply.code(404).send({ error: "summary not found" });
   }
+});
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/drc", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
+  try {
+    const data = await readFile(join(config.fixturesDir, id, "drc.json"), "utf8");
+    return reply.type("application/json").send(data);
+  } catch {
+    return reply.code(404).send({ error: "drc not found" });
+  }
+});
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/preview", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
+  try {
+    const data = await readFile(join(config.fixturesDir, id, "preview.png"));
+    return reply.type("image/png").send(data);
+  } catch {
+    return reply.code(404).send({ error: "preview not found" });
+  }
+});
+
+app.get<{ Params: { id: string } }>("/api/cases/:id/netlist", async (request, reply) => {
+  const id = safeCaseId(request.params.id);
+  if (!id) return reply.code(400).send({ error: "invalid case id" });
+  try {
+    const data = await readFile(join(config.fixturesDir, id, "netlist.json"));
+    return reply.type("application/json").send(data);
+  } catch {
+    return reply.code(404).send({ error: "netlist not found" });
+  }
+});
+
+app.get("/api/model-config", async (request) => modelConfigs.masked(sidOf(request)));
+
+app.post<{
+  Body: {
+    provider?: string;
+    model?: string;
+    apiKey?: string;
+    baseUrl?: string;
+  };
+}>("/api/model-config", async (request, reply) => {
+  const body = request.body ?? {};
+  const provider = String(body.provider ?? "").trim();
+  const model = String(body.model ?? "").trim();
+  const apiKey = String(body.apiKey ?? "").trim();
+  const baseUrl = body.baseUrl ? String(body.baseUrl).trim() : undefined;
+  if (!provider || !model || !apiKey) {
+    return reply.code(400).send({ error: "provider, model and apiKey are required" });
+  }
+  modelConfigs.set(sidOf(request), { provider, model, apiKey, baseUrl });
+  return modelConfigs.masked(sidOf(request));
+});
+
+app.delete("/api/model-config", async (request) => {
+  modelConfigs.delete(sidOf(request));
+  return modelConfigs.masked(sidOf(request));
 });
 
 app.get("/api/runs", async () => store.listRuns());
 
 app.post<{
-  Body: { caseId?: string; mode?: "mock" | "live"; prompt?: string; autoApprove?: boolean };
+  Body: {
+    caseId?: string;
+    mode?: "mock" | "live";
+    prompt?: string;
+    autoApprove?: boolean;
+    requireApproval?: boolean;
+  };
 }>("/api/runs", async (request, reply) => {
   const body = request.body ?? {};
   const caseId = body.caseId ?? "case-01";
@@ -55,7 +200,9 @@ app.post<{
     caseId,
     mode,
     prompt: body.prompt,
-    autoApprove: Boolean(body.autoApprove)
+    autoApprove: Boolean(body.autoApprove),
+    requireApproval: Boolean(body.requireApproval),
+    modelConfig: mode === "live" ? modelConfigs.get(sidOf(request)) : undefined
   });
   return reply.code(201).send(run);
 });

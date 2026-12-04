@@ -67,9 +67,11 @@ npm test                        # 契约 + EDA 单元测试
 
 浏览器打开 `http://127.0.0.1:4390`：
 
+- **工程效果**：左侧显示真实导出的原理图 PNG，右侧显示器件/网络/DRC/变更 diff；
 - **演示运行**：mock 模式，完整事件流，不需要模型 Key；
-- **演示（含审批）**：在写入前暂停，可批准/拒绝/终止；
-- **DeepSeek 冒烟**：真实模型 + 真实 EDA CLI，只读探测。
+- **演示（含审批）**：生成契约后暂停，批准/拒绝/终止后才继续；
+- **用我的 Key 运行**：评审在前端填写自己的 provider / model / API Key，
+  Key 只存在服务端内存（按浏览器会话隔离），不写数据库、不写日志、不进仓库。
 
 CLI：
 
@@ -77,6 +79,26 @@ CLI：
 npx tsx bin/luban.ts run --case case-01
 npx tsx bin/luban.ts run --case case-01 --live
 ```
+
+### 评审用自己的模型 Key
+
+点击左侧 **模型设置**（或工程效果区 **填写我的 Key**）：
+
+| 字段 | 示例 |
+| --- | --- |
+| 供应商 | `deepseek` / `openai` / `anthropic` / `gemini` / 自定义 OpenAI-compatible |
+| 模型 ID | `deepseek-flash` |
+| API Key | 评审自己的 Key |
+| Base URL | 仅自定义 provider 需要 |
+
+保存后点击 **用我的 Key 运行**，服务端会：
+
+1. 生成变更契约并停在 `waiting_approval`；
+2. 评审在页面点击 **批准执行**；
+3. 用评审的 Key 启动 Pi RPC，真实调用 `eda_detect / eda_doctor / eda_mode`；
+4. 全程可在 Web 控制台看到 DAG、工具调用、模型输出和验证阶梯。
+
+Key 不会出现在事件流、SQLite、日志或返回给浏览器的 JSON 中（只返回 `sk-e…9574` 形式的掩码）。
 
 ## 架构
 
@@ -103,19 +125,24 @@ Pi Extension: eda_* / eco_*
 | `packages/contracts` | Zod schema：契约 / patch / 事件 |
 | `packages/eda` | EDA CLI 封装 |
 | `packages/pi-luban` | Pi 扩展 + Skills + Prompts |
-| `fixtures` | 测试案例与契约 |
+| `fixtures` | 测试案例、真实网表/BOM/PNG/DRC、契约 |
+| `scripts/capture-case.ts` | 从本地 `.eprj3/.eprj2` 采集 Web 展示数据 |
 | `docker` | Ubuntu 24.04 + lceda + Pi 1.7.0 |
 | `tests` | 单元 / E2E |
 
 ## 测试案例
 
-| 案例 | 内容 | 预期 |
-| --- | --- | --- |
-| case-01 | 12V → 24V 电源改版 | 锁定项 0 改动，ERC 0 新增 error，BOM delta 符合预期 |
-| case-02 | STM32F103 → GD32F303 | 引脚映射正确，锁定网络不变 |
-| case-03 | USB-C 连接器降本替代 | USB 拓扑不变，CC 配置正确，成本下降 |
+| 案例 | 来源 | 内容 | 已采集效果 |
+| --- | --- | --- | --- |
+| `case-official` | 客户端官方示例 | 波形产生与变换（33 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
+| `case-self-built` | 本仓库脚本创建 | R1 + LED（VCC / LED_A / GND） | 网表、BOM、PNG、DRC 0 error / 2 warning |
+| `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
+| `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
+| `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |
 
-> M0 阶段 case-01 使用占位工程；真实 `.eprj3` 在 M1 替换。
+> `case-01` 的 diff 是演示数据，用于让评审在没有本地 EDA 工程时也能看到交互；
+> `case-official` / `case-self-built` 的网表、BOM、PNG、DRC 都是真实导出。
+> 官方 `.eprj2` 二进制不提交，使用 `scripts/capture-case.ts` 从客户端示例目录采集。
 
 ## 模型
 

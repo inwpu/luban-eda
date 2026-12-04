@@ -11,7 +11,9 @@
     "allowImportingTsExtensions": true,
     "declaration": false,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "apps/server/src/**/*.ts",
@@ -23,7 +25,6 @@
     "node_modules",
     "apps/web",
     "artifacts",
-    "tests/ws-smoke.ts",
-    "tests/manual-eda.ts"
+    "tests/**/*.ts"
   ]
 }

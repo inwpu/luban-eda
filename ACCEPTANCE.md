@@ -9,7 +9,12 @@
 | 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | diff + BOM | M2 |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | 验证报告 | M2 |
 | 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |
-| 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M1 |
+| 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |
+| 8.1 | 工程效果 | 真实原理图 PNG + 器件/网络/DRC/diff 可查看 | `fixtures/*/summary.json` + preview | M0 |
+| 8.2 | 官方案例 | 打开官方示例并导出网表/BOM/PNG/DRC | `fixtures/case-official` | M0 |
+| 8.3 | 自建案例 | 脚本创建 `.eprj3`，含 R1/LED/VCC/GND | `fixtures/case-self-built` | M0 |
+| 8.4 | 评审 BYOK | 前端填写 provider/model/key，仅内存保存并用于运行 | Web 设置 + `/api/model-config` | M0 |
+| 8.5 | 人工干预 | 运行前审批、拒绝、终止 | Web 审批条 + `/approve` `/reject` `/abort` | M0 |
 | 9 | DeepSeek 主模型 | 3 案例至少 1 轮完整通过 | 运行记录 | M2 |
 | 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | docs/model-matrix.md | M3 |
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | 事件库 + artifacts | M2 |

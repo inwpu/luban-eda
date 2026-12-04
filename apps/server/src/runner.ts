@@ -1,11 +1,13 @@
 import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { EventType, Run, RunEvent } from "@luban/contracts";
 import { config } from "./config.ts";
 import type { EventBus } from "./events.ts";
 import type { Store } from "./store.ts";
+import { envForProvider, type ModelConfig } from "./model-config.ts";
 
 export interface StartRunInput {
   caseId: string;
@@ -13,16 +15,24 @@ export interface StartRunInput {
   prompt?: string;
   model?: string;
   autoApprove?: boolean;
+  requireApproval?: boolean;
+  modelConfig?: ModelConfig;
 }
 
 interface PendingApproval {
   resolve: (approved: boolean) => void;
 }
 
+interface PendingStart {
+  run: Run;
+  input: StartRunInput;
+}
+
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export class RunManager {
   private pendingApprovals = new Map<string, PendingApproval>();
+  private pendingStarts = new Map<string, PendingStart>();
   private children = new Map<string, ChildProcessWithoutNullStreams>();
   private aborted = new Set<string>();
   private failures = new Set<string>();
@@ -34,10 +44,12 @@ export class RunManager {
 
   start(input: StartRunInput): Run {
     const id = `run-${Date.now()}-${randomUUID().slice(0, 8)}`;
+    const provider = input.modelConfig?.provider ?? config.piProvider;
+    const model = input.modelConfig?.model ?? input.model ?? config.piModel;
     const run: Run = {
       id,
       caseId: input.caseId,
-      model: input.model ?? `${config.piProvider}/${config.piModel}`,
+      model: `${provider}/${model}`,
       mode: input.mode,
       status: "queued",
       startedAt: new Date().toISOString()
@@ -48,19 +60,59 @@ export class RunManager {
       mode: input.mode,
       model: run.model
     });
-    this.store.updateRun(id, { status: "running" });
 
+    if (input.requireApproval) {
+      void this.beginWithApproval(run, input);
+    } else {
+      this.store.updateRun(id, { status: "running" });
+      this.launch(run, input);
+    }
+    return run;
+  }
+
+  private launch(run: Run, input: StartRunInput): void {
     if (input.mode === "mock") {
-      void this.runMock(run, input);
+      void this.runMock(run, { ...input, autoApprove: true });
     } else {
       void this.runLive(run, input);
     }
-    return run;
+  }
+
+  private async beginWithApproval(run: Run, input: StartRunInput): Promise<void> {
+    const contract = await this.loadContract(input.caseId);
+    this.emit(run.id, "plan_created", {
+      contract,
+      steps: [
+        "open-project",
+        "snapshot",
+        "read-project",
+        "extract-constraints",
+        "apply-patches",
+        "wait-for-persist",
+        "export-netlist-bom",
+        "run-erc-drc",
+        "semantic-diff",
+        "human-approval"
+      ]
+    });
+    this.store.updateRun(run.id, { status: "waiting_approval" });
+    this.emit(run.id, "approval_required", {
+      reason: "Review the change contract before execution. The agent will not write the project until approved.",
+      contract
+    });
+    this.pendingStarts.set(run.id, { run, input });
   }
 
   approve(runId: string): void {
     this.store.recordApproval(runId, "approved");
     this.emit(runId, "approval_required", { decision: "approved" });
+    const pendingStart = this.pendingStarts.get(runId);
+    if (pendingStart) {
+      this.pendingStarts.delete(runId);
+      this.store.updateRun(runId, { status: "running" });
+      this.launch(pendingStart.run, pendingStart.input);
+      return;
+    }
     this.pendingApprovals.get(runId)?.resolve(true);
     this.pendingApprovals.delete(runId);
   }
@@ -68,12 +120,17 @@ export class RunManager {
   reject(runId: string): void {
     this.store.recordApproval(runId, "rejected");
     this.emit(runId, "approval_required", { decision: "rejected" });
+    if (this.pendingStarts.delete(runId)) {
+      this.finish(runId, "failed", "approval rejected");
+      return;
+    }
     this.pendingApprovals.get(runId)?.resolve(false);
     this.pendingApprovals.delete(runId);
   }
 
   abort(runId: string): void {
     this.aborted.add(runId);
+    this.pendingStarts.delete(runId);
     this.children.get(runId)?.kill("SIGTERM");
     this.pendingApprovals.get(runId)?.resolve(false);
     this.pendingApprovals.delete(runId);
@@ -231,6 +288,34 @@ export class RunManager {
         "Do not open, modify or save any project."
       ].join(" ");
 
+    const provider = input.modelConfig?.provider ?? config.piProvider;
+    const model = input.modelConfig?.model ?? input.model ?? config.piModel;
+    const env = { ...process.env };
+    let agentDir: string | undefined;
+    let effectiveProvider = provider;
+
+    if (input.modelConfig?.baseUrl && input.modelConfig.apiKey) {
+      // Reviewer supplied an OpenAI-compatible endpoint. Keep the key in a
+      // per-run agent dir, never in the repo or the server's persistent config.
+      agentDir = await mkdtemp(join(tmpdir(), "luban-agent-"));
+      const models = {
+        providers: {
+          custom: {
+            name: "Reviewer model",
+            baseUrl: input.modelConfig.baseUrl,
+            api: "openai-completions",
+            apiKey: input.modelConfig.apiKey,
+            models: [{ id: model, name: model }]
+          }
+        }
+      };
+      await writeFile(join(agentDir, "models.json"), JSON.stringify(models), { mode: 0o600 });
+      effectiveProvider = "custom";
+    } else if (input.modelConfig?.apiKey) {
+      const keyVar = envForProvider(input.modelConfig.provider);
+      if (keyVar) env[keyVar] = input.modelConfig.apiKey;
+    }
+
     const args = [
       "--mode",
       "rpc",
@@ -241,24 +326,25 @@ export class RunManager {
       "--skill",
       config.piSkill,
       "--provider",
-      config.piProvider,
+      effectiveProvider,
       "--model",
-      input.model ?? config.piModel,
+      model,
       "--thinking",
       process.env.LUBAN_PI_THINKING ?? "high"
     ];
+    if (agentDir) args.push("--agent-dir", agentDir);
 
     this.emit(run.id, "tool_call", {
       phase: "start",
       toolName: "pi",
-      args: { provider: config.piProvider, model: input.model ?? config.piModel }
+      args: { provider: effectiveProvider, model }
     });
 
     let child: ChildProcessWithoutNullStreams;
     try {
       child = spawn(config.piBin, args, {
         cwd: config.repoRoot,
-        env: process.env,
+        env,
         stdio: ["pipe", "pipe", "pipe"]
       });
     } catch (error) {
@@ -363,6 +449,11 @@ export class RunManager {
 
     child.on("exit", (code) => {
       clearTimeout(timeout);
+      if (agentDir) {
+        setTimeout(() => {
+          void rm(agentDir!, { recursive: true, force: true }).catch(() => undefined);
+        }, 60_000).unref();
+      }
       this.children.delete(run.id);
       if (!settled) {
         flushText();
