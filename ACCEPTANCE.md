@@ -36,7 +36,7 @@
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | `docs/evidence.json`（118 文件 SHA-256）+ 运行产物表 | ✅ |
 | 12 | 可复现 | 同输入同镜像重复运行结果一致 | `docs/rerun-diff.json`：4 个产物内容一致 | ✅ |
 | 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹 | CI hygiene + git log | M0 |
-| 14 | 文档完整 | 中文 README、安装/运行/预期结果、视频 | 仓库链接 | M4 |
+| 14 | 文档完整 | 中文 README、安装/运行/预期结果、视频 | README + `docs/DEMO.md` | 🟡 视频待录 |
 | 15 | 赛事合规 | 新立项、真实连续 commit、话题标签 | git log + README | M4 |
 
 ## 当前阶段

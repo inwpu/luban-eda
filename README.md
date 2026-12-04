@@ -222,6 +222,21 @@ npm run dev:server              # http://127.0.0.1:4390
 npm run dev:web                 # http://127.0.0.1:4311
 ```
 
+### Docker（Ubuntu 24.04 + Xvfb）
+
+镜像内包含 Node 22、Pi 1.7.0、嘉立创EDA CLI 4.1.123 与 Xvfb；lceda 二进制不随仓库分发，构建时从官方渠道下载：
+
+```bash
+docker build -f docker/Dockerfile \
+  --build-arg LCEDA_ZIP_URL="https://<official>/lceda-pro-linux-x64-4.1.123.zip" \
+  -t luban-eda:0.1.0 .
+
+docker run -d --name luban -p 4390:4390 \
+  -e DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" luban-eda:0.1.0
+```
+
+容器内服务默认监听 `0.0.0.0`（`LUBAN_HOST` 可覆盖），只用 `-p` 显式发布端口。已实测：镜像 880MB，Pi 1.7.0、Node 22、EDA 桥接均正常。
+
 ### 自检
 
 ```bash

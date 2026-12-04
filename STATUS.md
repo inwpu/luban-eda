@@ -120,6 +120,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - `npm test` **17/17** 通过（含 ECO 验证器故障注入 6 项、回滚 4 项）；
 - `npm run build:web` 通过；
 - `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
+- Docker：Ubuntu 24.04 镜像构建成功；容器内 Pi 1.7.0、Node 22.23、lceda 4.1.123 打开 `Board2` 并读取板信息；
 - `npm run self-test` 真实 EDA 无头闭环通过；
 - 开源目录无 Key、无本地绝对路径、无私有推演工具痕迹。
 
@@ -141,8 +142,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 ## 4. 待办
 
 1. **多模型矩阵**：OpenAI / Anthropic / Gemini / Qwen（DeepSeek 主模型已实测）；
-2. **Docker 全量构建**：Ubuntu 24.04 + lceda + Pi 1.7.0 + 服务；
-3. **演示视频与最终验收表**。
+2. **演示视频与最终验收表**。
 
 ## 5. 关键提交
 
@@ -177,5 +177,5 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 11 | 证据闭环 | ✅ 118 个文件 SHA-256 清单（`docs/evidence.json`，`npm run evidence`） |
 | 12 | 可复现 | ✅ 两次只读巡检：网表/DRC/PNG 字节一致；BOM 内容一致（仅 xlsx 导出时间戳不同），`docs/rerun-diff.json` |
 | 13 | 开源合规 | ✅ 工作区/历史扫描干净 |
-| 14 | 文档完整 | 🟡 README/STATUS/验收表持续更新 |
+| 14 | 文档完整 | 🟡 README/STATUS/验收表持续更新；演示脚本已就绪 |
 | 15 | 赛事合规 | 🟡 真实 commit 持续提交，视频待做 |
