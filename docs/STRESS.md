@@ -27,3 +27,11 @@
 - PCB DRC 如实记录：**107 项间距 + 582 项未连接**（布局密集 + 未完成布线），不伪造 0 DRC。
 - 制造文件已导出：Gerber、Pick-and-Place、BOM、PDF；3D：STEP 72MB（gzip 13.9MB）+ OBJ 7.2MB。
 - 3D 截图未采集（EDA 窗口无法稳定前置）；STEP/OBJ 作为 3D 证据。
+
+## S5 中断回滚（真实 CM5 工程）
+
+- 工程体积 8.8MB、145 器件；快照与恢复使用与服务端 abort 相同的 `rollback.ts`；
+- 注入：截断一份 `.esch2` 源文件 + 留下 `half-written.eco.tmp`；
+- `compareTree` 检出 dirty 1 / extra 1；
+- `restoreSnapshot` 后 **clean=true**，半成品删除，源文件逐字节恢复；
+- 结论：工程级回滚在复杂板规模下有效。
