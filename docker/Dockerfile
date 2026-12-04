@@ -18,7 +18,7 @@ ARG HTTP_PROXY
 ARG HTTPS_PROXY
 ENV DEBIAN_FRONTEND=noninteractive
 
-RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && \
+RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" no_proxy="host.docker.internal,127.0.0.1,localhost" && \
     apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl unzip python3 xvfb xauth dbus-x11 \
     libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 \
@@ -29,7 +29,7 @@ RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && \
     && rm -rf /var/lib/apt/lists/*
 
 # JLCEDA Pro 4.1.123 (official zip contains CJK filenames; use Python zipfile)
-RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && \
+RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" no_proxy="host.docker.internal,127.0.0.1,localhost" && \
     curl -fL "$LCEDA_ZIP_URL" -o /tmp/lceda.zip && \
     python3 -c "import zipfile; zipfile.ZipFile('/tmp/lceda.zip').extractall('/opt')" && \
     chmod +x /opt/lceda-pro/lceda-pro && \
@@ -38,7 +38,7 @@ RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && \
     rm /tmp/lceda.zip
 
 # Node 22 + pinned Pi 1.7.0
-RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && \
+RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" no_proxy="host.docker.internal,127.0.0.1,localhost" && \
     curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
     apt-get install -y nodejs && \
     npm i -g @earendil-works/pi-coding-agent@1.7.0
@@ -51,18 +51,17 @@ ENV ELECTRON_DISABLE_SANDBOX=1
 ENV DISPLAY=:99
 
 WORKDIR /opt/luban
-COPY package.json ./
+COPY package.json package-lock.json ./
 COPY apps ./apps
 COPY packages ./packages
 COPY bin ./bin
 COPY fixtures ./fixtures
-COPY tests ./tests
 COPY docker ./docker
 COPY README.md ACCEPTANCE.md ./
 RUN chmod +x /opt/luban/docker/entrypoint.sh && chown -R luban:luban /opt/luban
 
 USER luban
-RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" && npm install && npm run build:web
+RUN export http_proxy="$HTTP_PROXY" https_proxy="$HTTPS_PROXY" no_proxy="host.docker.internal,127.0.0.1,localhost" && npm install && npm run build:web
 
 EXPOSE 4390
 ENTRYPOINT ["/opt/luban/docker/entrypoint.sh"]
