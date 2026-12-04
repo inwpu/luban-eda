@@ -15,7 +15,7 @@
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
 | M2 案例 B/C + 工业输入 + 回滚 | ✅ 完成 | 案例 B/C、12–24V 工业输入、中断回滚 E 已完成 |
-| M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
+| M3 多模型 + MCP | 🟡 部分完成 | MCP Server 已实现并实测；多模型矩阵待做 |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
 ## 2. 已完成且可复现
@@ -107,10 +107,17 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 单元测试覆盖：SDA/SCL 接反、锁定器件删除、意外网络、器件数不符、DRC error；
 - 文档：`docs/VERIFICATION.md`。
 
-### 2.9 工程质量
+### 2.9 MCP Server
+
+- `bin/luban.ts mcp` 启动 stdio MCP Server；
+- 6 个工具：`luban_list_cases`、`luban_verify_eco`、`luban_open_project`、`luban_export`、`luban_snapshot`、`luban_rollback`；
+- 实测：客户端列出 6 个工具；打开工业输入工程返回 `Board2 / Schematic2 / PCB2`；导出 110,275 字节网表；引脚交换校验返回 2 处不匹配；
+- 宿主提供模型，鲁班只提供 EDA/验证工具，实现与 Claude Code / Codex / Trae 等生态的解耦接入。
+
+### 2.10 工程质量
 
 - `npm run typecheck` 通过；
-- `npm test` **13/13** 通过（含 ECO 验证器故障注入）；
+- `npm test` **17/17** 通过（含 ECO 验证器故障注入 6 项、回滚 4 项）；
 - `npm run build:web` 通过；
 - `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
 - `npm run self-test` 真实 EDA 无头闭环通过；
@@ -133,14 +140,10 @@ eco_parse_project → eco_snapshot → eco_export(before)
 
 ## 4. 待办
 
-1. **案例 B**：STM32F103 → GD32F303（引脚映射、BOM、锁定网络）；
-2. **案例 C**：USB-C 连接器降本替代（非 Pin-to-Pin、CC 配置、成本）；
-3. **故障注入 D/E**：错误引脚/分压拦截、中断回滚；
-4. **12–24V 工业输入变体**：AMS1117 → MP2359 Buck、端子、保险丝、TVS、反馈重算；
-5. **多模型矩阵**：OpenAI / Anthropic / Gemini / Qwen；
-6. **MCP Server**：把 EDA/ECO 工具暴露给其他 Agent 宿主；
-7. **Docker 全量构建**：Ubuntu 24.04 + lceda + Pi 1.7.0 + 服务；
-8. **演示视频与最终验收表**。
+1. **多模型矩阵**：OpenAI / Anthropic / Gemini / Qwen（DeepSeek 主模型已实测）；
+2. **Docker 全量构建**：Ubuntu 24.04 + lceda + Pi 1.7.0 + 服务；
+3. **证据哈希清单与重复运行 diff**：把两次同任务运行的产物哈希写进 artifacts；
+4. **演示视频与最终验收表**。
 
 ## 5. 关键提交
 

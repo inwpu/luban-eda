@@ -30,6 +30,7 @@
 | 8.6 | 真实 ECO | Agent 在 25 器件基线上新增 AHT20 + MOSFET 输出，达到 32 器件 / 18 网络 | `case-sensor-node` + `artifacts/eco-sensor-output` | M0 |
 | 8.7 | ECO 验证 | 0 意外网络变更、0 DRC error、锁定器件/网络 0 缺失 | `eco_verify` 输出 + 前后网表 | M0 |
 | 8.8 | ECO 可回滚 | 快照/回滚工具可用，失败不保留半成品 | `eco_snapshot` / `eco_rollback` | M0 |
+| 8.9 | MCP 生态 | 6 个工具可被任意 MCP 宿主调用：列案例/验证/打开/导出/快照/回滚 | `apps/server/src/mcp.ts` + MCP 冒烟 | ✅ 实测打开工程与导出网表 |
 | 9 | DeepSeek 主模型 | 3 案例至少 1 轮完整通过 | 运行记录 | M2 |
 | 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | docs/model-matrix.md | M3 |
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | 事件库 + artifacts | 🟡 事件/产物已有，哈希清单待补 |

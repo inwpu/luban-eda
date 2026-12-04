@@ -258,6 +258,34 @@ npx tsx bin/luban.ts run --case case-01
 npx tsx bin/luban.ts run --case case-01 --live
 ```
 
+### MCP Server
+
+`bin/luban.ts mcp` 在 stdio 上启动 MCP Server，可被 Claude Code、Codex、Trae 等任意 MCP 宿主调用。宿主提供模型，鲁班只提供 EDA 与验证工具：
+
+| 工具 | 作用 |
+| --- | --- |
+| `luban_list_cases` | 列出本地已采集案例（器件/网络/PCB 统计） |
+| `luban_verify_eco` | 对 before/after 网表跑 V0–V3 校验（含引脚级期望） |
+| `luban_open_project` | 无头打开 `.eprj3`，返回 session id 与板/原理图 |
+| `luban_export` | 导出网表 / BOM / 原理图 PNG / DRC 到 `workspace/mcp-export` |
+| `luban_snapshot` | 写入前快照工程目录 |
+| `luban_rollback` | 从快照恢复工程目录 |
+
+Claude Code 配置示例（`.mcp.json`）：
+
+```json
+{
+  "mcpServers": {
+    "luban-eda": {
+      "command": "npx",
+      "args": ["tsx", "/path/to/luban-eda/bin/luban.ts", "mcp"]
+    }
+  }
+}
+```
+
+实测：MCP 客户端列出 6 个工具；`luban_open_project` 打开工业输入工程返回 `Board2 / Schematic2 / PCB2`；`luban_export` 导出 110,275 字节网表；`luban_verify_eco` 能检出引脚交换（2 处不匹配）。
+
 ### 评审用自己的模型 Key
 
 点击左侧 **模型设置**（或工程效果区 **填写我的 Key**）：
