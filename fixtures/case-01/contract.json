@@ -1,0 +1,51 @@
+{
+  "change_id": "ECO-001",
+  "base_project": "fixtures/case-01/power_board.eprj3",
+  "request": {
+    "type": "rail_upgrade",
+    "description": "输入 12V → 24V，输出保持 5V/3A，USB 接口与板框不动"
+  },
+  "locked": {
+    "nets": ["USB_DP", "USB_DM", "VOUT_5V", "GND", "FB"],
+    "components": ["U2", "L1", "C2", "C3"],
+    "interfaces": ["USB-C", "SWD"],
+    "board": { "layers": 4, "size_mm": [60, 40] }
+  },
+  "constraints": {
+    "vin_range_v": [18, 36],
+    "vout_v": 5.0,
+    "vout_tolerance_pct": 2,
+    "iout_a": 3.0,
+    "ripple_mv": 50,
+    "ambient_c": 60
+  },
+  "allowed_changes": [
+    {
+      "op": "replace_component",
+      "targets": ["D1"],
+      "reason": "TVS 反向工作电压需覆盖 24V 输入"
+    },
+    {
+      "op": "update_attribute",
+      "targets": ["R1", "R2"],
+      "fields": ["Value"],
+      "reason": "反馈分压需要重算"
+    },
+    {
+      "op": "update_attribute",
+      "targets": ["C1", "L1"],
+      "fields": ["Value"],
+      "reason": "输入电容耐压与电感饱和电流需要重算"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "zero_new_errors",
+    "drc": "zero_new_errors",
+    "locked_unchanged": "strict",
+    "netlist_diff": "subset_of_allowed",
+    "bom_delta": "expected_within_tolerance",
+    "datasheet_invariants": "required",
+    "evidence_hash": "required"
+  }
+}

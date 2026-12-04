@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+artifacts
+workspace
+.env
+.env.local
+*.log
+*.zip
+.git
+.DS_Store

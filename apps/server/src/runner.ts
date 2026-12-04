@@ -1,0 +1,425 @@
+import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { EventType, Run, RunEvent } from "@luban/contracts";
+import { config } from "./config.ts";
+import type { EventBus } from "./events.ts";
+import type { Store } from "./store.ts";
+
+export interface StartRunInput {
+  caseId: string;
+  mode: "mock" | "live";
+  prompt?: string;
+  model?: string;
+  autoApprove?: boolean;
+}
+
+interface PendingApproval {
+  resolve: (approved: boolean) => void;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+export class RunManager {
+  private pendingApprovals = new Map<string, PendingApproval>();
+  private children = new Map<string, ChildProcessWithoutNullStreams>();
+  private aborted = new Set<string>();
+  private failures = new Set<string>();
+
+  constructor(
+    private store: Store,
+    private bus: EventBus
+  ) {}
+
+  start(input: StartRunInput): Run {
+    const id = `run-${Date.now()}-${randomUUID().slice(0, 8)}`;
+    const run: Run = {
+      id,
+      caseId: input.caseId,
+      model: input.model ?? `${config.piProvider}/${config.piModel}`,
+      mode: input.mode,
+      status: "queued",
+      startedAt: new Date().toISOString()
+    };
+    this.store.createRun(run);
+    this.emit(id, "run_started", {
+      caseId: input.caseId,
+      mode: input.mode,
+      model: run.model
+    });
+    this.store.updateRun(id, { status: "running" });
+
+    if (input.mode === "mock") {
+      void this.runMock(run, input);
+    } else {
+      void this.runLive(run, input);
+    }
+    return run;
+  }
+
+  approve(runId: string): void {
+    this.store.recordApproval(runId, "approved");
+    this.emit(runId, "approval_required", { decision: "approved" });
+    this.pendingApprovals.get(runId)?.resolve(true);
+    this.pendingApprovals.delete(runId);
+  }
+
+  reject(runId: string): void {
+    this.store.recordApproval(runId, "rejected");
+    this.emit(runId, "approval_required", { decision: "rejected" });
+    this.pendingApprovals.get(runId)?.resolve(false);
+    this.pendingApprovals.delete(runId);
+  }
+
+  abort(runId: string): void {
+    this.aborted.add(runId);
+    this.children.get(runId)?.kill("SIGTERM");
+    this.pendingApprovals.get(runId)?.resolve(false);
+    this.pendingApprovals.delete(runId);
+    this.finish(runId, "aborted", "aborted by user");
+  }
+
+  private emit(runId: string, type: EventType, payload: Record<string, unknown>): RunEvent {
+    const event: RunEvent = {
+      seq: this.store.nextSeq(runId),
+      ts: new Date().toISOString(),
+      runId,
+      type,
+      payload
+    };
+    this.store.appendEvent(event);
+    this.bus.publish(event);
+    return event;
+  }
+
+  private finish(runId: string, result: "passed" | "failed" | "aborted", reason?: string): void {
+    const status = result === "passed" ? "passed" : result === "aborted" ? "aborted" : "failed";
+    this.store.updateRun(runId, {
+      status,
+      result,
+      finishedAt: new Date().toISOString()
+    });
+    this.emit(runId, "run_finished", { result, reason: reason ?? "" });
+  }
+
+  private async loadContract(caseId: string): Promise<Record<string, unknown>> {
+    const path = join(config.fixturesDir, caseId, "contract.json");
+    try {
+      return JSON.parse(await readFile(path, "utf8")) as Record<string, unknown>;
+    } catch {
+      return {
+        change_id: `${caseId.toUpperCase()}-001`,
+        base_project: `fixtures/${caseId}/project.eprj3`,
+        request: { type: "custom", description: "demo change" },
+        locked: { nets: [], components: [] },
+        allowed_changes: [{ op: "update_attribute", targets: [], reason: "demo" }],
+        verify: {}
+      };
+    }
+  }
+
+  private async runMock(run: Run, input: StartRunInput): Promise<void> {
+    const d = config.mockDelayMs;
+    try {
+      const contract = await this.loadContract(input.caseId);
+      await sleep(d);
+      this.emit(run.id, "plan_created", {
+        contract,
+        steps: [
+          "open-project",
+          "snapshot",
+          "read-project",
+          "extract-constraints",
+          "apply-patches",
+          "wait-for-persist",
+          "export-netlist-bom",
+          "run-erc-drc",
+          "semantic-diff",
+          "human-approval"
+        ]
+      });
+
+      for (const [toolName, args] of [
+        ["eda_detect", {}],
+        ["eda_doctor", {}],
+        ["eda_mode", {}]
+      ] as Array<[string, Record<string, unknown>]>) {
+        await sleep(d);
+        this.emit(run.id, "tool_call", { phase: "start", toolName, args });
+        await sleep(d);
+        this.emit(run.id, "tool_call", {
+          phase: "end",
+          toolName,
+          isError: false,
+          result: { ok: true, demo: true }
+        });
+      }
+
+      await sleep(d);
+      this.emit(run.id, "eda_operation", {
+        action: "open",
+        headless: true,
+        project: contract.base_project
+      });
+
+      const patch = {
+        id: "p1",
+        op: "replace_component",
+        target: "D1",
+        before: "SMAJ12A",
+        after: "SMBJ36A",
+        reason: "TVS reverse standoff must cover 24V input"
+      };
+      await sleep(d);
+      this.emit(run.id, "patch_proposed", { patch });
+
+      if (!input.autoApprove) {
+        this.store.updateRun(run.id, { status: "waiting_approval" });
+        this.emit(run.id, "approval_required", {
+          reason: "The change writes to the project. Approve to continue."
+        });
+        const approved = await new Promise<boolean>((resolve) => {
+          this.pendingApprovals.set(run.id, { resolve });
+        });
+        if (!approved) {
+          this.finish(run.id, this.aborted.has(run.id) ? "aborted" : "failed", "approval rejected");
+          return;
+        }
+        this.store.updateRun(run.id, { status: "running" });
+      }
+
+      await sleep(d);
+      this.emit(run.id, "patch_applied", { patch, evidence: "artifacts/demo/d1.json" });
+
+      for (const level of ["V0", "V1", "V2", "V3"] as const) {
+        await sleep(d);
+        this.emit(run.id, "verification_started", { level });
+        await sleep(d);
+        this.emit(run.id, "verification_result", {
+          level,
+          name: verificationName(level),
+          status: "passed",
+          detail: verificationDetail(level),
+          durationMs: Math.round(d / 2)
+        });
+      }
+
+      await sleep(d);
+      this.emit(run.id, "artifact_written", {
+        name: "ECO.md",
+        path: `artifacts/${run.id}/ECO.md`
+      });
+      this.emit(run.id, "artifact_written", {
+        name: "netlist.diff",
+        path: `artifacts/${run.id}/netlist.diff`
+      });
+      this.finish(run.id, "passed");
+    } catch (error) {
+      this.emit(run.id, "error", { message: String(error) });
+      this.finish(run.id, "failed", String(error));
+    }
+  }
+
+  private async runLive(run: Run, input: StartRunInput): Promise<void> {
+    const prompt =
+      input.prompt ??
+      [
+        "Use the hardware-eco skill.",
+        `Case: ${input.caseId}.`,
+        "This is a read-only smoke run: call eda_detect, eda_doctor, eda_mode, then stop.",
+        "Do not open, modify or save any project."
+      ].join(" ");
+
+    const args = [
+      "--mode",
+      "rpc",
+      "--no-session",
+      "-ne",
+      "-e",
+      config.piExtension,
+      "--skill",
+      config.piSkill,
+      "--provider",
+      config.piProvider,
+      "--model",
+      input.model ?? config.piModel,
+      "--thinking",
+      process.env.LUBAN_PI_THINKING ?? "high"
+    ];
+
+    this.emit(run.id, "tool_call", {
+      phase: "start",
+      toolName: "pi",
+      args: { provider: config.piProvider, model: input.model ?? config.piModel }
+    });
+
+    let child: ChildProcessWithoutNullStreams;
+    try {
+      child = spawn(config.piBin, args, {
+        cwd: config.repoRoot,
+        env: process.env,
+        stdio: ["pipe", "pipe", "pipe"]
+      });
+    } catch (error) {
+      this.emit(run.id, "error", { message: `failed to spawn pi: ${String(error)}` });
+      this.finish(run.id, "failed");
+      return;
+    }
+    this.children.set(run.id, child);
+
+    let settled = false;
+    let stdoutBuffer = "";
+    let stderrBuffer = "";
+    let textBuffer = "";
+    let textTimer: NodeJS.Timeout | undefined;
+    const flushText = () => {
+      if (textTimer) {
+        clearTimeout(textTimer);
+        textTimer = undefined;
+      }
+      if (!textBuffer) return;
+      this.emit(run.id, "assistant_text", { delta: textBuffer });
+      textBuffer = "";
+    };
+    const timeout = setTimeout(() => {
+      if (!settled) {
+        this.emit(run.id, "error", { message: "live run timed out after 10 minutes" });
+        child.kill("SIGTERM");
+      }
+    }, 10 * 60 * 1000);
+
+    const handleRecord = (record: Record<string, unknown>) => {
+      const type = String(record.type ?? "");
+      if (type === "tool_execution_start") {
+        this.emit(run.id, "tool_call", {
+          phase: "start",
+          toolName: record.toolName,
+          toolCallId: record.toolCallId,
+          args: record.args ?? {}
+        });
+      } else if (type === "tool_execution_update") {
+        this.emit(run.id, "tool_call", {
+          phase: "update",
+          toolName: record.toolName,
+          toolCallId: record.toolCallId,
+          partial: record.partialResult ?? null
+        });
+      } else if (type === "tool_execution_end") {
+        if (record.isError) this.failures.add(run.id);
+        this.emit(run.id, "tool_call", {
+          phase: "end",
+          toolName: record.toolName,
+          toolCallId: record.toolCallId,
+          isError: Boolean(record.isError),
+          durationMs: record.durationMs,
+          result: summarizeToolResult(record.result)
+        });
+      } else if (type === "message_update") {
+        const update = record.assistantMessageEvent as
+          | { type?: string; delta?: string }
+          | undefined;
+        if (update?.type === "text_delta" && update.delta) {
+          textBuffer += update.delta;
+          if (!textTimer) {
+            textTimer = setTimeout(() => {
+              textTimer = undefined;
+              flushText();
+            }, 150);
+          }
+        }
+      } else if (type === "agent_settled") {
+        settled = true;
+        clearTimeout(timeout);
+        flushText();
+        const result = this.failures.has(run.id) ? "failed" : "passed";
+        this.finish(run.id, result, "agent settled");
+      }
+    };
+
+    child.stdout.on("data", (chunk: Buffer) => {
+      stdoutBuffer += chunk.toString("utf8");
+      let idx: number;
+      while ((idx = stdoutBuffer.indexOf("\n")) >= 0) {
+        const line = stdoutBuffer.slice(0, idx).trim();
+        stdoutBuffer = stdoutBuffer.slice(idx + 1);
+        if (!line) continue;
+        try {
+          handleRecord(JSON.parse(line) as Record<string, unknown>);
+        } catch {
+          this.emit(run.id, "error", { message: `non-JSON pi record: ${line.slice(0, 200)}` });
+        }
+      }
+    });
+
+    child.stderr.on("data", (chunk: Buffer) => {
+      stderrBuffer += chunk.toString("utf8");
+      if (stderrBuffer.length > 8000) stderrBuffer = stderrBuffer.slice(-8000);
+    });
+
+    child.on("error", (error) => {
+      this.emit(run.id, "error", { message: `pi process error: ${String(error)}` });
+    });
+
+    child.on("exit", (code) => {
+      clearTimeout(timeout);
+      this.children.delete(run.id);
+      if (!settled) {
+        flushText();
+        this.emit(run.id, "error", {
+          message: `pi exited with code ${code ?? "unknown"}`,
+          stderr: stderrBuffer.slice(-2000)
+        });
+        this.finish(run.id, this.aborted.has(run.id) ? "aborted" : "failed");
+      }
+    });
+
+    child.stdin.write(
+      JSON.stringify({
+        id: "prompt-1",
+        type: "prompt",
+        message: prompt
+      }) + "\n"
+    );
+  }
+}
+
+function summarizeToolResult(result: unknown): unknown {
+  if (!result || typeof result !== "object") return result;
+  const r = result as { content?: Array<{ type?: string; text?: string }>; details?: unknown };
+  const text = r.content?.find((c) => c.type === "text")?.text ?? "";
+  return {
+    text: text.length > 1200 ? `${text.slice(0, 1200)}…` : text,
+    details: r.details ?? null
+  };
+}
+
+function verificationName(level: string): string {
+  switch (level) {
+    case "V0":
+      return "format";
+    case "V1":
+      return "ERC/DRC";
+    case "V2":
+      return "netlist/BOM diff";
+    case "V3":
+      return "datasheet invariants";
+    default:
+      return level;
+  }
+}
+
+function verificationDetail(level: string): string {
+  switch (level) {
+    case "V0":
+      return "source records validated";
+    case "V1":
+      return "no new ERC/DRC errors";
+    case "V2":
+      return "only allowed changes detected";
+    case "V3":
+      return "pin mux, ratings and derating checks passed";
+    default:
+      return "ok";
+  }
+}

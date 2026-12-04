@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+artifacts/
+workspace/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.local
+.env.*.local
+.DS_Store
+lceda-pro-linux-*.zip
+coverage/
+.nyc_output/

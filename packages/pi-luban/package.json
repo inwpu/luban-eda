@@ -1,0 +1,22 @@
+{
+  "name": "@luban/pi-luban",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "keywords": ["pi-package", "jlcda", "eda", "eco"],
+  "description": "Pi tools and skills for verification-gated JLCEDA Pro engineering changes",
+  "license": "Apache-2.0",
+  "pi": {
+    "extensions": ["./extensions/luban.ts"],
+    "skills": ["./skills"],
+    "prompts": ["./prompts/*.md"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-ai": "*",
+    "typebox": "*"
+  },
+  "devDependencies": {
+    "typebox": "^1.3.27"
+  }
+}
