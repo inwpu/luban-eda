@@ -42,6 +42,9 @@
 | 16.1 | 路由板完整性 | MT7688 五口 PHY、USB、UART/I2C、12V→5V→3.3V 电源 | 网表 + `eco_verify` 等价检查 | ✅ |
 | 16.2 | 3D 模拟 | 嘉立创 3D 预览 + STEP/OBJ 导出 | `docs/demo-router-3d.png`、`pcb/board.step.gz`、`pcb/board.obj` | ✅ |
 | 16.3 | 布线质量 | 567 走线 / 63 过孔；DRC 仅板框-连接器 2 项告警 | `fixtures/case-router/pcb` | ✅ |
+| 17 | CLI 能力 | init / validate / plan / verify / report / test --mock | `bin/luban.ts` | ✅ |
+| 18 | 复用索引 | 仅验证通过的 patch 入索引，可按 op/target/net 检索 | `knowledge` 表 + `/api/knowledge` + `eco_reuse` | ✅ |
+| 19 | V3 电气约束 | 分压比 / 器件耐压 / 上拉电阻可执行检查 | `verify.ts` + 6 个单测 | ✅ |
 
 ## 进度
 

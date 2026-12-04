@@ -50,7 +50,51 @@ AHT20.SCL 接到 I2C_SDA
 npm test
 ```
 
-当前结果：**13/13 通过**。
+当前结果：**27/27 通过**（含回滚 4 项、知识索引 4 项、电气约束 6 项）。
+
+## V3 手册派生电气约束
+
+除引脚级期望外，`verifyEco` 支持可选的 `electrical` 规格，把手册里的关键数字变成可执行检查：
+
+```json
+{
+  "rails": { "VIN_24V": 24, "5V": 5, "3V3": 3.3 },
+  "dividers": [
+    { "name": "buck 5V", "vref": 1.23, "rTop": 10000, "rBottom": 3240, "expectedVout": 5.0, "tolerancePct": 5 }
+  ],
+  "limits": [ { "designator": "C10", "maxVoltage": 50, "net": "VIN_24V" } ],
+  "pullups": [ { "net": "I2C_SCL", "rail": "3V3" } ]
+}
+```
+
+- **分压**：`Vout = Vref × (1 + Rtop/Rbottom)`，与期望值比较（默认 5% 容差）；
+- **耐压**：网络电压不得超过器件额定（例如 16V 电容放在 24V 轨上直接失败）；
+- **上拉**：关键网络必须有电阻桥接到指定电源轨（I2C、复位等）。
+
+实测（`case-industrial-node`）：
+
+```text
+passed divider: buck 5V — vout 5.026V vs expected 5V (0.53%)
+passed max voltage: C10 — VIN_24V=24V vs C10 max 50V
+passed pull-up: I2C_SCL — via R5
+failed divider: buck 5V — vout 3.847V vs expected 5V (23.06%)   # 故意改错分压
+```
+
+CLI：
+
+```bash
+luban verify --before before.json --after after.json --case case-industrial-node \
+  --electrical electrical.json
+```
+
+## 验证接地的复用索引
+
+只有**整次运行的所有 `verification_result` 都 passed** 且至少存在一项检查时，
+该运行的 `patch_applied` 才会写入复用索引（SQLite `knowledge` 表）。未验证的假设不会进入索引。
+
+- `GET /api/knowledge?op=connect_net&net=I2C_SCL`：按操作/目标/网络/案例检索；
+- 智能体工具 `eco_reuse`：规划前查询历史通过 patch（作为先例，不作为证明）；
+- 同一运行内重复 patch 自动去重。
 
 ## 真实 ECO 的验证证据
 

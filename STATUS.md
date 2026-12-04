@@ -125,10 +125,17 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 智能体在校验中发现两处设计规格缺陷并报告：`SYS_LED` 漏连 `D2.1`、USB-A 焊盘越过板框；两项已修复并重建；
 - 结果：`fixtures/case-router/`。
 
-### 2.11 工程质量
+### 2.11 智能体入口与记忆
+
+- CLI：`init` / `validate` / `plan` / `verify`（支持 `--electrical`）/ `report` / `test --mock`；
+- 复用索引：只有整次运行全部验证通过的 patch 才写入 `knowledge` 表，`GET /api/knowledge` 与 `eco_reuse` 工具可检索；
+- V3 手册约束：分压比、器件耐压、上拉电阻可执行检查，错误分压/耐压被直接拦截；
+- 验证文档：`docs/VERIFICATION.md`。
+
+### 2.12 工程质量
 
 - `npm run typecheck` 通过；
-- `npm test` **17/17** 通过（含 ECO 验证器故障注入 6 项、回滚 4 项）；
+- `npm test` **27/27** 通过（故障注入 6 项、回滚 4 项、知识索引 4 项、V3 电气约束 6 项）；
 - `npm run build:web` 通过；
 - `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
 - Docker：Ubuntu 24.04 镜像构建成功；容器内 Pi 1.7.0、Node 22.23、lceda 4.1.123；容器内 live 只读巡检 `passed`（125 事件，导出网表/BOM/PNG/DRC 并计算哈希）；

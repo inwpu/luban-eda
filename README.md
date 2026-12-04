@@ -299,8 +299,15 @@ npm test                        # 契约 + EDA 单元测试
 CLI：
 
 ```bash
+npx tsx bin/luban.ts doctor                     # 环境自检
+npx tsx bin/luban.ts validate --case case-router # 契约/网表/summary/DRC 一致性
+npx tsx bin/luban.ts plan --case case-router     # 只读规划：锁定项 + 允许变更
+npx tsx bin/luban.ts verify --before a.json --after b.json --case case-industrial-node \
+  --electrical electrical.json                   # V0–V3 复核（含手册约束）
+npx tsx bin/luban.ts report --case case-router   # 从事件库生成 ECO 报告
 npx tsx bin/luban.ts run --case case-01
 npx tsx bin/luban.ts run --case case-01 --live
+npx tsx bin/luban.ts test --mock                 # 3 个主案例 mock 回归
 ```
 
 ### MCP Server
@@ -443,6 +450,8 @@ LUBAN_PI_MODEL=<model-id>
 - `npm run evidence` 重新生成 `docs/evidence.json`：118 个已采集文件（网表、BOM、DRC、PCB 制造文件、验证器与测试）的 SHA-256 清单；
 - 清单只含仓库相对路径，不含本机绝对路径；
 - `npm run rerun-diff -- <runA> <runB>` 比较两次运行的导出产物：工业案例两次只读巡检的网表 / DRC / PNG **字节一致**；BOM 内容哈希一致（xlsx 内嵌导出时间戳，`docs/rerun-diff.json` 记录了归一化对比）；
+- **验证接地复用索引**：只有整次运行全部验证通过的 patch 才写入 SQLite `knowledge` 表，`GET /api/knowledge` 与 `eco_reuse` 工具可检索；未验证的假设不污染后续；
+- **V3 手册约束**：分压比、器件耐压、上拉电阻可执行检查（`--electrical`），错误分压/16V 电容上 24V 轨会被直接拦截；
 - 对照清单即可确认评审看到的产物与仓库内容一致。
 
 ## 演示脚本
