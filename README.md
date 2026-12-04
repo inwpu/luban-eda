@@ -21,7 +21,11 @@
 7. 输出可复核的 **ECO 报告**与证据哈希；
 8. 失败自动回滚，关键写入需要人工批准。
 
-![Luban Web 控制台：真实原理图、器件/网络、DRC 与验证阶梯](docs/demo.png)
+![Luban Web 控制台：评审用自己的 Key 实时巡检自建工程](docs/demo.png)
+
+官方示例（33 器件 / 16 网络）的工程效果：
+
+![官方示例：真实网表、BOM、原理图 PNG 与 DRC](docs/demo-official.png)
 
 ## 为什么不是换壳
 
