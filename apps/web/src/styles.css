@@ -1732,3 +1732,7 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+.mcu-row {
+  border-color: rgba(129, 140, 248, 0.35);
+  background: rgba(129, 140, 248, 0.07);
+}

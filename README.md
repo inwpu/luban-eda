@@ -86,6 +86,30 @@ eco_parse_project → eco_snapshot → eco_export(before)
 验证体系与故障注入（SDA/SCL 接反、锁定器件删除、意外网络、DRC error）
 见 [docs/VERIFICATION.md](docs/VERIFICATION.md)；当前单元测试 **13/13** 通过。
 
+## 案例 B：主控国产替代（STM32F103 → GD32F303CCT6）
+
+Agent 在完整产品 `case-sensor-node` 上执行：
+
+```text
+eco_snapshot → eco_export(before)
+→ eco_replace_component U2 GD32F303CCT6
+→ eco_export(after) → eco_verify
+```
+
+结果：
+
+- 封装：LQFP-48，Pin-to-Pin；
+- 网络变化：**0**；
+- 器件数：32 不变；
+- 原理图 DRC：0 error；
+- PCB 重新导入后：**289 走线 / 23 过孔 / DRC 0 违规**；
+- BOM：U2 变为 GD32F303CCT6（兆易创新，LCSC C116151）；
+- V3 引脚级期望：I2C_SCL/I2C_SDA/FAN_GATE/LOAD_NEG 引脚集合全部匹配。
+
+结果工程见 `fixtures/case-mcu-substitution/`。
+
+![案例 B：STM32F103 → GD32F303CCT6](docs/demo-mcu.png)
+
 ## 为什么不是换壳
 
 2026 年的板级 AI 工作（HWE-Bench、PCBSchemaGen、ChatSCH）主要解决“从零生成”；RTL 层的增量改版（IncreRTL、Spec-driven Hardware Evolution）已经有人做，但**板级 `.eprj3` 的增量改版 + 约束保持 + 可验证性仍是空白**。鲁班的切入点是：
@@ -218,6 +242,7 @@ Pi Extension: eda_* / eco_*
 | `case-official` | 客户端官方示例 | 波形产生与变换（33 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
 | `case-self-built` | 本仓库脚本创建 | USB-C 供电的 STM32F103 传感器节点（25 器件 / 16 网络），作为 ECO 基线 | 网表、BOM、PNG、DRC 0 error / 1 warning |
 | `case-sensor-node` | Agent 真实 ECO 生成 | 同板新增 AHT20 温湿度传感器 + AO3400 低边输出（**32 器件 / 18 网络**） | 网表、BOM、PNG、DRC 0 error / 2 warning；**PCB 290 走线 / 23 过孔 / DRC 0 违规**；`eco_verify` 0 意外变更 |
+| `case-mcu-substitution` | Agent 真实 ECO 生成 | STM32F103C8T6 → **GD32F303CCT6** 国产替代（32 器件 / 18 网络） | **网表 0 变化**；BOM 型号/厂商/料号更新；PCB 289 走线 / 23 过孔 / DRC 0 |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |

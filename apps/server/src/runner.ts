@@ -18,7 +18,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
-  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection";
+  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution";
 }
 
 interface PendingApproval {
@@ -287,10 +287,13 @@ export class RunManager {
   private async runLive(run: Run, input: StartRunInput): Promise<void> {
     const projectPath = await resolveCaseProject(input.caseId);
     const isEcoTask =
-      input.task === "eco-sensor-output" || input.task === "eco-fault-injection";
+      input.task === "eco-sensor-output" ||
+      input.task === "eco-fault-injection" ||
+      input.task === "eco-mcu-substitution";
     const isFault = input.task === "eco-fault-injection";
+    const isMcuTask = input.task === "eco-mcu-substitution";
     const ecoPrompt =
-      projectPath && isEcoTask
+      projectPath && isEcoTask && !isMcuTask
         ? [
             "Use the hardware-eco skill and the eco_* tools.",
             `Project: ${projectPath}`,
@@ -317,8 +320,28 @@ export class RunManager {
               : "10. If failed, eco_rollback with snapshotPath and projectPath, eda_close, and report the failing check. Do not claim success without eco_verify passing.")
           ].join(" ")
         : undefined;
+    const mcuPrompt =
+      projectPath && isMcuTask
+        ? [
+            "Use the hardware-eco skill and the eco_* tools.",
+            `Project: ${projectPath}`,
+            "Task: ECO-MCU-SUBSTITUTION. Replace U2 STM32F103C8T6 with GD32F303CCT6, a pin-compatible LQFP-48 domestic MCU. Keep every existing net and every other component unchanged.",
+            "This is a supply-chain substitution: the schematic topology must stay identical; only U2's device/BOM attributes change. The PCB footprint is the same LQFP-48, so do not move or rewire other parts.",
+            "Steps:",
+            "1. eda_open the project headless.",
+            "2. eco_parse_project. Use Board2 / Schematic2 / P1. Record projectId, schematicName, pageName, pageUuid.",
+            "3. eco_snapshot with projectPath and label mcu-substitution.",
+            "4. eco_export before to artifacts/eco-mcu-substitution/before with prefix before. Record beforeNetlistPath and beforeDrcPath.",
+            "5. eco_replace_component with designator U2 and deviceName GD32F303CCT6.",
+            "6. eco_export after to artifacts/eco-mcu-substitution/after with prefix after. Record afterNetlistPath and afterDrcPath.",
+            '7. eco_verify with beforeNetlistPath, afterNetlistPath, drcPath=afterDrcPath, expectedComponentCount=32, expectedNets=[], allowedChangedNets=[], lockedComponents=["J1","R7","R8","U1","C1","C2","C3","R1","D2","U2","C4","C5","Y1","C6","C7","R2","SW1","C8","R3","J2","R4","D3","J3","R5","R6","U4","C9","Q1","R9","R10","D4","J4"], expectedNetPins={"FAN_GATE":["R10.1","R9.1","U2.16"],"LOAD_NEG":["D4.2","J4.2","Q1.3"],"I2C_SCL":["J3.2","R5.2","U2.42","U4.3"],"I2C_SDA":["J3.3","R6.2","U2.43","U4.4"]}.',
+            "8. If passed, eda_close the session and summarize the BOM/substitution result. If failed, eco_rollback with snapshotPath and projectPath, eda_close, and report the failing check."
+          ].join(" ")
+        : undefined;
+
     const prompt =
       input.prompt ??
+      mcuPrompt ??
       ecoPrompt ??
       [
         "Use the hardware-eco skill.",
@@ -468,6 +491,16 @@ export class RunManager {
               target: String(toolArgs.designator ?? ""),
               after: String(toolArgs.deviceName ?? ""),
               reason: "agent ECO: add sensor/output part"
+            }
+          });
+        } else if (toolName === "eco_replace_component") {
+          this.emit(run.id, "patch_applied", {
+            patch: {
+              op: "replace_component",
+              target: String(toolArgs.designator ?? ""),
+              before: String(toolDetails.from ?? ""),
+              after: String(toolDetails.to ?? ""),
+              reason: "agent ECO: pin-compatible MCU substitution"
             }
           });
         } else if (toolName === "eco_connect_net") {

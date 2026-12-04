@@ -18,7 +18,7 @@ export function Workbench() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [mode, setMode] = useState<"mock" | "live">("mock");
-  const [task, setTask] = useState<"inspect" | "eco-sensor-output">("eco-sensor-output");
+  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution">("eco-sensor-output");
   const [requireApproval, setRequireApproval] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -37,10 +37,12 @@ export function Workbench() {
 
   const selected = useMemo(() => cases.find((item) => item.id === caseId), [cases, caseId]);
   const canEco = caseId === "case-self-built";
+  const canMcu = caseId === "case-sensor-node";
 
   useEffect(() => {
     if (!canEco && task === "eco-sensor-output") setTask("inspect");
-  }, [canEco, task]);
+    if (!canMcu && task === "eco-mcu-substitution") setTask("inspect");
+  }, [canEco, canMcu, task]);
 
   const start = async () => {
     setBusy(true);
@@ -204,6 +206,23 @@ export function Workbench() {
                     {canEco
                       ? "在自建板上新增温湿度传感器与低边输出，走契约、快照、写入、验证、回滚。"
                       : "仅 case-self-built 基线支持该改版任务。"}
+                  </small>
+                </span>
+              </label>
+              <label className={`task-option ${canMcu ? "" : "disabled"}`}>
+                <input
+                  type="radio"
+                  name="task"
+                  disabled={!canMcu}
+                  checked={task === "eco-mcu-substitution"}
+                  onChange={() => setTask("eco-mcu-substitution")}
+                />
+                <span>
+                  <strong>主控国产替代：STM32F103 → GD32F303CCT6</strong>
+                  <small>
+                    {canMcu
+                      ? "引脚兼容替换，保持全部网络不变；验证引脚级期望与 BOM 变更。"
+                      : "仅 case-sensor-node 完整产品支持该任务。"}
                   </small>
                 </span>
               </label>

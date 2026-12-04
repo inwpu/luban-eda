@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 故障注入 D 已由验证器单测覆盖；案例 B/C、故障注入 E 待做 |
+| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 案例 B（STM32→GD32）已完成；案例 C、故障注入 E 待做 |
 | M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -56,7 +56,16 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | DRC | 0 error |
 | 产物 | before/after 网表、BOM、PNG、DRC、ECO.md |
 
-### 2.4 Web 控制台
+### 2.4 案例 B：主控国产替代
+
+- U2：STM32F103C8T6 → **GD32F303CCT6**（LQFP-48，Pin-to-Pin）；
+- 网表变化：**0**；器件数 32 不变；
+- 原理图 DRC 0 error；
+- PCB 重新导入后 289 走线 / 23 过孔 / DRC 0 违规；
+- BOM：U2 型号/厂商/LCSC 料号更新；
+- 结果工程：`fixtures/case-mcu-substitution/`。
+
+### 2.5 Web 控制台
 
 - 概览：运行统计、系统健康、最近运行、案例；
 - 案例：官方 / 自建 / ECO 后产品；原理图、器件、网络、DRC、产物、契约；
@@ -65,14 +74,14 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 工作台：案例 → 契约 → 任务/模型 → 启动；
 - 设置：BYOK、健康检查、运行时、隐私边界。
 
-### 2.5 验证器与故障注入
+### 2.6 验证器与故障注入
 
 - V0–V3 分层验证；
 - `eco_verify` 支持**引脚级期望网络**，能拦截 SDA/SCL 接反；
 - 单元测试覆盖：SDA/SCL 接反、锁定器件删除、意外网络、器件数不符、DRC error；
 - 文档：`docs/VERIFICATION.md`。
 
-### 2.6 工程质量
+### 2.7 工程质量
 
 - `npm run typecheck` 通过；
 - `npm test` **13/13** 通过（含 ECO 验证器故障注入）；
@@ -127,7 +136,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 1 | 环境可复现 | ✅ M0 |
 | 2 | EDA 真接入 | ✅ M0 |
 | 3 | 案例 A | ✅ 原理图 ECO + PCB 布线 + DRC 0 违规 + Gerber 已通过 |
-| 4 | 案例 B | ⬜ M2 |
+| 4 | 案例 B | ✅ STM32F103→GD32F303CCT6，0 网络变化 + BOM 更新 |
 | 5 | 案例 C | ⬜ M2 |
 | 6 | 故障注入 D | ✅ 验证器单测已覆盖错误引脚/意外网络 |
 | 7 | 故障注入 E | ⬜ 中断回滚的真实运行待做 |

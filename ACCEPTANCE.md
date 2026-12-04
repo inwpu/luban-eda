@@ -9,7 +9,9 @@
 | 3.2 | PCB 布局 | 自动布局完成，32/32 封装在板内 | PCB 文档 | ✅ 已完成 |
 | 3.3 | PCB 布线 | 290 走线 / 23 过孔，DRC 0 违规 | PCB 文档 + DRC | ✅ 已完成 |
 | 3.4 | 制造文件 | Gerber / Pick-and-Place / PDF / BOM | `fixtures/case-sensor-node/pcb` | ✅ 已完成（STEP 未导出） |
-| 4 | 案例 B | 引脚映射正确、锁定网络不变、ERC 通过 | 引脚对照表 + 产物 | M2 |
+| 4 | 案例 B | 引脚映射正确、锁定网络不变、ERC 通过 | `fixtures/case-mcu-substitution` | ✅ 已完成（0 网络变化） |
+| 4.1 | MCU 替换 | STM32F103C8T6 → GD32F303CCT6，BOM 更新 | 网表 + BOM | ✅ |
+| 4.2 | 替换后 PCB | 289 走线 / 23 过孔 / DRC 0 | PCB 文档 | ✅ |
 | 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | diff + BOM | M2 |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | `packages/pi-luban/test/verify.test.ts` | ✅ 单测覆盖 |
 | 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |

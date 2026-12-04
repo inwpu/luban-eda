@@ -240,6 +240,66 @@ return { designator: a.designator, removed };
   });
 
   pi.registerTool({
+    name: "eco_replace_component",
+    label: "Replace component",
+    description:
+      "Replace a component by designator with another library device while keeping the designator and placement. Use for pin-compatible MCU/part substitution.",
+    parameters: Type.Object({
+      sessionId: Type.String(),
+      projectId: Type.String(),
+      schematicName: Type.String(),
+      pageName: Type.String(),
+      designator: Type.String(),
+      deviceName: Type.String({ description: "Exact target library device name, e.g. GD32F303CCT6" })
+    }),
+    async execute(_id, params) {
+      const sessionId = String(params.sessionId);
+      const args = {
+        projectId: String(params.projectId),
+        schematicName: String(params.schematicName),
+        pageName: String(params.pageName),
+        designator: String(params.designator),
+        deviceName: String(params.deviceName)
+      };
+      const result = await invokeEditor(
+        sessionId,
+        `
+const a = ${JSON.stringify(args)};
+const identity = { projectId: a.projectId, schematicName: a.schematicName, pageName: a.pageName };
+const comp = await eda.sch_SourcePrimitiveComponent.get({ ...identity, designator: a.designator });
+if (!comp.ok) throw new Error(JSON.stringify(comp.error));
+const found = await eda.lib_Device.search(a.deviceName, undefined, undefined, undefined, 8, 1);
+const device = (found || []).find((x) => x.name === a.deviceName) || (found || [])[0];
+if (!device) throw new Error('device not found: ' + a.deviceName);
+const replaced = await eda.sch_SourcePrimitiveComponent.replace({
+  ...identity,
+  primitiveId: comp.value.primitiveId,
+  libraryUuid: device.libraryUuid,
+  name: device.name
+});
+if (!replaced.ok) throw new Error(JSON.stringify(replaced.error));
+await eda.sch_SourceDocument.waitForPersistReady({ projectId: a.projectId, timeoutMs: 120000 });
+const after = await eda.sch_SourcePrimitiveComponent.get({ ...identity, designator: a.designator });
+return {
+  designator: a.designator,
+  from: comp.value.properties?.DeviceName || comp.value.properties?.['Manufacturer Part'] || '',
+  to: device.name,
+  primitiveId: replaced.value?.primitiveId || comp.value.primitiveId,
+  pins: after.ok ? after.value.pins : []
+};
+`
+      );
+      const replacement = result as { from?: string; to?: string };
+      return ok(result, {
+        phase: "apply",
+        designator: args.designator,
+        from: replacement.from,
+        to: replacement.to
+      });
+    }
+  });
+
+  pi.registerTool({
     name: "eco_connect_net",
     label: "Connect pins to a net",
     description:

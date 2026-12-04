@@ -1,0 +1,12 @@
+{
+  "state": "passed",
+  "totalCount": 0,
+  "violations": [],
+  "stats": {
+    "layers": 2,
+    "components": 32,
+    "tracks": 289,
+    "vias": 23,
+    "board_mm": [80, 60]
+  }
+}

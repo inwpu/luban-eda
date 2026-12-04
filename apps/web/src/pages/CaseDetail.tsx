@@ -100,6 +100,15 @@ export function CaseDetail() {
             <Stat label="DRC warning" value={String(summary.drc.warning)} tone={summary.drc.warning ? "warn" : ""} />
           </div>
           <SummaryOverview summary={summary} />
+          {summary.mcuSubstitution && (
+            <div className="pcb-badge-row mcu-row">
+              <Badge tone="info">MCU 国产替代</Badge>
+              <span>
+                {summary.mcuSubstitution.from} → {summary.mcuSubstitution.to} · 网络变化{" "}
+                {summary.mcuSubstitution.netlistChanges ?? 0}
+              </span>
+            </div>
+          )}
           {summary.pcb?.routed && (
             <div className="pcb-badge-row">
               <Badge tone="good">PCB 已布线</Badge>

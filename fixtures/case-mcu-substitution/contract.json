@@ -1,0 +1,35 @@
+{
+  "change_id": "ECO-MCU-SUBSTITUTION-001",
+  "base_project": "fixtures/case-mcu-substitution/project/LubanSensorNode 1796356204813.eprj3",
+  "request": {
+    "type": "custom",
+    "description": "供应链国产替代：U2 由 STM32F103C8T6 替换为 GD32F303CCT6（LQFP-48），保持全部网络、外设与 PCB 封装不变；验证引脚级期望、DRC 与 BOM 变更"
+  },
+  "locked": {
+    "nets": ["USB_5V", "3V3", "GND", "NRST", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA", "FAN_GATE", "LOAD_NEG"],
+    "components": ["J1", "U1", "U2", "U4", "Q1", "Y1", "J2", "J3", "J4"]
+  },
+  "constraints": {
+    "mcu_from": "STM32F103C8T6",
+    "mcu_to": "GD32F303CCT6",
+    "package": "LQFP-48",
+    "netlist_changes": 0
+  },
+  "allowed_changes": [
+    {
+      "op": "replace_component",
+      "targets": ["U2"],
+      "reason": "国产 Pin-to-Pin 替代，封装与引脚号保持兼容"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "zero_new_errors",
+    "drc": "zero_new_errors",
+    "locked_unchanged": "strict",
+    "netlist_diff": "subset_of_allowed",
+    "bom_delta": "report_only",
+    "datasheet_invariants": "report_only",
+    "evidence_hash": "required"
+  }
+}

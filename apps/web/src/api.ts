@@ -88,6 +88,12 @@ export interface Summary {
   changes?: SummaryChange[];
   locked?: { nets?: string[]; components?: string[] };
   verification?: SummaryVerification[];
+  mcuSubstitution?: {
+    from: string;
+    to: string;
+    supplierPart?: string;
+    netlistChanges?: number;
+  };
   pcb?: {
     routed?: boolean;
     layers?: number;
@@ -203,7 +209,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
-    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",

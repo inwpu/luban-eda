@@ -1,0 +1,40 @@
+{
+  "error": 0,
+  "warning": 3,
+  "items": [
+    {
+      "type": "warn",
+      "rule": "OBJECTOUTSIDESHEET",
+      "primitives": [
+        "GND"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "primitives": [
+        "2",
+        "2",
+        "3",
+        "4",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "17",
+        "18",
+        "19"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "primitives": [
+        "1",
+        "6",
+        "1"
+      ]
+    }
+  ]
+}
