@@ -182,21 +182,23 @@ export class RunManager {
     try {
       const contract = await this.loadContract(input.caseId);
       await sleep(d);
-      this.emit(run.id, "plan_created", {
-        contract,
-        steps: [
-          "open-project",
-          "snapshot",
-          "read-project",
-          "extract-constraints",
-          "apply-patches",
-          "wait-for-persist",
-          "export-netlist-bom",
-          "run-erc-drc",
-          "semantic-diff",
-          "human-approval"
-        ]
-      });
+      if (!input.requireApproval) {
+        this.emit(run.id, "plan_created", {
+          contract,
+          steps: [
+            "open-project",
+            "snapshot",
+            "read-project",
+            "extract-constraints",
+            "apply-patches",
+            "wait-for-persist",
+            "export-netlist-bom",
+            "run-erc-drc",
+            "semantic-diff",
+            "human-approval"
+          ]
+        });
+      }
 
       for (const [toolName, args] of [
         ["eda_detect", {}],
