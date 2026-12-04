@@ -18,6 +18,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
+  task?: "inspect" | "eco-sensor-output";
 }
 
 interface PendingApproval {
@@ -37,6 +38,7 @@ export class RunManager {
   private children = new Map<string, ChildProcessWithoutNullStreams>();
   private aborted = new Set<string>();
   private failures = new Set<string>();
+  private verified = new Set<string>();
 
   constructor(
     private store: Store,
@@ -59,7 +61,8 @@ export class RunManager {
     this.emit(id, "run_started", {
       caseId: input.caseId,
       mode: input.mode,
-      model: run.model
+      model: run.model,
+      task: input.task ?? "inspect"
     });
 
     if (input.requireApproval) {
@@ -283,8 +286,29 @@ export class RunManager {
 
   private async runLive(run: Run, input: StartRunInput): Promise<void> {
     const projectPath = await resolveCaseProject(input.caseId);
+    const ecoPrompt =
+      projectPath && input.task === "eco-sensor-output"
+        ? [
+            "Use the hardware-eco skill and the eco_* tools.",
+            `Project: ${projectPath}`,
+            "Task: ECO-SENSOR-OUTPUT. Add an AHT20 temperature/humidity sensor and a low-side MOSFET output to the existing 25-part USB-C STM32F103 sensor node.",
+            "Locked invariants: USB_5V, 3V3, GND, NRST, OSC_IN, OSC_OUT, SWDIO, SWCLK, I2C_SCL, I2C_SDA, LED_PWR, LED_USER, LED_USER_A; components J1, U1, U2, Y1, J2, J3, R5, R6. Do not remove or move existing components.",
+            "Steps:",
+            "1. eda_open the project headless.",
+            "2. eco_parse_project. Use Board2 / Schematic2 / P1. Record projectId, schematicName, pageName, pageUuid.",
+            "3. eco_snapshot with projectPath and label sensor-output.",
+            "4. eco_export before to artifacts/eco-sensor-output/before with prefix before. Record beforeNetlistPath, beforeDrcPath.",
+            "5. eco_add_component: U4 device AHT20 at x=280 y=400 value=AHT20; C9 device 0603 at x=400 y=400 value=100nF; Q1 device AO3400 at x=280 y=550 value=AO3400; R9 device 0402 at x=400 y=520 value=100; R10 device 0402 at x=400 y=580 value=10k; D4 device 1N4148 at x=480 y=550 value=1N4148; J4 device KF2EDGK-5.08-2P at x=600 y=680 value=LOAD.",
+            "6. eco_connect_net: net 3V3 pins U4.2 C9.1 D4.1 J4.1; net GND pins U4.5 C9.2 Q1.2 R10.2; net I2C_SCL pin U4.3; net I2C_SDA pin U4.4; net FAN_GATE pins U2.16 R9.1 R10.1; net LOAD_NEG pins Q1.3 D4.2 J4.2.",
+            "7. eco_export after to artifacts/eco-sensor-output/after with prefix after. Record afterNetlistPath and afterDrcPath.",
+            '8. eco_verify with beforeNetlistPath, afterNetlistPath, drcPath=afterDrcPath, expectedComponentCount=32, expectedNets=["FAN_GATE","LOAD_NEG","I2C_SCL","I2C_SDA","3V3","GND"], allowedChangedNets=["3V3","GND","I2C_SCL","I2C_SDA","FAN_GATE","LOAD_NEG"], lockedComponents=["J1","U1","U2","Y1","J2","J3","R5","R6"].',
+            "9. If passed, eda_close the session and summarize the added sensor/output with the verification checks.",
+            "10. If failed, eco_rollback with snapshotPath and projectPath, eda_close, and report the failing check. Do not claim success without eco_verify passing."
+          ].join(" ")
+        : undefined;
     const prompt =
       input.prompt ??
+      ecoPrompt ??
       [
         "Use the hardware-eco skill.",
         `Case: ${input.caseId}.`,
@@ -372,6 +396,7 @@ export class RunManager {
     let stderrBuffer = "";
     let textBuffer = "";
     let textTimer: NodeJS.Timeout | undefined;
+    const toolArgsById = new Map<string, Record<string, unknown>>();
     const flushText = () => {
       if (textTimer) {
         clearTimeout(textTimer);
@@ -391,6 +416,7 @@ export class RunManager {
     const handleRecord = (record: Record<string, unknown>) => {
       const type = String(record.type ?? "");
       if (type === "tool_execution_start") {
+        toolArgsById.set(String(record.toolCallId ?? ""), (record.args ?? {}) as Record<string, unknown>);
         this.emit(run.id, "tool_call", {
           phase: "start",
           toolName: record.toolName,
@@ -416,6 +442,56 @@ export class RunManager {
           durationMs: record.durationMs,
           result: summarizeToolResult(record.result)
         });
+
+        const toolName = String(record.toolName ?? "");
+        const toolArgs =
+          toolArgsById.get(String(record.toolCallId ?? "")) ??
+          ((record.args ?? {}) as Record<string, unknown>);
+        const toolDetails = ((record.result as { details?: Record<string, unknown> })?.details ??
+          {}) as Record<string, unknown>;
+
+        if (toolName === "eco_add_component") {
+          this.emit(run.id, "patch_applied", {
+            patch: {
+              op: "add_component",
+              target: String(toolArgs.designator ?? ""),
+              after: String(toolArgs.deviceName ?? ""),
+              reason: "agent ECO: add sensor/output part"
+            }
+          });
+        } else if (toolName === "eco_connect_net") {
+          this.emit(run.id, "patch_applied", {
+            patch: {
+              op: "connect_net",
+              target: String(toolArgs.net ?? ""),
+              reason: "agent ECO: connect pins to net"
+            }
+          });
+        } else if (toolName === "eco_export") {
+          const artifacts = (toolDetails.artifacts ?? {}) as Record<string, string>;
+          for (const [name, path] of Object.entries(artifacts)) {
+            this.emit(run.id, "artifact_written", { name, path });
+          }
+        } else if (toolName === "eco_verify") {
+          const checks = (toolDetails.checks ?? []) as Array<Record<string, unknown>>;
+          for (const check of checks) {
+            this.emit(run.id, "verification_result", {
+              level: String(check.level ?? "V2"),
+              name: String(check.name ?? "eco check"),
+              status: String(check.status ?? "failed"),
+              detail: String(check.detail ?? "")
+            });
+          }
+          if (toolDetails.passed === true) {
+            this.verified.add(run.id);
+            this.failures.delete(run.id);
+          } else {
+            this.failures.add(run.id);
+          }
+        } else if (toolName === "eco_rollback") {
+          this.failures.add(run.id);
+          this.emit(run.id, "error", { message: "agent rolled back the ECO after a failed check" });
+        }
       } else if (type === "message_update") {
         const update = record.assistantMessageEvent as
           | { type?: string; delta?: string }
@@ -433,7 +509,14 @@ export class RunManager {
         settled = true;
         clearTimeout(timeout);
         flushText();
-        this.finish(run.id, "passed", "agent settled");
+        if (input.task === "eco-sensor-output" && !this.verified.has(run.id)) {
+          this.failures.add(run.id);
+          this.emit(run.id, "error", {
+            message: "ECO task finished without a passing eco_verify"
+          });
+        }
+        const result = this.failures.has(run.id) ? "failed" : "passed";
+        this.finish(run.id, result, "agent settled");
       }
     };
 

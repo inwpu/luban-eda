@@ -18,6 +18,7 @@ export function Workbench() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [mode, setMode] = useState<"mock" | "live">("mock");
+  const [task, setTask] = useState<"inspect" | "eco-sensor-output">("eco-sensor-output");
   const [requireApproval, setRequireApproval] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -35,6 +36,11 @@ export function Workbench() {
   }, [caseId]);
 
   const selected = useMemo(() => cases.find((item) => item.id === caseId), [cases, caseId]);
+  const canEco = caseId === "case-self-built";
+
+  useEffect(() => {
+    if (!canEco && task === "eco-sensor-output") setTask("inspect");
+  }, [canEco, task]);
 
   const start = async () => {
     setBusy(true);
@@ -43,7 +49,8 @@ export function Workbench() {
       const run = await api.startRun({
         caseId,
         mode,
-        requireApproval
+        requireApproval,
+        task
       });
       navigate(`/runs/${run.id}`);
     } catch (err) {
@@ -168,6 +175,38 @@ export function Workbench() {
                 <strong>实时运行</strong>
                 <span>用评审自己的 Key 启动 Pi + DeepSeek，真实调用 EDA CLI。</span>
               </button>
+            </div>
+            <div className="task-select">
+              <div className="table-title">任务</div>
+              <label className="task-option">
+                <input
+                  type="radio"
+                  name="task"
+                  checked={task === "inspect"}
+                  onChange={() => setTask("inspect")}
+                />
+                <span>
+                  <strong>只读巡检</strong>
+                  <small>读取器件/网络，导出网表/BOM，跑 DRC；不写工程。</small>
+                </span>
+              </label>
+              <label className={`task-option ${canEco ? "" : "disabled"}`}>
+                <input
+                  type="radio"
+                  name="task"
+                  disabled={!canEco}
+                  checked={task === "eco-sensor-output"}
+                  onChange={() => setTask("eco-sensor-output")}
+                />
+                <span>
+                  <strong>真实改版：新增 AHT20 + MOSFET 输出</strong>
+                  <small>
+                    {canEco
+                      ? "在自建板上新增温湿度传感器与低边输出，走契约、快照、写入、验证、回滚。"
+                      : "仅 case-self-built 基线支持该改版任务。"}
+                  </small>
+                </span>
+              </label>
             </div>
             <label className="check-row">
               <input

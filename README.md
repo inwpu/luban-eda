@@ -23,17 +23,58 @@
 
 ![概览：运行统计、系统健康、最近运行与案例](docs/demo.png)
 
-运行详情：实时 DAG、工具事件、Markdown 输出、验证阶梯与审批。
+**真实 ECO 运行**：Agent 在 25 器件基线上新增 AHT20 传感器 + MOSFET 输出，
+13 个 patch、32 器件、18 网络，`eco_verify` 通过。
 
-![运行详情](docs/demo-run.png)
+![运行详情：真实 ECO](docs/demo-run.png)
 
-案例详情：真实原理图 PNG、器件/网络、DRC、产物与契约。
+**ECO 后的完整产品**：USB-C 环境监测节点（AHT20 + AO3400 输出），
+真实网表/BOM/PNG/DRC。
 
-![案例详情](docs/demo-case.png)
+![案例详情：完整产品](docs/demo-case.png)
 
-工作台：选择案例 → 审阅契约 → 选择模型与执行方式 → 启动。
+**工作台**：选择基线案例 → 审阅 ECO 契约 → 选择模型/任务 → 启动。
 
 ![工作台](docs/demo-workbench.png)
+
+基线工程（25 器件 / 16 网络）：
+
+![基线工程](docs/demo-baseline.png)
+
+## 真实 ECO 演示：开发板 → 环境监测节点
+
+`case-self-built` 是一块 25 器件的 USB-C STM32F103 开发板。Agent 执行
+`task=eco-sensor-output` 后，把它升级为可用的环境监测节点：
+
+| 新增 | 器件 | 作用 |
+| --- | --- | --- |
+| U4 | AHT20 | I2C 温湿度传感器 |
+| C9 | 100nF | AHT20 去耦 |
+| Q1 | AO3400 | 低边 MOSFET 输出 |
+| R9 / R10 | 100Ω / 10k | 栅极串联与下拉 |
+| D4 | 1N4148 | 感性负载续流 |
+| J4 | 5.08mm 2P | 风扇/继电器端子 |
+
+Agent 的实际动作序列：
+
+```text
+eco_parse_project → eco_snapshot → eco_export(before)
+→ eco_add_component × 7
+→ eco_connect_net × 6（3V3 / GND / I2C_SCL / I2C_SDA / FAN_GATE / LOAD_NEG）
+→ eco_export(after) → eco_verify
+```
+
+验证结果：
+
+- 器件：25 → **32**
+- 网络：16 → **18**
+- 变更网络：`3V3`、`GND`、`I2C_SCL`、`I2C_SDA`、`FAN_GATE`、`LOAD_NEG`
+- 意外变更：**0**
+- DRC：**0 error**
+- 锁定器件/网络缺失：**0**
+- 产物：before/after 网表、BOM、PNG、DRC、ECO.md
+
+结果工程见 `fixtures/case-sensor-node/`。
 
 ## 为什么不是换壳
 
@@ -165,13 +206,17 @@ Pi Extension: eda_* / eco_*
 | 案例 | 来源 | 内容 | 已采集效果 |
 | --- | --- | --- | --- |
 | `case-official` | 客户端官方示例 | 波形产生与变换（33 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
-| `case-self-built` | 本仓库脚本创建 | USB-C 供电的 STM32F103 传感器节点（25 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
+| `case-self-built` | 本仓库脚本创建 | USB-C 供电的 STM32F103 传感器节点（25 器件 / 16 网络），作为 ECO 基线 | 网表、BOM、PNG、DRC 0 error / 1 warning |
+| `case-sensor-node` | Agent 真实 ECO 生成 | 同板新增 AHT20 温湿度传感器 + AO3400 低边输出（**32 器件 / 18 网络**） | 网表、BOM、PNG、DRC 0 error / 2 warning；`eco_verify` 0 意外变更 |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |
 
 > `case-01` 的 diff 是演示数据，用于让评审在没有本地 EDA 工程时也能看到交互；
-> `case-official` / `case-self-built` 的网表、BOM、PNG、DRC 都是真实导出。
+> `case-official` / `case-self-built` / `case-sensor-node` 的网表、BOM、PNG、DRC 都是真实导出。
+> `case-sensor-node` 不是手工画的：它由 Agent 在 `case-self-built` 基线上通过
+> `eco_snapshot → eco_add_component → eco_connect_net → eco_export → eco_verify`
+> 真实写入生成，验证 32 器件、6 个变更网络、0 意外变更、0 DRC error。
 > 官方 `.eprj2` 二进制不提交，使用 `scripts/capture-case.ts` 从客户端示例目录采集。
 
 ## 模型

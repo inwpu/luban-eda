@@ -63,10 +63,21 @@ function summarize(event: RunEvent): string {
   const payload = event.payload;
   if (event.type === "tool_call") {
     const phase = payload.phase ?? "";
-    const name = payload.toolName ?? "";
-    if (phase === "start") return `→ ${name}`;
+    const name = String(payload.toolName ?? "");
+    const args = (payload.args ?? {}) as Record<string, unknown>;
+    if (phase === "start") {
+      if (name === "eco_add_component") {
+        return `+ ${String(args.designator ?? "?")} (${String(args.deviceName ?? "?")})`;
+      }
+      if (name === "eco_connect_net") {
+        return `~ ${String(args.net ?? "?")}`;
+      }
+      if (name === "eco_verify") return "verify ECO";
+      if (name === "eco_export") return `export ${String(args.prefix ?? "")}`;
+      return `→ ${name}`;
+    }
     if (phase === "end") return `← ${name} ${payload.isError ? "ERROR" : "ok"}`;
-    return String(name);
+    return name;
   }
   if (event.type === "verification_result") {
     return `${payload.level ?? ""} ${payload.name ?? ""} ${payload.status ?? ""}`;

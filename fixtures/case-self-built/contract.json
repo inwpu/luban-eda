@@ -1,35 +1,68 @@
 {
-  "change_id": "SELF-BUILT-READONLY-002",
+  "change_id": "ECO-SENSOR-OUTPUT-001",
   "base_project": "fixtures/case-self-built/project/LubanSensorNode 1796356204813.eprj3",
   "request": {
     "type": "custom",
-    "description": "只读巡检 USB-C 供电的 STM32F103 传感器节点：25 个器件 / 16 个网络，导出网表与 BOM，运行 DRC；不写入工程"
+    "description": "把 USB-C STM32F103 开发板升级为可用的环境监测节点：新增 AHT20 温湿度传感器（I2C）和 AO3400 低边输出（5.08mm 端子，可驱动风扇/继电器），保持现有供电、MCU、晶振、复位、SWD、I2C 与 LED 网络不变"
   },
   "locked": {
-    "nets": ["USB_5V", "3V3", "GND", "NRST", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA"],
-    "components": ["J1", "U1", "U2", "Y1", "J2", "J3"]
+    "nets": ["USB_5V", "3V3", "GND", "NRST", "OSC_IN", "OSC_OUT", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA", "LED_PWR", "LED_USER", "LED_USER_A"],
+    "components": ["J1", "U1", "U2", "Y1", "J2", "J3", "R5", "R6"]
   },
   "constraints": {
     "usb_input_v": 5.0,
     "rail_3v3_v": 3.3,
     "mcu": "STM32F103C8T6",
-    "crystal_hz": 8000000
+    "sensor": "AHT20",
+    "output": "AO3400 low-side",
+    "expected_component_count": 32,
+    "expected_new_nets": ["FAN_GATE", "LOAD_NEG"]
   },
   "allowed_changes": [
     {
-      "op": "update_attribute",
-      "targets": [],
-      "reason": "只读巡检；不允许写入工程。真实改版时在此列出允许变更"
+      "op": "add_component",
+      "targets": ["U4"],
+      "reason": "AHT20 温湿度传感器"
+    },
+    {
+      "op": "add_component",
+      "targets": ["C9"],
+      "reason": "AHT20 100nF 去耦"
+    },
+    {
+      "op": "add_component",
+      "targets": ["Q1"],
+      "reason": "AO3400 低边开关"
+    },
+    {
+      "op": "add_component",
+      "targets": ["R9", "R10"],
+      "reason": "栅极 100Ω 串联与 10k 下拉"
+    },
+    {
+      "op": "add_component",
+      "targets": ["D4"],
+      "reason": "感性负载续流二极管"
+    },
+    {
+      "op": "add_component",
+      "targets": ["J4"],
+      "reason": "5.08mm 2P 输出端子"
+    },
+    {
+      "op": "connect_net",
+      "targets": ["3V3", "GND", "I2C_SCL", "I2C_SDA", "FAN_GATE", "LOAD_NEG"],
+      "reason": "传感器 I2C、MOSFET 栅极与负载回路"
     }
   ],
   "verify": {
     "format": "required",
-    "erc": "report_only",
-    "drc": "report_only",
+    "erc": "zero_new_errors",
+    "drc": "zero_new_errors",
     "locked_unchanged": "strict",
-    "netlist_diff": "report_only",
+    "netlist_diff": "subset_of_allowed",
     "bom_delta": "report_only",
-    "datasheet_invariants": "skip",
+    "datasheet_invariants": "report_only",
     "evidence_hash": "required"
   }
 }

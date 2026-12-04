@@ -12,9 +12,12 @@
 | 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |
 | 8.1 | 工程效果 | 真实原理图 PNG + 器件/网络/DRC/diff 可查看 | `fixtures/*/summary.json` + preview | M0 |
 | 8.2 | 官方案例 | 打开官方示例并导出网表/BOM/PNG/DRC | `fixtures/case-official` | M0 |
-| 8.3 | 自建案例 | 脚本创建 `.eprj3`，含 R1/LED/VCC/GND | `fixtures/case-self-built` | M0 |
+| 8.3 | 自建案例 | 脚本创建 `.eprj3`：USB-C → AMS1117 → STM32F103 最小系统，25 器件 / 16 网络 | `fixtures/case-self-built` | M0 |
 | 8.4 | 评审 BYOK | 前端填写 provider/model/key，仅内存保存并用于运行 | Web 设置 + `/api/model-config` | M0 |
 | 8.5 | 人工干预 | 运行前审批、拒绝、终止 | Web 审批条 + `/approve` `/reject` `/abort` | M0 |
+| 8.6 | 真实 ECO | Agent 在 25 器件基线上新增 AHT20 + MOSFET 输出，达到 32 器件 / 18 网络 | `case-sensor-node` + `artifacts/eco-sensor-output` | M0 |
+| 8.7 | ECO 验证 | 0 意外网络变更、0 DRC error、锁定器件/网络 0 缺失 | `eco_verify` 输出 + 前后网表 | M0 |
+| 8.8 | ECO 可回滚 | 快照/回滚工具可用，失败不保留半成品 | `eco_snapshot` / `eco_rollback` | M0 |
 | 9 | DeepSeek 主模型 | 3 案例至少 1 轮完整通过 | 运行记录 | M2 |
 | 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | docs/model-matrix.md | M3 |
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | 事件库 + artifacts | M2 |

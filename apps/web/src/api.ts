@@ -186,6 +186,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
+    task?: "inspect" | "eco-sensor-output";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",

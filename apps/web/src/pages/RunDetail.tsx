@@ -336,6 +336,27 @@ function verificationFromEvents(events: RunEvent[]): Record<string, string> {
 }
 
 function patchesFromEvents(events: RunEvent[]): Array<Record<string, unknown>> {
+  const ecoPatches: Array<Record<string, unknown>> = [];
+  for (const event of events) {
+    if (event.type !== "tool_call" || event.payload.phase !== "start") continue;
+    const name = String(event.payload.toolName ?? "");
+    const args = (event.payload.args ?? {}) as Record<string, unknown>;
+    if (name === "eco_add_component") {
+      ecoPatches.push({
+        op: "add_component",
+        target: String(args.designator ?? ""),
+        after: String(args.deviceName ?? ""),
+        reason: "agent ECO: add sensor/output part"
+      });
+    } else if (name === "eco_connect_net") {
+      ecoPatches.push({
+        op: "connect_net",
+        target: String(args.net ?? ""),
+        reason: "agent ECO: connect pins to net"
+      });
+    }
+  }
+  if (ecoPatches.length > 0) return ecoPatches;
   return events
     .filter((event) => event.type === "patch_proposed" || event.type === "patch_applied")
     .map((event) => (event.payload.patch as Record<string, unknown>) ?? {});
