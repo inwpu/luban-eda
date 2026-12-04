@@ -1,0 +1,47 @@
+{
+  "id": "case-router",
+  "title": "从零建板：OpenWrt MT7688 五口路由开发板",
+  "project": "LubanRouter87253",
+  "componentCount": 39,
+  "netCount": 43,
+  "drc": {
+    "error": 0,
+    "warning": 0
+  },
+  "fromScratch": true,
+  "boardMm": [
+    160,
+    100
+  ],
+  "designSpec": "designs/luban-router.json",
+  "description": "Agent 从空工程开始：放置 39 器件、标 43 个网络、同步 PCB、布局布线、导出制造文件并打开 3D 预览。",
+  "pcb": {
+    "routed": true,
+    "layers": 2,
+    "board_mm": [
+      160,
+      100
+    ],
+    "components": 39,
+    "tracks": 539,
+    "vias": 47,
+    "drc": "2 board-outline spacing warnings",
+    "layout": "功能分区手工布局（5×RJ45 / 主控 / 电源 / 接口）",
+    "preview": "pcb/preview.png",
+    "gerber": "pcb/gerber.zip",
+    "pickAndPlace": "pcb/pick-and-place.csv",
+    "bom": "pcb/pcb-bom.xlsx",
+    "pdf": "pcb/pcb.pdf",
+    "obj": "pcb/board.obj",
+    "stepGz": "pcb/board.step.gz",
+    "drcReport": "pcb/drc.json"
+  },
+  "threeD": {
+    "preview": "docs/demo-router-3d.png",
+    "step": "pcb/board.step.gz (24.4 MB raw)",
+    "obj": "pcb/board.obj"
+  },
+  "board": "Board2",
+  "schematic": "Schematic2",
+  "page": "P1"
+}

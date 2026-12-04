@@ -1,0 +1,3872 @@
+{
+    "version": "2.0.0",
+    "projectId": "8b8b5a3dff664405f172baa9573ad4170b0475d99cfcc6b96e9ca615f27c7cfd",
+    "components": {
+        "gge1": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "1d19e8bad9a0df18",
+                "Footprint": "0a5a54f174f9d3ca",
+                "PCB Layer": "Default",
+                "Symbol": "d3037b9c79b10621",
+                "Designator": "U1",
+                "Channel ID": "$1I2",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "984.25,1574.8,0,270,0,0,49.213,0,0",
+                "3D Model Title": "LCC-61_L40.0-W25.0-P1.50",
+                "3D Model": "949191f40408436e8d57e22bc96730e0",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "LCC-61(25x40x1.5mm)",
+                "Manufacturer Part": "MT7688核心板L107",
+                "Manufacturer": "",
+                "Supplier Part": "C2844011",
+                "LCSC Part Name": "MT7688核心板L107",
+                "Unique ID": "gge1",
+                "DeviceName": "MT7688核心板L107",
+                "FootprintName": "LCC-61_L40.0-W25.0-P1.50"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "ANT1",
+                    "number": "1",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "GND",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "MDI_RP_P0",
+                    "number": "3",
+                    "net": "ETH1_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "MDI_RN_P0",
+                    "number": "4",
+                    "net": "ETH1_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "MDI_TP_P0",
+                    "number": "5",
+                    "net": "ETH1_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "MDI_TN_P0",
+                    "number": "6",
+                    "net": "ETH1_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "MDI_TP_P1",
+                    "number": "7",
+                    "net": "ETH2_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "MDI_TN_P1",
+                    "number": "8",
+                    "net": "ETH2_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "MDI_RP_P1",
+                    "number": "9",
+                    "net": "ETH2_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "MDI_RN_P1",
+                    "number": "10",
+                    "net": "ETH2_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "MDI_RP_P2",
+                    "number": "11",
+                    "net": "ETH3_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "MDI_RN_P2",
+                    "number": "12",
+                    "net": "ETH3_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "13": {
+                    "name": "MDI_TP_P2",
+                    "number": "13",
+                    "net": "ETH3_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "13"
+                    }
+                },
+                "14": {
+                    "name": "MDI_TN_P2",
+                    "number": "14",
+                    "net": "ETH3_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "14"
+                    }
+                },
+                "15": {
+                    "name": "MDI_TP_P3",
+                    "number": "15",
+                    "net": "ETH4_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "15"
+                    }
+                },
+                "16": {
+                    "name": "MDI_TN_P3",
+                    "number": "16",
+                    "net": "ETH4_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "16"
+                    }
+                },
+                "17": {
+                    "name": "MDI_RP_P3",
+                    "number": "17",
+                    "net": "ETH4_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "17"
+                    }
+                },
+                "18": {
+                    "name": "MDI_RN_P3",
+                    "number": "18",
+                    "net": "ETH4_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "18"
+                    }
+                },
+                "19": {
+                    "name": "MDI_RP_P4",
+                    "number": "19",
+                    "net": "ETH5_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "19"
+                    }
+                },
+                "20": {
+                    "name": "MDI_RN_P4",
+                    "number": "20",
+                    "net": "ETH5_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "20"
+                    }
+                },
+                "21": {
+                    "name": "MDI_TP_P4",
+                    "number": "21",
+                    "net": "ETH5_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "21"
+                    }
+                },
+                "22": {
+                    "name": "MDI_TN_P4",
+                    "number": "22",
+                    "net": "ETH5_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "22"
+                    }
+                },
+                "23": {
+                    "name": "USB_DP",
+                    "number": "23",
+                    "net": "USB_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "23"
+                    }
+                },
+                "24": {
+                    "name": "USB_DM",
+                    "number": "24",
+                    "net": "USB_DM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "24"
+                    }
+                },
+                "25": {
+                    "name": "GND",
+                    "number": "25",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "25"
+                    }
+                },
+                "26": {
+                    "name": "GND",
+                    "number": "26",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "26"
+                    }
+                },
+                "27": {
+                    "name": "GND",
+                    "number": "27",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "27"
+                    }
+                },
+                "28": {
+                    "name": "3V3",
+                    "number": "28",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "28"
+                    }
+                },
+                "29": {
+                    "name": "3V3",
+                    "number": "29",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "29"
+                    }
+                },
+                "30": {
+                    "name": "SPI_WP",
+                    "number": "30",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "30"
+                    }
+                },
+                "31": {
+                    "name": "SPI_HOLD",
+                    "number": "31",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "31"
+                    }
+                },
+                "32": {
+                    "name": "REF_CLKO",
+                    "number": "32",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "32"
+                    }
+                },
+                "33": {
+                    "name": "WDT_RST_N",
+                    "number": "33",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "33"
+                    }
+                },
+                "34": {
+                    "name": "EPHY_LED4_N",
+                    "number": "34",
+                    "net": "ETH5_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "34"
+                    }
+                },
+                "35": {
+                    "name": "EPHY_LED3_N",
+                    "number": "35",
+                    "net": "ETH4_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "35"
+                    }
+                },
+                "36": {
+                    "name": "EPHY_LED2_N",
+                    "number": "36",
+                    "net": "ETH3_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "36"
+                    }
+                },
+                "37": {
+                    "name": "EPHY_LED1_N",
+                    "number": "37",
+                    "net": "ETH2_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "37"
+                    }
+                },
+                "38": {
+                    "name": "EPHY_LED0_N",
+                    "number": "38",
+                    "net": "ETH1_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "38"
+                    }
+                },
+                "39": {
+                    "name": "WLED_N",
+                    "number": "39",
+                    "net": "SYS_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "39"
+                    }
+                },
+                "40": {
+                    "name": "UART_TXD1",
+                    "number": "40",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "40"
+                    }
+                },
+                "41": {
+                    "name": "UART_RXD1",
+                    "number": "41",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "41"
+                    }
+                },
+                "42": {
+                    "name": "PORST_N",
+                    "number": "42",
+                    "net": "PORST_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "42"
+                    }
+                },
+                "43": {
+                    "name": "I2S_CLK",
+                    "number": "43",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "43"
+                    }
+                },
+                "44": {
+                    "name": "I2S_WS",
+                    "number": "44",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "44"
+                    }
+                },
+                "45": {
+                    "name": "I2S_SDO",
+                    "number": "45",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "45"
+                    }
+                },
+                "46": {
+                    "name": "I2S_SDI",
+                    "number": "46",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "46"
+                    }
+                },
+                "47": {
+                    "name": "I2C_SCL",
+                    "number": "47",
+                    "net": "I2C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "47"
+                    }
+                },
+                "48": {
+                    "name": "I2C_SDA",
+                    "number": "48",
+                    "net": "I2C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "48"
+                    }
+                },
+                "49": {
+                    "name": "GND",
+                    "number": "49",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "49"
+                    }
+                },
+                "50": {
+                    "name": "ANT0",
+                    "number": "50",
+                    "net": "ANT0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "50"
+                    }
+                },
+                "51": {
+                    "name": "GND",
+                    "number": "51",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "51"
+                    }
+                },
+                "52": {
+                    "name": "SPI_CLKO",
+                    "number": "52",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "52"
+                    }
+                },
+                "53": {
+                    "name": "SPI_MISO",
+                    "number": "53",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "53"
+                    }
+                },
+                "54": {
+                    "name": "SPI_MOSI",
+                    "number": "54",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "54"
+                    }
+                },
+                "55": {
+                    "name": "SPI_CS0",
+                    "number": "55",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "55"
+                    }
+                },
+                "56": {
+                    "name": "SPI_CS1",
+                    "number": "56",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "56"
+                    }
+                },
+                "57": {
+                    "name": "GND",
+                    "number": "57",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "57"
+                    }
+                },
+                "58": {
+                    "name": "GPIO0",
+                    "number": "58",
+                    "net": "WPS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "58"
+                    }
+                },
+                "59": {
+                    "name": "UART_TXD0",
+                    "number": "59",
+                    "net": "UART_TXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "59"
+                    }
+                },
+                "60": {
+                    "name": "UART_RXD0",
+                    "number": "60",
+                    "net": "UART_RXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "60"
+                    }
+                },
+                "61": {
+                    "name": "GND",
+                    "number": "61",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "61"
+                    }
+                }
+            }
+        },
+        "gge2": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e9480e99133b5301",
+                "Footprint": "8000fbf5ff09800d",
+                "PCB Layer": "Default",
+                "Symbol": "a7505c4bb78b56c3",
+                "Designator": "J1",
+                "Channel ID": "$1I3",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "624.711,850.392,0,0,0,0,0,-89.567,-129.921",
+                "3D Model Title": "RJ45-TH_HR911105A",
+                "3D Model": "269ece015cf14129b359f9a66aa2dc0d",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "RJ45-TH_HR911105A",
+                "Manufacturer Part": "HR911105A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900010004",
+                "LCSC Part Name": "HR911105A",
+                "Unique ID": "gge2",
+                "DeviceName": "HR911105A",
+                "FootprintName": "RJ45-TH_HR911105A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TD+",
+                    "number": "1",
+                    "net": "ETH1_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TD-",
+                    "number": "2",
+                    "net": "ETH1_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RD+",
+                    "number": "3",
+                    "net": "ETH1_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "RD-",
+                    "number": "6",
+                    "net": "ETH1_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "NC",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CHS GND",
+                    "number": "8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "10",
+                    "number": "10",
+                    "net": "ETH1_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "11",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "12",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "SH2": {
+                    "name": "SH2",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH1": {
+                    "name": "SH1",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                }
+            }
+        },
+        "gge3": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e9480e99133b5301",
+                "Footprint": "8000fbf5ff09800d",
+                "PCB Layer": "Default",
+                "Symbol": "a7505c4bb78b56c3",
+                "Designator": "J2",
+                "Channel ID": "$1I4",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "624.711,850.392,0,0,0,0,0,-89.567,-129.921",
+                "3D Model Title": "RJ45-TH_HR911105A",
+                "3D Model": "269ece015cf14129b359f9a66aa2dc0d",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "RJ45-TH_HR911105A",
+                "Manufacturer Part": "HR911105A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900010004",
+                "LCSC Part Name": "HR911105A",
+                "Unique ID": "gge3",
+                "DeviceName": "HR911105A",
+                "FootprintName": "RJ45-TH_HR911105A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TD+",
+                    "number": "1",
+                    "net": "ETH2_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TD-",
+                    "number": "2",
+                    "net": "ETH2_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RD+",
+                    "number": "3",
+                    "net": "ETH2_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "RD-",
+                    "number": "6",
+                    "net": "ETH2_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "NC",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CHS GND",
+                    "number": "8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "10",
+                    "number": "10",
+                    "net": "ETH2_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "11",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "12",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "SH2": {
+                    "name": "SH2",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH1": {
+                    "name": "SH1",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                }
+            }
+        },
+        "gge4": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e9480e99133b5301",
+                "Footprint": "8000fbf5ff09800d",
+                "PCB Layer": "Default",
+                "Symbol": "a7505c4bb78b56c3",
+                "Designator": "J3",
+                "Channel ID": "$1I5",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "624.711,850.392,0,0,0,0,0,-89.567,-129.921",
+                "3D Model Title": "RJ45-TH_HR911105A",
+                "3D Model": "269ece015cf14129b359f9a66aa2dc0d",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "RJ45-TH_HR911105A",
+                "Manufacturer Part": "HR911105A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900010004",
+                "LCSC Part Name": "HR911105A",
+                "Unique ID": "gge4",
+                "DeviceName": "HR911105A",
+                "FootprintName": "RJ45-TH_HR911105A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TD+",
+                    "number": "1",
+                    "net": "ETH3_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TD-",
+                    "number": "2",
+                    "net": "ETH3_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RD+",
+                    "number": "3",
+                    "net": "ETH3_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "RD-",
+                    "number": "6",
+                    "net": "ETH3_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "NC",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CHS GND",
+                    "number": "8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "10",
+                    "number": "10",
+                    "net": "ETH3_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "11",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "12",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "SH2": {
+                    "name": "SH2",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH1": {
+                    "name": "SH1",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                }
+            }
+        },
+        "gge5": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e9480e99133b5301",
+                "Footprint": "8000fbf5ff09800d",
+                "PCB Layer": "Default",
+                "Symbol": "a7505c4bb78b56c3",
+                "Designator": "J4",
+                "Channel ID": "$1I6",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "624.711,850.392,0,0,0,0,0,-89.567,-129.921",
+                "3D Model Title": "RJ45-TH_HR911105A",
+                "3D Model": "269ece015cf14129b359f9a66aa2dc0d",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "RJ45-TH_HR911105A",
+                "Manufacturer Part": "HR911105A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900010004",
+                "LCSC Part Name": "HR911105A",
+                "Unique ID": "gge5",
+                "DeviceName": "HR911105A",
+                "FootprintName": "RJ45-TH_HR911105A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TD+",
+                    "number": "1",
+                    "net": "ETH4_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TD-",
+                    "number": "2",
+                    "net": "ETH4_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RD+",
+                    "number": "3",
+                    "net": "ETH4_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "RD-",
+                    "number": "6",
+                    "net": "ETH4_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "NC",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CHS GND",
+                    "number": "8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "10",
+                    "number": "10",
+                    "net": "ETH4_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "11",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "12",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "SH2": {
+                    "name": "SH2",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH1": {
+                    "name": "SH1",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                }
+            }
+        },
+        "gge6": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "e9480e99133b5301",
+                "Footprint": "8000fbf5ff09800d",
+                "PCB Layer": "Default",
+                "Symbol": "a7505c4bb78b56c3",
+                "Designator": "J5",
+                "Channel ID": "$1I7",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "624.711,850.392,0,0,0,0,0,-89.567,-129.921",
+                "3D Model Title": "RJ45-TH_HR911105A",
+                "3D Model": "269ece015cf14129b359f9a66aa2dc0d",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "RJ45-TH_HR911105A",
+                "Manufacturer Part": "HR911105A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900010004",
+                "LCSC Part Name": "HR911105A",
+                "Unique ID": "gge6",
+                "DeviceName": "HR911105A",
+                "FootprintName": "RJ45-TH_HR911105A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "TD+",
+                    "number": "1",
+                    "net": "ETH5_TXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "TD-",
+                    "number": "2",
+                    "net": "ETH5_TXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "RD+",
+                    "number": "3",
+                    "net": "ETH5_RXP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "5",
+                    "number": "5",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "RD-",
+                    "number": "6",
+                    "net": "ETH5_RXN",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                },
+                "7": {
+                    "name": "NC",
+                    "number": "7",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "7"
+                    }
+                },
+                "8": {
+                    "name": "CHS GND",
+                    "number": "8",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "8"
+                    }
+                },
+                "9": {
+                    "name": "9",
+                    "number": "9",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "9"
+                    }
+                },
+                "10": {
+                    "name": "10",
+                    "number": "10",
+                    "net": "ETH5_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "10"
+                    }
+                },
+                "11": {
+                    "name": "11",
+                    "number": "11",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "11"
+                    }
+                },
+                "12": {
+                    "name": "12",
+                    "number": "12",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "12"
+                    }
+                },
+                "SH2": {
+                    "name": "SH2",
+                    "number": "SH2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH2"
+                    }
+                },
+                "SH1": {
+                    "name": "SH1",
+                    "number": "SH1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "SH1"
+                    }
+                }
+            }
+        },
+        "gge7": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "eed882237148f7ee",
+                "Footprint": "2bd3088a99a3316d",
+                "PCB Layer": "Default",
+                "Symbol": "a1a8b2a5895a15b0",
+                "Designator": "J6",
+                "Channel ID": "$1I8",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "559.054,364.17246,0,0,0,0,-133.189,86.614,-157.48",
+                "3D Model Title": "DC-IN-TH_DC-005-A",
+                "3D Model": "8842fdda3c0a46eb95e1ddc320a08c6f",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "DC-IN-TH_3P-L14.2-W8.8-P4.80",
+                "Manufacturer Part": "DC-005",
+                "Manufacturer": "",
+                "Supplier Part": "C9900004933",
+                "LCSC Part Name": "DC-005",
+                "Unique ID": "gge7",
+                "DeviceName": "DC-005",
+                "FootprintName": "DC-IN-TH_DC-005-A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VIN12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge8": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "9d48d40d416059ed",
+                "Footprint": "bf8558fdaee7daa1",
+                "PCB Layer": "Default",
+                "Symbol": "94fba444ac65bb97",
+                "Designator": "J7",
+                "Channel ID": "$1I9",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "602.34533,553.1485,0,0,0,0,0,-204.134,-137.795",
+                "3D Model Title": "USB-A-TH_SIDE-SINK-USB-A",
+                "3D Model": "cb8a393d4c5c45a78b82ca78d1f83796",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "USB-A沉板母座",
+                "Manufacturer Part": "USB-A",
+                "Manufacturer": "",
+                "Supplier Part": "C9900005029",
+                "LCSC Part Name": "USB-A",
+                "Unique ID": "gge8",
+                "DeviceName": "USB-A",
+                "FootprintName": "USB-A-TH_SIDE-SINK-USB-A"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VCC",
+                    "number": "1",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "D-",
+                    "number": "2",
+                    "net": "USB_DM",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "D+",
+                    "number": "3",
+                    "net": "USB_DP",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "GND",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "SH",
+                    "number": "5",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                }
+            }
+        },
+        "gge9": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "75260cd22075b99d",
+                "Footprint": "c0d12d738027abe8",
+                "PCB Layer": "Default",
+                "Name": "IPEX",
+                "Designator": "J8",
+                "Symbol": "7866efb05705b765",
+                "Channel ID": "$1I10",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "3D Model Transform": "118.11,122.047,0,0,0,0,1.495,30.015,0",
+                "3D Model Title": "IPEX-SMD_3P-L2.6-W2.6-LS3.0_MHFIANTENNACONNECTOR",
+                "3D Model": "2577cc7bb4d44c47873614fae72c8647",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMD",
+                "Manufacturer Part": "IPEX",
+                "Manufacturer": "",
+                "Supplier Part": "C9900290445",
+                "LCSC Part Name": "IPEX",
+                "Unique ID": "gge9",
+                "DeviceName": "IPEX",
+                "FootprintName": "IPEX-SMD_3P-L2.6-W2.6-LS3.0_MHFIANTENNACONNECTOR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "ANT0",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                }
+            }
+        },
+        "gge10": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "16d5796956f20b1e",
+                "Footprint": "d21f8c7054caf77b",
+                "PCB Layer": "Default",
+                "Symbol": "5fe2caa73cad13af",
+                "Designator": "J9",
+                "Channel ID": "$1I11",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "HDR-TH_4P-P2.54-V-M",
+                "Manufacturer Part": "HDR-M_2.54_1x4P",
+                "Manufacturer": "",
+                "Supplier Part": "C9900236824",
+                "LCSC Part Name": "HDR-M_2.54_1x4P",
+                "Unique ID": "gge10",
+                "Value": "UART0",
+                "DeviceName": "HDR-M_2.54_1x4P_C9900236824",
+                "FootprintName": "HDR-TH_HDR-M_2.54_1X4P"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "UART_RXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "UART_TXD",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge11": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "16d5796956f20b1e",
+                "Footprint": "d21f8c7054caf77b",
+                "PCB Layer": "Default",
+                "Symbol": "5fe2caa73cad13af",
+                "Designator": "J10",
+                "Channel ID": "$1I12",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "HDR-TH_4P-P2.54-V-M",
+                "Manufacturer Part": "HDR-M_2.54_1x4P",
+                "Manufacturer": "",
+                "Supplier Part": "C9900236824",
+                "LCSC Part Name": "HDR-M_2.54_1x4P",
+                "Unique ID": "gge11",
+                "Value": "I2C",
+                "DeviceName": "HDR-M_2.54_1x4P_C9900236824",
+                "FootprintName": "HDR-TH_HDR-M_2.54_1X4P"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "I2C_SCL",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "3",
+                    "number": "3",
+                    "net": "I2C_SDA",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "4",
+                    "number": "4",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge12": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "345911ef35c419a9",
+                "Footprint": "968177d13cde2be3",
+                "PCB Layer": "Default",
+                "Symbol": "5a1c0edd018f87d8",
+                "Designator": "U2",
+                "Channel ID": "$1I13",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "598.424,397.83385,0,0,0,0,-59.055,0,0",
+                "3D Model Title": "TO-263-5_L10.1-W8.7-P1.70-LS15.2-BR",
+                "3D Model": "cb803ec6d9174a6189dc62586ef983d2",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "TO-263-5",
+                "Manufacturer Part": "LM2596S-5.0/TR",
+                "Manufacturer": "",
+                "Supplier Part": "C516006",
+                "LCSC Part Name": "LM2596S-5.0/TR",
+                "Unique ID": "gge12",
+                "Value": "LM2596S-5.0",
+                "DeviceName": "LM2596S-5.0/TR_C516006",
+                "FootprintName": "TO-263-5_L10.1-W8.7-P1.70-LS15.2-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "VIN",
+                    "number": "1",
+                    "net": "VIN_F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "OUT",
+                    "number": "2",
+                    "net": "SW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "GND",
+                    "number": "3",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "FB",
+                    "number": "4",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                },
+                "5": {
+                    "name": "ON_OFF",
+                    "number": "5",
+                    "net": "",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "5"
+                    }
+                },
+                "6": {
+                    "name": "GND",
+                    "number": "6",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "6"
+                    }
+                }
+            }
+        },
+        "gge13": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "4afc7695f09a1121",
+                "Footprint": "0f9f0dae9aa13d42",
+                "PCB Layer": "Default",
+                "Symbol": "f3b5ef53eb58f74a",
+                "Designator": "U3",
+                "Channel ID": "$1I14",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;",
+                "Name": "={Manufacturer Part}",
+                "Number of Outputs": "1",
+                "Output Type": "固定",
+                "Operating Temperature": "-40℃~+125℃@(Tj)",
+                "Features": "过流保护；热关断",
+                "Noise": "0.005%Vout",
+                "standby current": "10mA",
+                "Voltage Dropout": "1.3V@(1A)",
+                "Power Supply Rejection Ratio (PSRR)": "60dB@(120Hz)",
+                "Output Current": "1A",
+                "Output Voltage": "3.3V",
+                "Voltage - Supply": "18V",
+                "Output Configuration": "正极",
+                "3D Model Transform": "279.89794,255.905,0,180,0,0,-3.9385,-0.0005,0",
+                "3D Model Title": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+                "3D Model": "925194bf9823436183a3e0b978a8d076",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/AMS1117-3.3/3119758.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SOT-223",
+                "Manufacturer Part": "AMS1117-3.3",
+                "Manufacturer": "YONGYUTAI(永裕泰)",
+                "Supplier Part": "C2891839",
+                "LCSC Part Name": "3.3V 1A 12V",
+                "Unique ID": "gge13",
+                "DeviceName": "AMS1117-3.3",
+                "FootprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "ADJ(GND)",
+                    "number": "1",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "VOUT",
+                    "number": "2",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                },
+                "3": {
+                    "name": "VIN",
+                    "number": "3",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "3"
+                    }
+                },
+                "4": {
+                    "name": "VOUT",
+                    "number": "4",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "4"
+                    }
+                }
+            }
+        },
+        "gge14": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d2d76f45f1c444f3",
+                "Footprint": "89c205c26d144846",
+                "PCB Layer": "Default",
+                "Symbol": "6a74f550ea0343a7",
+                "Designator": "L1",
+                "Channel ID": "$1I15",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "275.59,259.842,0,0,0,0,0,0,0",
+                "3D Model Title": "IND-SMD_L7.0-W6.6-H2.8_FXL0630",
+                "3D Model": "6712504104d74f0ca01cd7d0df9965b7",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "L0630",
+                "Manufacturer Part": "33uH",
+                "Manufacturer": "",
+                "Supplier Part": "C9900023951",
+                "LCSC Part Name": "33uH",
+                "Unique ID": "gge14",
+                "DeviceName": "33uH",
+                "FootprintName": "IND-SMD_L7.0-W6.6_FXL0630"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "SW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge15": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "61f4dd5ff673506b",
+                "Footprint": "d3fb62b85e4ea7e8",
+                "PCB Layer": "Default",
+                "Symbol": "96616b70f60be1c3",
+                "Designator": "D5",
+                "Channel ID": "$1I16",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "反向截止电压(Vrwm):24V;钳位电压:38.9V;峰值脉冲电流(Ipp):15.4A;击穿电压:26.7V;",
+                "Name": "={Manufacturer Part}",
+                "Type": "TVS",
+                "Breakdown Voltage": "26.7V",
+                "Peak Pulse Current (Ipp)": "15.4A",
+                "Maximum Clamping Voltage": "38.9V",
+                "Reverse Stand-Off Voltage (Vrwm)": "24V",
+                "3D Model Transform": "212.598,141.732,0,0,0,0,0,0,0",
+                "3D Model Title": "SMB_L4.6-W3.6-LS5.3-RD",
+                "3D Model": "5e8926c661484ff2a35b83e5ae62aeb9",
+                "Supplier": "LCSC",
+                "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20190118/C364661_581AFCFF6ECC065E7F89B606E0837F4E.pdf",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMB(DO-214AA)",
+                "Manufacturer Part": "SMBJ24A",
+                "Manufacturer": "JJW(捷捷微)",
+                "Supplier Part": "C356754",
+                "LCSC Part Name": "SMBJ24A",
+                "Unique ID": "gge15",
+                "DeviceName": "SMBJ24A",
+                "FootprintName": "SMB_L4.6-W3.6-LS5.3-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "K",
+                    "number": "1",
+                    "net": "VIN_F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge16": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "c1ae1cde06d24f05",
+                "Footprint": "5c2652c4d00baee3",
+                "PCB Layer": "Default",
+                "Symbol": "d3b6a51229ec08dd",
+                "Designator": "D6",
+                "Channel ID": "$1I17",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "196.85,102.362,0,0,0,0,0,0,0",
+                "3D Model Title": "SMA_L4.3-W2.6-LS5.0-RD",
+                "3D Model": "8d2dd2e50a3a4b27821fa63d469a8f11",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SMA,DO-214AC",
+                "Manufacturer Part": "SS34",
+                "Manufacturer": "",
+                "Supplier Part": "C9900023345",
+                "LCSC Part Name": "SS34",
+                "Unique ID": "gge16",
+                "DeviceName": "SS34",
+                "FootprintName": "SMA_L4.3-W2.6-LS5.0-RD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "K",
+                    "number": "1",
+                    "net": "SW5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "A",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge17": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "b7efc6aeae233753",
+                "Footprint": "c0b59ca3a33125b3",
+                "PCB Layer": "Default",
+                "Name": "ASMD1206-150-12V",
+                "Designator": "F1",
+                "Symbol": "da8bb46c24eed6f0",
+                "Channel ID": "$1I18",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "耐压(Vmax):12V;最大电流(Imax):100A;保持电流(Ihold):1.5A;跳闸电流(Itrip):3A;",
+                "Pitch": "-",
+                "Height": "1mm",
+                "Width": "1.9mm",
+                "Length": "3.6mm",
+                "Operating Temperature": "-40℃~+85℃",
+                "Time to Trip(Max)": "300ms",
+                "Resistance - Post Trip (R1) (Max)": "130mΩ",
+                "Resistance - Initial (Ri) (Min)": "25mΩ",
+                "Power Dissipation": "800mW",
+                "Trip Current": "3A",
+                "Hold Current": "1.5A",
+                "Current - Max": "100A",
+                "Voltage - Max": "12V",
+                "3D Model Transform": "125.984,66.929,0,0,0,0,0,0,0",
+                "3D Model Title": "F1206_L3.2-W1.7-H0.6",
+                "3D Model": "f1628daad26847a79b887277a2bc8541",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/ASMD1206-150-12V/58382239.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "1206",
+                "Manufacturer Part": "ASMD1206-150-12V",
+                "Manufacturer": "JDTfuse(集电通)",
+                "Supplier Part": "C54874050",
+                "LCSC Part Name": "12V 1.5A 1206贴片自恢复保险丝",
+                "Unique ID": "gge17",
+                "Value": "1.5A",
+                "DeviceName": "ASMD1206-150-12V",
+                "FootprintName": "F1206"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VIN12",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VIN_F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge18": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "add0a7e64bc82a3f",
+                "Footprint": "c0b59ca3a33125b3",
+                "PCB Layer": "Default",
+                "Symbol": "7ad5b12a7fc8fa1a",
+                "Designator": "F2",
+                "Channel ID": "$1I19",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "125.984,66.929,0,0,0,0,0,0,0",
+                "3D Model Title": "F1206_L3.2-W1.7-H0.6",
+                "3D Model": "f1628daad26847a79b887277a2bc8541",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "FUSE1206",
+                "Manufacturer Part": "ASMD1206-020",
+                "Manufacturer": "",
+                "Supplier Part": "C9900027127",
+                "LCSC Part Name": "ASMD1206-020",
+                "Unique ID": "gge18",
+                "Value": "0.2A",
+                "DeviceName": "ASMD1206-020",
+                "FootprintName": "F1206"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "VBUS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge19": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C1",
+                "Channel ID": "$1I20",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge19",
+                "Value": "10uF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge20": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C2",
+                "Channel ID": "$1I21",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge20",
+                "Value": "10uF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge21": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C3",
+                "Channel ID": "$1I22",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge21",
+                "Value": "100nF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VIN_F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge22": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C4",
+                "Channel ID": "$1I23",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge22",
+                "Value": "100nF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge23": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "a38721322189e292",
+                "Footprint": "44efb566d18a5cea",
+                "PCB Layer": "Default",
+                "Symbol": "d5d43f4dd8699e7b",
+                "Designator": "C5",
+                "Channel ID": "$1I24",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "393.7,326.771,0,180,0,0,0,0,0",
+                "3D Model Title": "CAP-SMD_BD8.0-L8.3-W8.3-FD",
+                "3D Model": "5c9301d64f8b45ea89e061ac72e6cbf7",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "CAP-SMD_BD8.0-L8.3-W8.3-FD",
+                "Manufacturer Part": "100uf 50V",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015653",
+                "LCSC Part Name": "100uf 50V",
+                "Unique ID": "gge23",
+                "Value": "100uF/50V",
+                "DeviceName": "100uf 50V",
+                "FootprintName": "CAP-SMD_BD8.0-L8.3-W8.3-FD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "VIN_F",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge24": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "a7e4f83198fc3e5b",
+                "Footprint": "ae8d94c8514dc522",
+                "PCB Layer": "Default",
+                "Symbol": "55a33924c8cf547d",
+                "Designator": "C6",
+                "Channel ID": "$1I25",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "283.464,259.842,0,180,0,0,0,0,0",
+                "3D Model Title": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD",
+                "3D Model": "1f98774f34d342b59c9890c435f425a3",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "220UF/16V",
+                "Manufacturer Part": "220UF/16V",
+                "Manufacturer": "",
+                "Supplier Part": "C9900025507",
+                "LCSC Part Name": "220UF/16V",
+                "Unique ID": "gge24",
+                "Value": "220uF/16V",
+                "DeviceName": "220UF/16V_C9900025507",
+                "FootprintName": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-FD"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge25": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C7",
+                "Channel ID": "$1I26",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge25",
+                "Value": "22uF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge26": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "91d5c02aac8d5266",
+                "Footprint": "51bc4341efd961d3",
+                "PCB Layer": "Default",
+                "Symbol": "1ac04b7d954725bd",
+                "Designator": "C8",
+                "Channel ID": "$1I27",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+                "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+                "3D Model": "ac125912035d415993ca9572d50418b1",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "C0603",
+                "Manufacturer Part": "0603",
+                "Manufacturer": "",
+                "Supplier Part": "C9900021180",
+                "LCSC Part Name": "0603",
+                "Unique ID": "gge26",
+                "Value": "100nF",
+                "DeviceName": "0603",
+                "FootprintName": "C0603"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge27": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R1",
+                "Channel ID": "$1I28",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge27",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V5",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "PWR_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge28": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R2",
+                "Channel ID": "$1I29",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge28",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "SYS_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge29": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R3",
+                "Channel ID": "$1I30",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge29",
+                "Value": "10k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "PORST_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge30": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R4",
+                "Channel ID": "$1I31",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge30",
+                "Value": "10k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "WPS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge31": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R5",
+                "Channel ID": "$1I32",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge31",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "ETH1_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge32": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R6",
+                "Channel ID": "$1I33",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge32",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "ETH2_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge33": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R7",
+                "Channel ID": "$1I34",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge33",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "ETH3_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge34": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R8",
+                "Channel ID": "$1I35",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge34",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "ETH4_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge35": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "d15f5c81e49123a5",
+                "Footprint": "c33c0513a8f5cf11",
+                "PCB Layer": "Default",
+                "Symbol": "0c30298a3286efbe",
+                "Designator": "R9",
+                "Channel ID": "$1I36",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+                "3D Model Title": "R0402_L1.0-W0.5-H0.4",
+                "3D Model": "98c88bc2b9094f218f3a3e30a7012738",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "R0402",
+                "Manufacturer Part": "0402",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015844",
+                "LCSC Part Name": "0402",
+                "Unique ID": "gge35",
+                "Value": "1k",
+                "DeviceName": "0402",
+                "FootprintName": "R0402"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "V3V3",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "ETH5_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge36": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "3c85c533e8eb40d8",
+                "Footprint": "9eb3945e3a501ec1",
+                "PCB Layer": "Default",
+                "Symbol": "9f5891bc8d626af3",
+                "Designator": "SW1",
+                "Channel ID": "$1I37",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "特性：通孔安装开关,有多种型号:6×6mm、12×12mm、侧面操作型号、镀金触点和径向胶带。延长的机械/电气耐久性:12×12mm 类型为 10×106 次操作,6×6mm 类型为 1×106 次操作。提供径向胶带式、垂直式和高力式。镀金型号可提高接触可靠性、耐腐蚀性气体,并防止恶劣环境中的离子迁移导致绝缘失效。B32 系列键帽可安装在带突出柱塞的型号上",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "236.22,236.22,0,0,0,0,0,0,-137.795",
+                "3D Model Title": "KEY-TH_2P-L6.0-W6.0-H5.0-P5.00",
+                "3D Model": "d13ad252cbf84dc495704a853cd2bab6",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/B3F-6000/2849784.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "插件",
+                "Manufacturer Part": "B3F-6000",
+                "Manufacturer": "OMRON(欧姆龙)",
+                "Supplier Part": "C2733615",
+                "LCSC Part Name": "开关",
+                "Unique ID": "gge36",
+                "Value": "RESET",
+                "DeviceName": "B3F-6000",
+                "FootprintName": "KEY-TH_2P-L6.0-W6.0-P5.00"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "PORST_N",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge37": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "3c85c533e8eb40d8",
+                "Footprint": "9eb3945e3a501ec1",
+                "PCB Layer": "Default",
+                "Symbol": "9f5891bc8d626af3",
+                "Designator": "SW2",
+                "Channel ID": "$1I38",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "特性：通孔安装开关,有多种型号:6×6mm、12×12mm、侧面操作型号、镀金触点和径向胶带。延长的机械/电气耐久性:12×12mm 类型为 10×106 次操作,6×6mm 类型为 1×106 次操作。提供径向胶带式、垂直式和高力式。镀金型号可提高接触可靠性、耐腐蚀性气体,并防止恶劣环境中的离子迁移导致绝缘失效。B32 系列键帽可安装在带突出柱塞的型号上",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "236.22,236.22,0,0,0,0,0,0,-137.795",
+                "3D Model Title": "KEY-TH_2P-L6.0-W6.0-H5.0-P5.00",
+                "3D Model": "d13ad252cbf84dc495704a853cd2bab6",
+                "Supplier": "LCSC",
+                "Datasheet": "https://item.szlcsc.com/datasheet/B3F-6000/2849784.html",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "插件",
+                "Manufacturer Part": "B3F-6000",
+                "Manufacturer": "OMRON(欧姆龙)",
+                "Supplier Part": "C2733615",
+                "LCSC Part Name": "开关",
+                "Unique ID": "gge37",
+                "Value": "WPS",
+                "DeviceName": "B3F-6000",
+                "FootprintName": "KEY-TH_2P-L6.0-W6.0-P5.00"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "1",
+                    "number": "1",
+                    "net": "WPS",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "2",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge38": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "2277be941a606daa",
+                "Footprint": "1b2c704b1b054319",
+                "PCB Layer": "Default",
+                "Symbol": "79aae7fbf70182c2",
+                "Designator": "D1",
+                "Channel ID": "$1I39",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "137.561,157.46465,0,0,0,0,-8.858,0,-196.85",
+                "3D Model Title": "LED-TH_BD4.0-P2.54-FD_RED",
+                "3D Model": "08d245f9ade94e79a608b24242b3e890",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SIP-2P",
+                "Manufacturer Part": "LED",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015665",
+                "LCSC Part Name": "LED",
+                "Unique ID": "gge38",
+                "Value": "PWR-LED",
+                "DeviceName": "LED",
+                "FootprintName": "LED-TH_BD4.0-P2.54-FD_RED"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "+",
+                    "number": "1",
+                    "net": "PWR_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "-",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        },
+        "gge39": {
+            "props": {
+                "Add into BOM": "yes",
+                "Convert to PCB": "yes",
+                "Device": "2277be941a606daa",
+                "Footprint": "1b2c704b1b054319",
+                "PCB Layer": "Default",
+                "Symbol": "79aae7fbf70182c2",
+                "Designator": "D2",
+                "Channel ID": "$1I40",
+                "Group ID": "",
+                "Reuse Block": "",
+                "Description": "",
+                "Name": "={Manufacturer Part}",
+                "3D Model Transform": "137.561,157.46465,0,0,0,0,-8.858,0,-196.85",
+                "3D Model Title": "LED-TH_BD4.0-P2.54-FD_RED",
+                "3D Model": "08d245f9ade94e79a608b24242b3e890",
+                "Supplier": "LCSC",
+                "Datasheet": "",
+                "JLCPCB Part Class": "Extended Part",
+                "Supplier Footprint": "SIP-2P",
+                "Manufacturer Part": "LED",
+                "Manufacturer": "",
+                "Supplier Part": "C9900015665",
+                "LCSC Part Name": "LED",
+                "Unique ID": "gge39",
+                "Value": "SYS-LED",
+                "DeviceName": "LED",
+                "FootprintName": "LED-TH_BD4.0-P2.54-FD_RED"
+            },
+            "altLibs": {
+                "devices": [],
+                "footprints": []
+            },
+            "pinInfoMap": {
+                "1": {
+                    "name": "+",
+                    "number": "1",
+                    "net": "SYS_LED",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "1"
+                    }
+                },
+                "2": {
+                    "name": "-",
+                    "number": "2",
+                    "net": "GND",
+                    "pinClass": "",
+                    "pinDifferentialPairClass": "",
+                    "props": {
+                        "Pin Number": "2"
+                    }
+                }
+            }
+        }
+    },
+    "designRule": {
+        "trackPhysics": {
+            "copperThickness1oz": {
+                "name": "copperThickness1oz",
+                "isDefault": true,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.127,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            },
+            "copperThickness2oz": {
+                "name": "copperThickness2oz",
+                "isDefault": false,
+                "unit": "mm",
+                "strokeValue": {
+                    "common": {
+                        "min": 0.203,
+                        "max": 2.54,
+                        "default": 0.254
+                    }
+                }
+            }
+        },
+        "netRule": {
+            "VIN12": {
+                "net": "VIN12",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VIN_F": {
+                "net": "VIN_F",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SW5": {
+                "net": "SW5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V5": {
+                "net": "V5",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "V3V3": {
+                "net": "V3V3",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "VBUS": {
+                "net": "VBUS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "GND": {
+                "net": "GND",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB_DP": {
+                "net": "USB_DP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "USB_DM": {
+                "net": "USB_DM",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "PORST_N": {
+                "net": "PORST_N",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "WPS": {
+                "net": "WPS",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "SYS_LED": {
+                "net": "SYS_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "PWR_LED": {
+                "net": "PWR_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ANT0": {
+                "net": "ANT0",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "UART_RXD": {
+                "net": "UART_RXD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "UART_TXD": {
+                "net": "UART_TXD",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C_SCL": {
+                "net": "I2C_SCL",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "I2C_SDA": {
+                "net": "I2C_SDA",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH1_TXP": {
+                "net": "ETH1_TXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH1_TXN": {
+                "net": "ETH1_TXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH1_RXP": {
+                "net": "ETH1_RXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH1_RXN": {
+                "net": "ETH1_RXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH1_LED": {
+                "net": "ETH1_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH2_TXP": {
+                "net": "ETH2_TXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH2_TXN": {
+                "net": "ETH2_TXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH2_RXP": {
+                "net": "ETH2_RXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH2_RXN": {
+                "net": "ETH2_RXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH2_LED": {
+                "net": "ETH2_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH3_TXP": {
+                "net": "ETH3_TXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH3_TXN": {
+                "net": "ETH3_TXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH3_RXP": {
+                "net": "ETH3_RXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH3_RXN": {
+                "net": "ETH3_RXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH3_LED": {
+                "net": "ETH3_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH4_TXP": {
+                "net": "ETH4_TXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH4_TXN": {
+                "net": "ETH4_TXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH4_RXP": {
+                "net": "ETH4_RXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH4_RXN": {
+                "net": "ETH4_RXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH4_LED": {
+                "net": "ETH4_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH5_TXP": {
+                "net": "ETH5_TXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH5_TXN": {
+                "net": "ETH5_TXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH5_RXP": {
+                "net": "ETH5_RXP",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH5_RXN": {
+                "net": "ETH5_RXN",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            },
+            "ETH5_LED": {
+                "net": "ETH5_LED",
+                "ruleMap": {
+                    "TrackPhysics": ""
+                }
+            }
+        }
+    },
+    "differentialPair": {},
+    "netClass": {},
+    "equalLengthNetGroup": {},
+    "differentialPairGroups": {}
+}

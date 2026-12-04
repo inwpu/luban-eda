@@ -228,7 +228,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
-    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input" | "router-from-scratch";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",

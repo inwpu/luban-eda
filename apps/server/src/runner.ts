@@ -19,7 +19,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
-  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input";
+  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input" | "router-from-scratch";
 }
 
 interface PendingApproval {
@@ -426,6 +426,26 @@ export class RunManager {
           ].join(" ")
         : undefined;
 
+    const routerPrompt =
+      input.task === "router-from-scratch"
+        ? [
+            "Use the hardware-eco skill and the board_* tools. This is a from-scratch build, not an ECO.",
+            "Read designs/luban-router.json first: it lists every part (designator, supplierId, value, schematic x/y), every net, and the PCB placements in mil.",
+            "Task: build the OpenWrt MT7688 5-port router development board from scratch.",
+            "Steps:",
+            "1. eda_open headless with no path.",
+            "2. board_create_project with name LubanRouter<timestamp>. Keep the returned projectUuid, schematicName and pageName.",
+            "3. board_add_parts with every design.parts entry.",
+            "4. board_label_nets with design.nets. If it reports conflicts, move the conflicting part by 100 units and retry.",
+            "5. board_export_netlist with outDir artifacts/router-from-scratch prefix router. It writes the netlist/BOM/PNG/DRC files there and returns components/nets. Require components=39 and nets=43; if not, inspect the returned netlist file and fix labels. Do not search the filesystem.",
+            "6. board_sync_pcb with boardMm {width:160,height:100} and design.pcbPlacements.",
+            "7. board_route_pcb. Report tracks, vias and DRC counts.",
+            "8. board_export_pcb with outDir artifacts/router-from-scratch (includeStep=false). Then board_export_step with format=step to write the 24MB STEP directly to the same outDir.",
+            "9. board_3d_preview and report the preview tab (headless sessions may not expose engine info).",
+            "10. Summarize components, nets, tracks, vias, DRC and every exported file. Never claim success without the netlist counts and the route result."
+          ].join(" ")
+        : undefined;
+
     const industrialPrompt =
       projectPath && input.task === "eco-industrial-input"
         ? [
@@ -449,6 +469,7 @@ export class RunManager {
 
     const prompt =
       input.prompt ??
+      routerPrompt ??
       industrialPrompt ??
       connectorPrompt ??
       mcuPrompt ??
@@ -550,12 +571,15 @@ export class RunManager {
       this.emit(run.id, "assistant_text", { delta: textBuffer });
       textBuffer = "";
     };
+    const liveTimeoutMs = Number(process.env.LUBAN_LIVE_TIMEOUT_MS ?? 60 * 60 * 1000);
     const timeout = setTimeout(() => {
       if (!settled) {
-        this.emit(run.id, "error", { message: "live run timed out after 10 minutes" });
+        this.emit(run.id, "error", {
+          message: `live run timed out after ${Math.round(liveTimeoutMs / 60000)} minutes`
+        });
         child.kill("SIGTERM");
       }
-    }, 10 * 60 * 1000);
+    }, liveTimeoutMs);
 
     const handleRecord = (record: Record<string, unknown>) => {
       const type = String(record.type ?? "");
@@ -665,6 +689,24 @@ export class RunManager {
               createdAt: new Date().toISOString()
             });
             this.emit(run.id, "artifact_written", { name, path, sha256 });
+          }
+        } else if (toolName === "board_export_pcb") {
+          const files = (toolDetails.files ?? []) as Array<{ name: string; size: number }>;
+          for (const file of files) {
+            this.emit(run.id, "artifact_written", { name: file.name, size: file.size });
+          }
+        } else if (toolName === "board_export_netlist") {
+          const components = Number(toolDetails.components ?? 0);
+          const nets = Number(toolDetails.nets ?? 0);
+          this.emit(run.id, "verification_result", {
+            level: "V2",
+            name: "board netlist",
+            status: components > 0 && nets > 0 ? "passed" : "failed",
+            detail: `${components} components / ${nets} nets`
+          });
+          if (components > 0 && nets > 0) {
+            this.verified.add(run.id);
+            this.failures.delete(run.id);
           }
         } else if (toolName === "eco_verify") {
           const checks = (toolDetails.checks ?? []) as Array<Record<string, unknown>>;

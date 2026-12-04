@@ -18,7 +18,7 @@ export function Workbench() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [mode, setMode] = useState<"mock" | "live">("mock");
-  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input">("eco-sensor-output");
+  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input" | "router-from-scratch">("eco-sensor-output");
   const [requireApproval, setRequireApproval] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -40,12 +40,14 @@ export function Workbench() {
   const canMcu = caseId === "case-sensor-node";
   const canConnector = caseId === "case-usbc-16p";
   const canIndustrial = caseId === "case-connector-costdown";
+  const canRouter = caseId === "case-router";
 
   useEffect(() => {
     if (!canEco && task === "eco-sensor-output") setTask("inspect");
     if (!canMcu && task === "eco-mcu-substitution") setTask("inspect");
     if (!canConnector && task === "eco-connector-costdown") setTask("inspect");
     if (!canIndustrial && task === "eco-industrial-input") setTask("inspect");
+    if (!canRouter && task === "router-from-scratch") setTask("inspect");
   }, [canEco, canMcu, canConnector, canIndustrial, task]);
 
   const start = async () => {
@@ -261,6 +263,23 @@ export function Workbench() {
                     {canIndustrial
                       ? "移除 USB-C/CC，新增端子/保险丝/TVS/Buck，保留 3.3V LDO 与全部负载。"
                       : "仅 case-connector-costdown 完整产品支持该任务。"}
+                  </small>
+                </span>
+              </label>
+              <label className={`task-option ${canRouter ? "" : "disabled"}`}>
+                <input
+                  type="radio"
+                  name="task"
+                  disabled={!canRouter}
+                  checked={task === "router-from-scratch"}
+                  onChange={() => setTask("router-from-scratch")}
+                />
+                <span>
+                  <strong>从零建板：OpenWrt MT7688 五口路由开发板</strong>
+                  <small>
+                    {canRouter
+                      ? "空工程开始：39 器件、43 网络、160×100mm PCB、布线、3D 预览与制造文件。"
+                      : "仅 case-router 支持该任务。"}
                   </small>
                 </span>
               </label>

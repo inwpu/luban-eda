@@ -282,7 +282,7 @@ app.post<{
     prompt?: string;
     autoApprove?: boolean;
     requireApproval?: boolean;
-    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input" | "router-from-scratch";
   };
 }>("/api/runs", async (request, reply) => {
   const body = request.body ?? {};
@@ -299,7 +299,8 @@ app.post<{
       body.task === "eco-fault-injection" ||
       body.task === "eco-mcu-substitution" ||
       body.task === "eco-connector-costdown" ||
-      body.task === "eco-industrial-input"
+      body.task === "eco-industrial-input" ||
+      body.task === "router-from-scratch"
         ? body.task
         : "inspect",
     modelConfig: mode === "live" ? modelConfigs.get(sidOf(request)) : undefined

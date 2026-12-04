@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 import { Type } from "typebox";
 import type { ExtensionAPI, ToolResult } from "./types.ts";
+import { registerBoardTools } from "./board.ts";
 import { registerEcoTools } from "./eco.ts";
 
 const execFileAsync = promisify(execFile);
@@ -375,4 +376,5 @@ export default function lubanExtension(pi: ExtensionAPI): void {
   });
 
   registerEcoTools(pi);
+  registerBoardTools(pi);
 }

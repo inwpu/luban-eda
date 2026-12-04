@@ -1,0 +1,127 @@
+{
+  "name": "LubanRouter87253",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-04 00:53:07",
+  "updated_at": "2026-12-04 00:53:07",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "OpenWrt MT7688 5-port router development board",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "dd68b69b61fef6f5",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "5d42bfb264c0f34b": {
+        "uuid": "5d42bfb264c0f34b",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "87927ae4ecbf4440": {
+        "uuid": "87927ae4ecbf4440",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "66db8a47b21391eb": {
+        "uuid": "66db8a47b21391eb",
+        "name": "Schematic1",
+        "board": "5d42bfb264c0f34b",
+        "source": "",
+        "version": "1796374394146",
+        "updateTime": 1796374394146
+      },
+      "89dbe285a09e0fa0": {
+        "uuid": "89dbe285a09e0fa0",
+        "name": "Schematic2",
+        "board": "87927ae4ecbf4440",
+        "source": "",
+        "version": "1796374419260",
+        "updateTime": 1796374419260
+      }
+    },
+    "sheets": {
+      "621ef0dd97840592": {
+        "uuid": "621ef0dd97840592",
+        "title": "P1",
+        "schematic_uuid": "66db8a47b21391eb",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796374394146",
+        "updateTime": 1796374394146
+      },
+      "164739d79ecf04ce": {
+        "uuid": "164739d79ecf04ce",
+        "title": "P1",
+        "schematic_uuid": "89dbe285a09e0fa0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796374419260",
+        "updateTime": 1796374419260
+      }
+    },
+    "pcbs": {
+      "3b4f561966891e87": {
+        "uuid": "3b4f561966891e87",
+        "title": "PCB1",
+        "board": "5d42bfb264c0f34b",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796374390807",
+        "updateTime": 1796374390807
+      },
+      "805317f10840b9fb": {
+        "uuid": "805317f10840b9fb",
+        "title": "PCB2",
+        "board": "87927ae4ecbf4440",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796375243145",
+        "updateTime": 1796375243145
+      }
+    },
+    "panels": {
+      "87e96fd5e65dab2b": {
+        "uuid": "87e96fd5e65dab2b",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "dd68b69b61fef6f5",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
