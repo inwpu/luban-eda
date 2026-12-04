@@ -102,6 +102,16 @@ export interface Summary {
     pinsRemoved?: number;
     ccPullDown?: string;
   };
+  industrialInput?: {
+    input: string;
+    connector?: string;
+    fuse?: string;
+    tvs?: string;
+    buck?: string;
+    rail5v?: string;
+    ldo?: string;
+    passives?: Record<string, string>;
+  };
   pcb?: {
     routed?: boolean;
     layers?: number;
@@ -110,6 +120,7 @@ export interface Summary {
     tracks?: number;
     vias?: number;
     drc?: string;
+    layout?: string;
     preview?: string;
     gerber?: string;
     pickAndPlace?: string;
@@ -217,7 +228,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
-    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",

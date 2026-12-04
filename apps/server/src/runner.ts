@@ -18,7 +18,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
-  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown";
+  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input";
 }
 
 interface PendingApproval {
@@ -290,7 +290,8 @@ export class RunManager {
       input.task === "eco-sensor-output" ||
       input.task === "eco-fault-injection" ||
       input.task === "eco-mcu-substitution" ||
-      input.task === "eco-connector-costdown";
+      input.task === "eco-connector-costdown" ||
+      input.task === "eco-industrial-input";
     const isFault = input.task === "eco-fault-injection";
     const isMcuTask = input.task === "eco-mcu-substitution";
     const ecoPrompt =
@@ -362,8 +363,30 @@ export class RunManager {
           ].join(" ")
         : undefined;
 
+    const industrialPrompt =
+      projectPath && input.task === "eco-industrial-input"
+        ? [
+            "Use the hardware-eco skill and the eco_* tools.",
+            `Project: ${projectPath}`,
+            "Task: ECO-INDUSTRIAL-INPUT. Convert the USB-C 5V board into a 12–24V industrial input board. Remove the USB-C connector and CC resistors, add a 2-pin 5.08mm terminal, fuse, TVS and an LM2596 buck to 5V; keep the existing 3.3V LDO, MCU, AHT20 sensor, MOSFET output, SWD and I2C nets unchanged.",
+            "Locked invariants: 3V3, NRST, SWDIO, SWCLK, I2C_SCL, I2C_SDA, FAN_GATE, LOAD_NEG; components U1, U2, U4, Q1, Y1, J2, J3, J4, R5, R6. Do not change the MCU/sensor/output circuitry.",
+            "Steps:",
+            "1. eda_open the project headless.",
+            "2. eco_parse_project. Use Board2 / Schematic2 / P1.",
+            "3. eco_snapshot label industrial-input.",
+            "4. eco_export before to artifacts/eco-industrial-input/before prefix before.",
+            "5. eco_remove_component J1, R7, R8.",
+            "6. eco_add_component: J5 KF2EDGK-5.08-2P at 820,120 value=12-24V; F1 ASMD1206-020 at 900,120 value=0.2A; D5 SMBJ24A at 900,180 value=TVS; U5 LM2596S-ADJ at 1020,150 value=LM2596S-ADJ; L1 33uH at 820,230 value=33uH; D7 SS34 at 900,230 value=SS34; C10 100uf 50V at 820,300 value=100uF/50V; C11 220UF/16V_C9900025507 at 950,300 value=220uF/16V; C12 0603 at 820,360 value=100nF; R11 0402 at 900,360 value=10k; R12 0402 at 960,360 value=3.24k.",
+            "7. eco_connect_net: VIN_24V J5.1 F1.1; VIN_FUSED F1.2 D5.1 U5.1 C10.1 C12.1; GND J5.2 D5.2 U5.3 U5.5 U5.6 C10.2 C11.2 C12.2 D7.2 R12.2; BUCK_SW U5.2 L1.1 D7.1; USB_5V L1.2 C11.1 U1.3 C1.1 R11.1; BUCK_FB U5.4 R11.2 R12.1.",
+            "8. eco_export after to artifacts/eco-industrial-input/after prefix after.",
+            '9. eco_verify: expectedComponentCount=40, expectedNets=["VIN_24V","VIN_FUSED","BUCK_SW","BUCK_FB","USB_5V","3V3","GND"], allowedChangedNets=["CC1","CC2","USB_5V","GND","VIN_24V","VIN_FUSED","BUCK_SW","BUCK_FB"], lockedComponents=["U1","C1","C2","C3","R1","D2","U2","C4","C5","Y1","C6","C7","R2","SW1","C8","R3","J2","R4","D3","J3","R5","R6","U4","C9","Q1","R9","R10","D4","J4"], expectedNetPins={"VIN_24V":["F1.1","J5.1"],"BUCK_FB":["R11.2","R12.1","U5.4"],"BUCK_SW":["D7.1","L1.1","U5.2"],"USB_5V":["C1.1","C11.1","L1.2","R11.1","U1.3"],"I2C_SCL":["J3.2","R5.2","U2.42","U4.3"],"I2C_SDA":["J3.3","R6.2","U2.43","U4.4"],"FAN_GATE":["R10.1","R9.1","U2.16"],"LOAD_NEG":["D4.2","J4.2","Q1.3"]}.',
+            "10. If passed, eda_close and summarize the 12–24V input, buck design and verification. If failed, eco_rollback, eda_close, and report the failing check."
+          ].join(" ")
+        : undefined;
+
     const prompt =
       input.prompt ??
+      industrialPrompt ??
       connectorPrompt ??
       mcuPrompt ??
       ecoPrompt ??

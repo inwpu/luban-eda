@@ -1,0 +1,43 @@
+{
+  "error": 0,
+  "warning": 4,
+  "items": [
+    {
+      "type": "warn",
+      "rule": "SHOWFLOATING",
+      "primitives": [
+        "$1N46",
+        "$1N47",
+        "$1N106",
+        "$1N113"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWFLOATING",
+      "primitives": [
+        "$1N48",
+        "$1N49",
+        "$1N107",
+        "$1N114"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "OBJECTOUTSIDESHEET",
+      "primitives": [
+        "GND"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "primitives": [
+        "2",
+        "1",
+        "6",
+        "1"
+      ]
+    }
+  ]
+}

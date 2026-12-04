@@ -1,0 +1,35 @@
+{
+  "change_id": "ECO-INDUSTRIAL-INPUT-001",
+  "base_project": "fixtures/case-industrial-node/project/LubanSensorNode 1796356204813.eprj3",
+  "request": {
+    "type": "custom",
+    "description": "把 USB-C 5V 环境监测节点改为 12–24V 工业输入：2P 5.08mm 端子 + 保险丝 + SMBJ24A TVS + LM2596 降压到 5V，保留 AMS1117-3.3、STM32、AHT20、MOSFET 输出、SWD/I2C"
+  },
+  "locked": {
+    "nets": ["3V3", "NRST", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA", "FAN_GATE", "LOAD_NEG"],
+    "components": ["U1", "U2", "U4", "Q1", "Y1", "J2", "J3", "J4", "R5", "R6"]
+  },
+  "constraints": {
+    "vin_v": [12, 24],
+    "rail_5v": 5.0,
+    "buck": "LM2596S-ADJ",
+    "fuse": "ASMD1206-020",
+    "tvs": "SMBJ24A",
+    "feedback": { "r_top": "10k", "r_bottom": "3.24k", "vref": 1.23 }
+  },
+  "allowed_changes": [
+    { "op": "remove_component", "targets": ["J1", "R7", "R8"], "reason": "移除 USB-C 输入与 CC 下拉" },
+    { "op": "add_component", "targets": ["J5", "F1", "D5", "U5", "L1", "D7", "C10", "C11", "C12", "R11", "R12"], "reason": "工业输入与 LM2596 Buck" },
+    { "op": "connect_net", "targets": ["VIN_24V", "VIN_FUSED", "BUCK_SW", "BUCK_FB", "USB_5V", "GND"], "reason": "输入、Buck、反馈与 5V 输出" }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "zero_new_errors",
+    "drc": "zero_new_errors",
+    "locked_unchanged": "strict",
+    "netlist_diff": "subset_of_allowed",
+    "bom_delta": "report_only",
+    "datasheet_invariants": "report_only",
+    "evidence_hash": "required"
+  }
+}

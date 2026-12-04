@@ -100,6 +100,15 @@ export function CaseDetail() {
             <Stat label="DRC warning" value={String(summary.drc.warning)} tone={summary.drc.warning ? "warn" : ""} />
           </div>
           <SummaryOverview summary={summary} />
+          {summary.industrialInput && (
+            <div className="pcb-badge-row industrial-row">
+              <Badge tone="live">工业输入</Badge>
+              <span>
+                {summary.industrialInput.input} · {summary.industrialInput.buck} → 5V ·{" "}
+                {summary.industrialInput.ldo} → 3.3V
+              </span>
+            </div>
+          )}
           {summary.connectorCostDown && (
             <div className="pcb-badge-row costdown-row">
               <Badge tone="warn">连接器降本</Badge>
@@ -215,7 +224,16 @@ export function CaseDetail() {
       )}
 
       {tab === "pcb" && (
-        <Card title="PCB 布局与制造文件" subtitle="80 × 60 mm · 2 层 · 自动布局 + 经典引擎自动布线">
+        <Card
+          title="PCB 布局与制造文件"
+          subtitle={
+            summary.pcb?.board_mm
+              ? `${summary.pcb.board_mm[0]} × ${summary.pcb.board_mm[1]} mm · ${summary.pcb.layers ?? 2} 层 · ${
+                  summary.pcb.layout ?? "自动布局"
+                } + 经典引擎自动布线`
+              : undefined
+          }
+        >
           {!summary.pcb?.routed ? (
             <Empty title="该案例还没有布线 PCB" description="原理图级案例不包含 PCB 制造文件。" />
           ) : (

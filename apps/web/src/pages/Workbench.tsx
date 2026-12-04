@@ -18,7 +18,7 @@ export function Workbench() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [mode, setMode] = useState<"mock" | "live">("mock");
-  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution" | "eco-connector-costdown">("eco-sensor-output");
+  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution" | "eco-connector-costdown" | "eco-industrial-input">("eco-sensor-output");
   const [requireApproval, setRequireApproval] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -39,12 +39,14 @@ export function Workbench() {
   const canEco = caseId === "case-self-built";
   const canMcu = caseId === "case-sensor-node";
   const canConnector = caseId === "case-usbc-16p";
+  const canIndustrial = caseId === "case-connector-costdown";
 
   useEffect(() => {
     if (!canEco && task === "eco-sensor-output") setTask("inspect");
     if (!canMcu && task === "eco-mcu-substitution") setTask("inspect");
     if (!canConnector && task === "eco-connector-costdown") setTask("inspect");
-  }, [canEco, canMcu, canConnector, task]);
+    if (!canIndustrial && task === "eco-industrial-input") setTask("inspect");
+  }, [canEco, canMcu, canConnector, canIndustrial, task]);
 
   const start = async () => {
     setBusy(true);
@@ -242,6 +244,23 @@ export function Workbench() {
                     {canConnector
                       ? "非 Pin-to-Pin 替换，重映射 VBUS/GND/CC1/CC2，验证 CC 配置与锁定网络。"
                       : "仅 case-usbc-16p 基线支持该任务。"}
+                  </small>
+                </span>
+              </label>
+              <label className={`task-option ${canIndustrial ? "" : "disabled"}`}>
+                <input
+                  type="radio"
+                  name="task"
+                  disabled={!canIndustrial}
+                  checked={task === "eco-industrial-input"}
+                  onChange={() => setTask("eco-industrial-input")}
+                />
+                <span>
+                  <strong>工业输入变体：12–24V 端子 + LM2596 Buck</strong>
+                  <small>
+                    {canIndustrial
+                      ? "移除 USB-C/CC，新增端子/保险丝/TVS/Buck，保留 3.3V LDO 与全部负载。"
+                      : "仅 case-connector-costdown 完整产品支持该任务。"}
                   </small>
                 </span>
               </label>

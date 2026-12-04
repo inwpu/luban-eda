@@ -57,7 +57,7 @@ async function invokeEditor(
   code: string,
   timeoutMs = 180_000
 ): Promise<unknown> {
-  return runCli(
+  const envelope = await runCli(
     [
       "invoke",
       "--session",
@@ -71,6 +71,12 @@ async function invokeEditor(
     ],
     timeoutMs + 10_000
   );
+  // The CLI wraps every invoke result as { ok, value, logs, durationMs }.
+  // Callers expect the value returned by the editor snippet.
+  if (envelope && typeof envelope === "object" && "ok" in envelope) {
+    return (envelope as { ok: unknown; value: unknown }).value;
+  }
+  return envelope;
 }
 
 function ok(value: unknown, details: Record<string, unknown> = {}): ToolResult {

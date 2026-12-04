@@ -136,6 +136,34 @@ eco_remove_component J1
 
 ![案例 C：USB-C 16P → 6P 降本](docs/demo-costdown.png)
 
+## 工业输入变体：12–24V 端子 + LM2596 Buck
+
+Agent 在 6P 产品上执行：
+
+```text
+移除 J1/R7/R8（USB-C + CC）
+→ 新增 J5/F1/D5/U5/L1/D7/C10/C11/C12/R11/R12
+→ 连接 VIN_24V / VIN_FUSED / BUCK_SW / BUCK_FB / USB_5V / GND
+→ eco_verify
+```
+
+结果：
+
+- 器件：32 → **40**；
+- 网络：18 → **20**；
+- 输入：2P 5.08mm 端子 + 0.2A 保险丝 + SMBJ24A TVS；
+- Buck：LM2596S-ADJ，33uH + SS34 + 100uF/50V + 220uF/16V；
+- 5V 反馈：10k / 3.24k（Vref 1.23V）；
+- 保留 AMS1117-3.3、STM32、AHT20、MOSFET 输出、SWD/I2C；
+- 0 意外网络，0 DRC error；
+- 引脚级：VIN_24V、BUCK_SW、BUCK_FB、USB_5V 等全部匹配；
+- PCB：120×80mm、2 层，按功能分区手工布局（左侧电源链、中心 MCU、右侧接口与负载），336 走线 / 20 过孔 / DRC 0；
+- Gerber / Pick-and-Place / BOM / PDF 已导出。
+
+结果工程见 `fixtures/case-industrial-node/`，PCB 产物见 `fixtures/case-industrial-node/pcb/`。
+
+![工业输入板 PCB](fixtures/case-industrial-node/pcb/preview.png)
+
 ## 为什么不是换壳
 
 2026 年的板级 AI 工作（HWE-Bench、PCBSchemaGen、ChatSCH）主要解决“从零生成”；RTL 层的增量改版（IncreRTL、Spec-driven Hardware Evolution）已经有人做，但**板级 `.eprj3` 的增量改版 + 约束保持 + 可验证性仍是空白**。鲁班的切入点是：
@@ -271,6 +299,7 @@ Pi Extension: eda_* / eco_*
 | `case-mcu-substitution` | Agent 真实 ECO 生成 | STM32F103C8T6 → **GD32F303CCT6** 国产替代（32 器件 / 18 网络） | **网表 0 变化**；BOM 型号/厂商/料号更新；PCB 289 走线 / 23 过孔 / DRC 0 |
 | `case-usbc-16p` | 自建基线 | USB-C 16P 全功能连接器版本（32 器件 / 18 网络） | 16P 基线，VBUS/GND/CC 连通 |
 | `case-connector-costdown` | Agent 真实 ECO 生成 | USB-C **16P → 6P** 电源专用连接器降本（32 器件 / 18 网络） | 非 Pin-to-Pin；引脚 -13；CC1/CC2 保持 5.1k；PCB 290 走线 / DRC 0 |
+| `case-industrial-node` | Agent 真实 ECO 生成 | **12–24V 工业输入**：端子 + 保险丝 + TVS + LM2596 5V Buck（40 器件 / 20 网络） | 0 意外网络；5V 反馈 10k/3.24k；保留 3.3V LDO 与全部负载；**120×80mm PCB 336 走线 / 20 过孔 / DRC 0** |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |
