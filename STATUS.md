@@ -164,14 +164,14 @@ eco_parse_project → eco_snapshot → eco_export(before)
 
 | # | 验收项 | 状态 |
 | --- | --- | --- |
-| 1 | 环境可复现 | ✅ M0 |
-| 2 | EDA 真接入 | ✅ M0 |
+| 1 | 环境可复现 | ✅ doctor 6/6 + Docker 构建通过 |
+| 2 | EDA 真接入 | ✅ 全部案例与运行走真实 CLI |
 | 3 | 案例 A | ✅ 原理图 ECO + PCB 布线 + DRC 0 违规 + Gerber 已通过 |
 | 4 | 案例 B | ✅ STM32F103→GD32F303CCT6，0 网络变化 + BOM 更新 |
 | 5 | 案例 C | ✅ 16P→6P 降本，0 意外网络 |
 | 6 | 故障注入 D | ✅ 验证器单测已覆盖错误引脚/意外网络 |
 | 7 | 故障注入 E | ✅ 真实运行中止 → 关闭会话 → 快照回滚 → 半成品清除 → 重跑 passed |
-| 8 | Web 实时 | ✅ M0 |
+| 8 | Web 实时 | ✅ WebSocket 事件流 + 多页面截图 |
 | 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
 | 10 | 多模型 | 🟡 接口就绪（`docs/MODELS.md`）；DeepSeek 已实测，其他厂商待评审 Key |
 | 11 | 证据闭环 | ✅ 118 个文件 SHA-256 清单（`docs/evidence.json`，`npm run evidence`） |
