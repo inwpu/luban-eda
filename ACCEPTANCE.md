@@ -45,6 +45,8 @@
 | 17 | CLI 能力 | init / validate / plan / verify / report / test --mock | `bin/luban.ts` | ✅ |
 | 18 | 复用索引 | 仅验证通过的 patch 入索引，可按 op/target/net 检索 | `knowledge` 表 + `/api/knowledge` + `eco_reuse` | ✅ |
 | 19 | V3 电气约束 | 分压比 / 器件耐压 / 上拉电阻可执行检查 | `verify.ts` + 6 个单测 | ✅ |
+| 20 | 评测运行器 | result.json + JUnit，与 expected 比对 | `packages/benchmark` + `tests/expected/` | ✅ |
+| 21 | 运行对比 | 两次运行并排：状态/模型/耗时/验证/变更/产物/错误 | Web `/compare` + `docs/demo-compare.png` | ✅ |
 
 ## 进度
 

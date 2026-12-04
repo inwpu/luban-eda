@@ -283,8 +283,9 @@ npm test                        # 契约 + EDA 单元测试
 | --- | --- |
 | **概览** | 运行总数、通过率、平均耗时、案例数；系统健康；最近运行；案例卡片 |
 | **案例** | 官方 / 自建 / 演示工程；原理图 PNG、器件、网络、DRC、可下载产物、契约 |
-| **运行** | 全部运行记录；按状态/模式筛选；搜索 run id / case / model |
+| **运行** | 全部运行记录；按状态/模式筛选；搜索 run id / case / model；进入运行对比 |
 | **运行详情** | 实时 DAG、工具事件、Agent Markdown 输出、验证阶梯、变更契约、产物、审批 |
+| **运行对比** | 任意两次运行并排：状态、模型、耗时、验证通过/失败、变更数、产物数、错误数 |
 | **工作台** | 选择案例 → 审阅契约 → 选择 mock/实时 → 配置评审 Key → 启动 |
 | **设置** | 评审 Key、系统健康、运行时版本、数据与隐私边界 |
 
@@ -308,6 +309,7 @@ npx tsx bin/luban.ts report --case case-router   # 从事件库生成 ECO 报告
 npx tsx bin/luban.ts run --case case-01
 npx tsx bin/luban.ts run --case case-01 --live
 npx tsx bin/luban.ts test --mock                 # 3 个主案例 mock 回归
+npx tsx bin/luban.ts bench --cases case-self-built,case-sensor-node  # result.json + JUnit
 ```
 
 ### MCP Server
@@ -452,6 +454,7 @@ LUBAN_PI_MODEL=<model-id>
 - `npm run rerun-diff -- <runA> <runB>` 比较两次运行的导出产物：工业案例两次只读巡检的网表 / DRC / PNG **字节一致**；BOM 内容哈希一致（xlsx 内嵌导出时间戳，`docs/rerun-diff.json` 记录了归一化对比）；
 - **验证接地复用索引**：只有整次运行全部验证通过的 patch 才写入 SQLite `knowledge` 表，`GET /api/knowledge` 与 `eco_reuse` 工具可检索；未验证的假设不污染后续；
 - **V3 手册约束**：分压比、器件耐压、上拉电阻可执行检查（`--electrical`），错误分压/16V 电容上 24V 轨会被直接拦截；
+- **执行驱动评测**：`packages/benchmark` 通过服务跑案例、与 `tests/expected/<case>.json` 比对，输出 `result.json` 与 JUnit；Web“运行对比”页展示两次运行的指标差异；
 - 对照清单即可确认评审看到的产物与仓库内容一致。
 
 ## 演示脚本
