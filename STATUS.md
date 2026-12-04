@@ -120,7 +120,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - `npm test` **17/17** 通过（含 ECO 验证器故障注入 6 项、回滚 4 项）；
 - `npm run build:web` 通过；
 - `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
-- Docker：Ubuntu 24.04 镜像构建成功；容器内 Pi 1.7.0、Node 22.23、lceda 4.1.123 打开 `Board2` 并读取板信息；
+- Docker：Ubuntu 24.04 镜像构建成功；容器内 Pi 1.7.0、Node 22.23、lceda 4.1.123；容器内 live 只读巡检 `passed`（125 事件，导出网表/BOM/PNG/DRC 并计算哈希）；
 - `npm run self-test` 真实 EDA 无头闭环通过；
 - 开源目录无 Key、无本地绝对路径、无私有推演工具痕迹。
 

@@ -235,7 +235,7 @@ docker run -d --name luban -p 4390:4390 \
   -e DEEPSEEK_API_KEY="$DEEPSEEK_API_KEY" luban-eda:0.1.0
 ```
 
-容器内服务默认监听 `0.0.0.0`（`LUBAN_HOST` 可覆盖），只用 `-p` 显式发布端口。已实测：镜像 880MB，Pi 1.7.0、Node 22、EDA 桥接均正常。
+容器内服务默认监听 `0.0.0.0`（`LUBAN_HOST` 可覆盖），只用 `-p` 显式发布端口。已实测：镜像构建通过；容器内 live 只读巡检 `passed`（125 个事件，真实打开工程并导出网表/BOM/PNG/DRC）。
 
 ### 自检
 
