@@ -200,10 +200,11 @@ async function main(): Promise<void> {
       console.log("Start the server with: npm run dev:server");
       console.log("Then open http://127.0.0.1:4390 (after npm run build:web) or http://127.0.0.1:4311 (vite dev).");
       return;
-    case "mcp":
-      console.error("MCP server is planned for M3; see docs/architecture.md.");
-      process.exitCode = 2;
+    case "mcp": {
+      const { startMcpServer } = await import("../apps/server/src/mcp.ts");
+      await startMcpServer();
       return;
+    }
     case "test":
       console.log("Run: npm test");
       return;
@@ -215,7 +216,7 @@ Usage:
   luban run --case <id>    run through the local server
   luban run --live         DeepSeek read-only smoke run
   luban ui                 instructions to start the web console
-  luban mcp                MCP server (M3)
+  luban mcp                MCP server on stdio (list/verify/open/export/snapshot/rollback)
   luban test               run unit tests`);
   }
 }
