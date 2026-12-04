@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 案例 B（STM32→GD32）已完成；案例 C、故障注入 E 待做 |
+| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 案例 B（STM32→GD32）、案例 C（USB-C 16P→6P）已完成；故障注入 E 待做 |
 | M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -35,6 +35,8 @@
 | `case-official` | 官方 33 器件 / 16 网络 | ✅ 真实网表、BOM、PNG、DRC（0 error / 1 warning） |
 | `case-self-built` | 自建 25 器件 / 16 网络 | ✅ USB-C → AMS1117-3.3 → STM32F103 最小系统 |
 | `case-sensor-node` | ECO 后 32 器件 / 18 网络 | ✅ 新增 AHT20 + AO3400 输出，真实网表/BOM/PNG/DRC |
+| `case-usbc-16p` | 32 器件 / 18 网络 | ✅ USB-C 16P 基线 |
+| `case-connector-costdown` | 32 器件 / 18 网络 | ✅ 16P→6P 降本结果，引脚 -13 |
 
 ### 2.3 Agent 真实 ECO
 
@@ -65,7 +67,18 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - BOM：U2 型号/厂商/LCSC 料号更新；
 - 结果工程：`fixtures/case-mcu-substitution/`。
 
-### 2.5 Web 控制台
+### 2.5 案例 C：USB-C 16P → 6P 降本
+
+- J1：`USB-CF-SMT-013-HB`（16P，20 pin）→ `USB-TYPE-C6P`（6P，7 pin）；
+- 非 Pin-to-Pin：VBUS/GND/CC1/CC2 重新映射；
+- 保留 2×5.1k CC 下拉；
+- 引脚减少 13，封装面积减小；
+- 网表变化：仅 GND/USB_5V 引脚集合，0 意外网络；
+- V3 引脚级：CC1/CC2/USB_5V 期望集合匹配；
+- PCB 复用已验证 6P 布局：290 走线 / 23 过孔 / DRC 0；
+- 结果工程：`fixtures/case-connector-costdown/`。
+
+### 2.6 Web 控制台
 
 - 概览：运行统计、系统健康、最近运行、案例；
 - 案例：官方 / 自建 / ECO 后产品；原理图、器件、网络、DRC、产物、契约；
@@ -74,14 +87,14 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 工作台：案例 → 契约 → 任务/模型 → 启动；
 - 设置：BYOK、健康检查、运行时、隐私边界。
 
-### 2.6 验证器与故障注入
+### 2.7 验证器与故障注入
 
 - V0–V3 分层验证；
 - `eco_verify` 支持**引脚级期望网络**，能拦截 SDA/SCL 接反；
 - 单元测试覆盖：SDA/SCL 接反、锁定器件删除、意外网络、器件数不符、DRC error；
 - 文档：`docs/VERIFICATION.md`。
 
-### 2.7 工程质量
+### 2.8 工程质量
 
 - `npm run typecheck` 通过；
 - `npm test` **13/13** 通过（含 ECO 验证器故障注入）；
@@ -138,7 +151,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 2 | EDA 真接入 | ✅ M0 |
 | 3 | 案例 A | ✅ 原理图 ECO + PCB 布线 + DRC 0 违规 + Gerber 已通过 |
 | 4 | 案例 B | ✅ STM32F103→GD32F303CCT6，0 网络变化 + BOM 更新 |
-| 5 | 案例 C | ⬜ M2 |
+| 5 | 案例 C | ✅ 16P→6P 降本，0 意外网络 |
 | 6 | 故障注入 D | ✅ 验证器单测已覆盖错误引脚/意外网络 |
 | 7 | 故障注入 E | ⬜ 中断回滚的真实运行待做 |
 | 8 | Web 实时 | ✅ M0 |

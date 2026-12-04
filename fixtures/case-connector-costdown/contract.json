@@ -1,0 +1,35 @@
+{
+  "change_id": "ECO-USB-C-COSTDOWN-RESULT-001",
+  "base_project": "fixtures/case-connector-costdown/project/LubanSensorNode 1796356204813.eprj3",
+  "request": {
+    "type": "part_substitution",
+    "description": "已完成的 16P → 6P USB-C 降本结果：6P 电源专用连接器，保留 VBUS/GND/CC1/CC2 与 5.1k CC 下拉"
+  },
+  "locked": {
+    "nets": ["3V3", "NRST", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA", "FAN_GATE", "LOAD_NEG"],
+    "components": ["U1", "U2", "U4", "Q1", "Y1", "J2", "J3", "J4", "R7", "R8"]
+  },
+  "constraints": {
+    "connector_from": "USB-CF-SMT-013-HB (16P, 20 pin)",
+    "connector_to": "USB-TYPE-C6P (6P, 7 pin)",
+    "pins_removed": 13,
+    "cc_pull_down": "5.1k on CC1/CC2"
+  },
+  "allowed_changes": [
+    {
+      "op": "replace_component",
+      "targets": ["J1"],
+      "reason": "16P → 6P 电源专用连接器"
+    }
+  ],
+  "verify": {
+    "format": "required",
+    "erc": "zero_new_errors",
+    "drc": "zero_new_errors",
+    "locked_unchanged": "strict",
+    "netlist_diff": "subset_of_allowed",
+    "bom_delta": "report_only",
+    "datasheet_invariants": "report_only",
+    "evidence_hash": "required"
+  }
+}

@@ -100,6 +100,15 @@ export function CaseDetail() {
             <Stat label="DRC warning" value={String(summary.drc.warning)} tone={summary.drc.warning ? "warn" : ""} />
           </div>
           <SummaryOverview summary={summary} />
+          {summary.connectorCostDown && (
+            <div className="pcb-badge-row costdown-row">
+              <Badge tone="warn">连接器降本</Badge>
+              <span>
+                {summary.connectorCostDown.from} → {summary.connectorCostDown.to} · 引脚 -
+                {summary.connectorCostDown.pinsRemoved ?? 0}
+              </span>
+            </div>
+          )}
           {summary.mcuSubstitution && (
             <div className="pcb-badge-row mcu-row">
               <Badge tone="info">MCU 国产替代</Badge>

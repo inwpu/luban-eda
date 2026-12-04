@@ -18,7 +18,7 @@ export function Workbench() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [mode, setMode] = useState<"mock" | "live">("mock");
-  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution">("eco-sensor-output");
+  const [task, setTask] = useState<"inspect" | "eco-sensor-output" | "eco-mcu-substitution" | "eco-connector-costdown">("eco-sensor-output");
   const [requireApproval, setRequireApproval] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | undefined>();
@@ -38,11 +38,13 @@ export function Workbench() {
   const selected = useMemo(() => cases.find((item) => item.id === caseId), [cases, caseId]);
   const canEco = caseId === "case-self-built";
   const canMcu = caseId === "case-sensor-node";
+  const canConnector = caseId === "case-usbc-16p";
 
   useEffect(() => {
     if (!canEco && task === "eco-sensor-output") setTask("inspect");
     if (!canMcu && task === "eco-mcu-substitution") setTask("inspect");
-  }, [canEco, canMcu, task]);
+    if (!canConnector && task === "eco-connector-costdown") setTask("inspect");
+  }, [canEco, canMcu, canConnector, task]);
 
   const start = async () => {
     setBusy(true);
@@ -223,6 +225,23 @@ export function Workbench() {
                     {canMcu
                       ? "引脚兼容替换，保持全部网络不变；验证引脚级期望与 BOM 变更。"
                       : "仅 case-sensor-node 完整产品支持该任务。"}
+                  </small>
+                </span>
+              </label>
+              <label className={`task-option ${canConnector ? "" : "disabled"}`}>
+                <input
+                  type="radio"
+                  name="task"
+                  disabled={!canConnector}
+                  checked={task === "eco-connector-costdown"}
+                  onChange={() => setTask("eco-connector-costdown")}
+                />
+                <span>
+                  <strong>降本替代：USB-C 16P → 6P 电源专用</strong>
+                  <small>
+                    {canConnector
+                      ? "非 Pin-to-Pin 替换，重映射 VBUS/GND/CC1/CC2，验证 CC 配置与锁定网络。"
+                      : "仅 case-usbc-16p 基线支持该任务。"}
                   </small>
                 </span>
               </label>

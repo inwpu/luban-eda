@@ -94,6 +94,14 @@ export interface Summary {
     supplierPart?: string;
     netlistChanges?: number;
   };
+  connectorCostDown?: {
+    from: string;
+    to: string;
+    fromPart?: string;
+    toPart?: string;
+    pinsRemoved?: number;
+    ccPullDown?: string;
+  };
   pcb?: {
     routed?: boolean;
     layers?: number;
@@ -209,7 +217,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
-    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",

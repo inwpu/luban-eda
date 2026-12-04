@@ -1,0 +1,23 @@
+{
+  "error": 0,
+  "warning": 2,
+  "items": [
+    {
+      "type": "warn",
+      "rule": "OBJECTOUTSIDESHEET",
+      "primitives": [
+        "GND"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "CHECKFLOATPIN",
+      "primitives": [
+        "2",
+        "1",
+        "6",
+        "1"
+      ]
+    }
+  ]
+}

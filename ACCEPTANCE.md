@@ -12,7 +12,10 @@
 | 4 | 案例 B | 引脚映射正确、锁定网络不变、ERC 通过 | `fixtures/case-mcu-substitution` | ✅ 已完成（0 网络变化） |
 | 4.1 | MCU 替换 | STM32F103C8T6 → GD32F303CCT6，BOM 更新 | 网表 + BOM | ✅ |
 | 4.2 | 替换后 PCB | 289 走线 / 23 过孔 / DRC 0 | PCB 文档 | ✅ |
-| 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | diff + BOM | M2 |
+| 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | `fixtures/case-connector-costdown` | ✅ 已完成（16P→6P） |
+| 5.1 | 16P 基线 | 32 器件 / 18 网络，VBUS/GND/CC 连通 | `case-usbc-16p` | ✅ |
+| 5.2 | 非 Pin-to-Pin 替换 | 20 pin → 7 pin，CC1/CC2 保持 5.1k | 网表 + 契约 | ✅ |
+| 5.3 | 降本后 PCB | 复用 6P 布局，290 走线 / 23 过孔 / DRC 0 | PCB 文档 | ✅ |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | `packages/pi-luban/test/verify.test.ts` | ✅ 单测覆盖 |
 | 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |
 | 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |

@@ -18,7 +18,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
-  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution";
+  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection" | "eco-mcu-substitution" | "eco-connector-costdown";
 }
 
 interface PendingApproval {
@@ -289,7 +289,8 @@ export class RunManager {
     const isEcoTask =
       input.task === "eco-sensor-output" ||
       input.task === "eco-fault-injection" ||
-      input.task === "eco-mcu-substitution";
+      input.task === "eco-mcu-substitution" ||
+      input.task === "eco-connector-costdown";
     const isFault = input.task === "eco-fault-injection";
     const isMcuTask = input.task === "eco-mcu-substitution";
     const ecoPrompt =
@@ -339,8 +340,31 @@ export class RunManager {
           ].join(" ")
         : undefined;
 
+    const connectorPrompt =
+      projectPath && input.task === "eco-connector-costdown"
+        ? [
+            "Use the hardware-eco skill and the eco_* tools.",
+            `Project: ${projectPath}`,
+            "Task: ECO-USB-C-COSTDOWN. Replace the 16P USB-C connector J1 (USB-CF-SMT-013-HB, 20 pin) with a 6P power-only USB-C connector (USB-TYPE-C6P, 7 pin) to reduce connector pins and footprint.",
+            "This is a non-pin-to-pin substitution. Do not use eco_replace_component: use eco_remove_component for J1, eco_add_component for the 6P connector, then eco_connect_net to remap VBUS/GND/CC1/CC2.",
+            "Locked invariants: 3V3, NRST, SWDIO, SWCLK, I2C_SCL, I2C_SDA, FAN_GATE, LOAD_NEG; components U1, U2, U4, Q1, Y1, J2, J3, J4, R7, R8. Do not change the rest of the board.",
+            "Steps:",
+            "1. eda_open the project headless.",
+            "2. eco_parse_project. Use Board2 / Schematic2 / P1. Record projectId, schematicName, pageName, pageUuid.",
+            "3. eco_snapshot with projectPath and label connector-costdown.",
+            "4. eco_export before to artifacts/eco-connector-costdown/before with prefix before. Record beforeNetlistPath and beforeDrcPath.",
+            "5. eco_remove_component J1.",
+            "6. eco_add_component J1 device USB-TYPE-C6P at x=120 y=150 value=USB-C 6P.",
+            "7. eco_connect_net: net USB_5V pins J1.B9 J1.A9; net GND pins J1.B12 J1.A12 J1.7; net CC1 pin J1.A5; net CC2 pin J1.B5.",
+            "8. eco_export after to artifacts/eco-connector-costdown/after with prefix after. Record afterNetlistPath and afterDrcPath.",
+            '9. eco_verify with beforeNetlistPath, afterNetlistPath, drcPath=afterDrcPath, expectedComponentCount=32, expectedNets=[], allowedChangedNets=["USB_5V","GND","CC1","CC2"], lockedComponents=["U1","U2","U4","Q1","Y1","J2","J3","J4","R7","R8"], expectedNetPins={"USB_5V":["C1.1","J1.A9","J1.B9","U1.3"],"CC1":["J1.A5","R7.1"],"CC2":["J1.B5","R8.1"]}.',
+            "10. If passed, eda_close and summarize the connector substitution and cost-down evidence. If failed, eco_rollback, eda_close, and report the failing check."
+          ].join(" ")
+        : undefined;
+
     const prompt =
       input.prompt ??
+      connectorPrompt ??
       mcuPrompt ??
       ecoPrompt ??
       [
@@ -490,7 +514,15 @@ export class RunManager {
               op: "add_component",
               target: String(toolArgs.designator ?? ""),
               after: String(toolArgs.deviceName ?? ""),
-              reason: "agent ECO: add sensor/output part"
+              reason: `agent ECO: add ${String(toolArgs.deviceName ?? "component")}`
+            }
+          });
+        } else if (toolName === "eco_remove_component") {
+          this.emit(run.id, "patch_applied", {
+            patch: {
+              op: "remove_component",
+              target: String(toolArgs.designator ?? ""),
+              reason: "agent ECO: remove component"
             }
           });
         } else if (toolName === "eco_replace_component") {
