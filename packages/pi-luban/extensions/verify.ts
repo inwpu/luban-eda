@@ -29,6 +29,20 @@ export interface ElectricalSpec {
   pullups?: Array<{ net: string; rail: string }>;
 }
 
+export interface DifferentialPair {
+  name: string;
+  p: string;
+  n: string;
+}
+
+export interface PowerSequence {
+  rails: string[];
+  order: Array<{ rail: string; after: string | null }>;
+  /** Declared correct power-up order; compared against the order chain. */
+  expectedOrder?: string[];
+  minDelayMs?: Record<string, number>;
+}
+
 export interface VerifyInput {
   before: NetlistFile;
   after: NetlistFile;
@@ -39,6 +53,8 @@ export interface VerifyInput {
   lockedComponents: string[];
   expectedNetPins?: Record<string, string[]>;
   electrical?: ElectricalSpec;
+  differentialPairs?: DifferentialPair[];
+  powerSequence?: PowerSequence;
 }
 
 export interface VerifyCheck {
@@ -158,6 +174,59 @@ export function verifyEco(input: VerifyInput): VerifyResult {
       detail: `${componentCount} (expected ${input.expectedComponentCount})`
     }
   ];
+
+  for (const pair of input.differentialPairs ?? []) {
+    const pinsP = afterNets[pair.p] ?? [];
+    const pinsN = afterNets[pair.n] ?? [];
+    const present = pinsP.length > 0 && pinsN.length > 0;
+    const balanced = present && pinsP.length === pinsN.length;
+    const distinct = pair.p !== pair.n;
+    checks.push({
+      level: "V3",
+      name: `diff pair: ${pair.name}`,
+      status: present && balanced && distinct ? "passed" : "failed",
+      detail: present
+        ? `${pair.p}=${pinsP.length} pins, ${pair.n}=${pinsN.length} pins${distinct ? "" : " (same net)"}`
+        : `missing ${pair.p in afterNets ? "" : pair.p + " "}${pair.n in afterNets ? "" : pair.n}`.trim()
+    });
+  }
+
+  const sequence = input.powerSequence;
+  if (sequence) {
+    const railIndex = new Map(sequence.rails.map((rail, index) => [rail, index]));
+    if (sequence.expectedOrder) {
+      const actual = sequence.order.map((step) => step.rail);
+      const ok =
+        actual.length === sequence.expectedOrder.length &&
+        actual.every((rail, index) => rail === sequence.expectedOrder![index]);
+      checks.push({
+        level: "V3",
+        name: "power: order",
+        status: ok ? "passed" : "failed",
+        detail: `actual ${actual.join(" -> ")} vs expected ${sequence.expectedOrder.join(" -> ")}`
+      });
+    }
+    for (const step of sequence.order) {
+      const railOk = afterNets[step.rail] !== undefined;
+      const afterOk = step.after === null || afterNets[step.after] !== undefined;
+      const orderOk =
+        step.after === null
+          ? (railIndex.get(step.rail) ?? -1) === 0
+          : (railIndex.get(step.rail) ?? -1) > (railIndex.get(step.after) ?? -1);
+      checks.push({
+        level: "V3",
+        name: `power: ${step.rail}`,
+        status: railOk && afterOk && orderOk ? "passed" : "failed",
+        detail: !railOk
+          ? `rail ${step.rail} not in netlist`
+          : !afterOk
+            ? `preceding rail ${step.after} not in netlist`
+            : orderOk
+              ? `after ${step.after ?? "(none)"}`
+              : `order violation: ${step.rail} must follow ${step.after}`
+      });
+    }
+  }
 
   const electrical = input.electrical;
   if (electrical) {

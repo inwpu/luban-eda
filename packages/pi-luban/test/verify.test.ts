@@ -170,3 +170,85 @@ test("V3 pull-up check passes when a resistor bridges the net and rail", () => {
   });
   assert.ok(result.checks.some((check) => check.name === "pull-up: I2C_SCL" && check.status === "passed"));
 });
+
+test("V3 differential pair passes when both nets exist and are balanced", () => {
+  const withPair = netlist({
+    U2: { "42": "I2C_SCL", "43": "I2C_SDA" },
+    J1: { "1": "PCIE_TX_P", "2": "PCIE_TX_N" },
+    J2: { "1": "PCIE_TX_P", "2": "PCIE_TX_N" }
+  });
+  const result = verifyEco({
+    ...baseInput,
+    after: withPair,
+    expectedComponentCount: 3,
+    differentialPairs: [{ name: "PCIE_TX", p: "PCIE_TX_P", n: "PCIE_TX_N" }]
+  });
+  assert.ok(result.checks.some((check) => check.name === "diff pair: PCIE_TX" && check.status === "passed"));
+});
+
+test("V3 differential pair fails when one net is missing", () => {
+  const result = verifyEco({
+    ...baseInput,
+    differentialPairs: [{ name: "PCIE_TX", p: "PCIE_TX_P", n: "PCIE_TX_N" }]
+  });
+  assert.equal(result.passed, false);
+  assert.ok(result.checks.some((check) => check.name === "diff pair: PCIE_TX" && check.status === "failed"));
+});
+
+test("V3 differential pair fails when pin counts differ", () => {
+  const unbalanced = netlist({
+    U2: { "42": "I2C_SCL", "43": "I2C_SDA" },
+    J1: { "1": "PCIE_TX_P", "2": "PCIE_TX_P", "3": "PCIE_TX_N" }
+  });
+  const result = verifyEco({
+    ...baseInput,
+    after: unbalanced,
+    expectedComponentCount: 2,
+    differentialPairs: [{ name: "PCIE_TX", p: "PCIE_TX_P", n: "PCIE_TX_N" }]
+  });
+  assert.equal(result.passed, false);
+});
+
+const railNetlist = netlist({ U2: { "1": "5V", "2": "3V3", "3": "1V8" } });
+const railInput = {
+  before: railNetlist,
+  after: railNetlist,
+  drc: [],
+  expectedComponentCount: 1,
+  expectedNets: ["5V", "3V3", "1V8"],
+  allowedChangedNets: [],
+  lockedComponents: ["U2"]
+};
+
+test("V3 power sequence passes for 5V -> 3V3 -> 1V8", () => {
+  const result = verifyEco({
+    ...railInput,
+    powerSequence: {
+      rails: ["5V", "3V3", "1V8"],
+      order: [
+        { rail: "5V", after: null },
+        { rail: "3V3", after: "5V" },
+        { rail: "1V8", after: "3V3" }
+      ],
+      expectedOrder: ["5V", "3V3", "1V8"]
+    }
+  });
+  assert.ok(result.checks.some((check) => check.name === "power: 1V8" && check.status === "passed"));
+});
+
+test("V3 power sequence fails on order violation", () => {
+  const result = verifyEco({
+    ...railInput,
+    powerSequence: {
+      rails: ["5V", "3V3", "1V8"],
+      order: [
+        { rail: "5V", after: null },
+        { rail: "1V8", after: "5V" },
+        { rail: "3V3", after: "1V8" }
+      ],
+      expectedOrder: ["5V", "3V3", "1V8"]
+    }
+  });
+  assert.equal(result.passed, false);
+  assert.ok(result.checks.some((check) => check.name === "power: order" && check.status === "failed"));
+});

@@ -1,0 +1,16 @@
+{
+  "id": "case-cm5-carrier",
+  "title": "树莓派 CM5 工业边缘网关载板（USB3.0 / PCIe 2.0 / 2.5GbE / HDMI 2.0 / MIPI / CAN FD）",
+  "project": "LubanCM5",
+  "board": "Board2",
+  "schematic": "Schematic2",
+  "page": "P1",
+  "componentCount": 145,
+  "netCount": 151,
+  "drc": { "error": 0, "warning": 0 },
+  "fromScratch": true,
+  "boardMm": [160, 100],
+  "designSpec": "designs/cm5-carrier.json",
+  "differentialPairs": 30,
+  "description": "从空工程构建的 CM5 载板：145 器件、151 网络、30 对差分（PCIe/USB3/HDMI/MIPI/MDI）、电源时序与 PD 约束。S2 故障注入与 PCB 进行中。"
+}
