@@ -1,15 +1,20 @@
 {
-  "change_id": "SELF-BUILT-READONLY-001",
-  "base_project": "fixtures/case-self-built/project/LubanSelfBuilt3 1796354047240.eprj3",
+  "change_id": "SELF-BUILT-READONLY-002",
+  "base_project": "fixtures/case-self-built/project/LubanSensorNode 1796356204813.eprj3",
   "request": {
     "type": "custom",
-    "description": "只读巡检 R1 + LED 电路：读取 VCC / LED_A / GND，导出网表与 BOM，运行 DRC；不写入工程"
+    "description": "只读巡检 USB-C 供电的 STM32F103 传感器节点：25 个器件 / 16 个网络，导出网表与 BOM，运行 DRC；不写入工程"
   },
   "locked": {
-    "nets": ["VCC", "LED_A", "GND"],
-    "components": ["R1", "D1"]
+    "nets": ["USB_5V", "3V3", "GND", "NRST", "SWDIO", "SWCLK", "I2C_SCL", "I2C_SDA"],
+    "components": ["J1", "U1", "U2", "Y1", "J2", "J3"]
   },
-  "constraints": {},
+  "constraints": {
+    "usb_input_v": 5.0,
+    "rail_3v3_v": 3.3,
+    "mcu": "STM32F103C8T6",
+    "crystal_hz": 8000000
+  },
   "allowed_changes": [
     {
       "op": "update_attribute",

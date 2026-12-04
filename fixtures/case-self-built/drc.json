@@ -1,19 +1,12 @@
 {
   "error": 0,
-  "warning": 2,
+  "warning": 1,
   "items": [
     {
       "type": "warn",
-      "rule": "SHOWDANDLING",
+      "rule": "OBJECTOUTSIDESHEET",
       "primitives": [
-        "$1N3"
-      ]
-    },
-    {
-      "type": "warn",
-      "rule": "SHOWDANDLING",
-      "primitives": [
-        "$1N2"
+        "GND"
       ]
     }
   ]

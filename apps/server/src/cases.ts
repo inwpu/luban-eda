@@ -1,4 +1,4 @@
-import { access, cp, mkdir, readdir } from "node:fs/promises";
+import { access, cp, mkdir, readdir, rm } from "node:fs/promises";
 import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -26,13 +26,18 @@ export async function resolveCaseProject(caseId: string): Promise<string | undef
   if (await exists(fixtureProject)) {
     const root = process.env.LUBAN_PROJECT_ROOT ?? join(homedir(), "Documents", "LCEDA-Pro", "projects");
     const dest = join(root, `luban-${caseId}`);
-    if (!(await exists(dest))) {
+    const sourceFiles = await readdir(fixtureProject);
+    const sourceManifest = sourceFiles.find((file) => file.endsWith(".eprj3"));
+    if (!sourceManifest) return undefined;
+
+    const destFiles = (await exists(dest)) ? await readdir(dest) : [];
+    if (!destFiles.includes(sourceManifest)) {
+      // Keep the editor copy in sync with the verified fixture.
+      if (destFiles.length > 0) await rm(dest, { recursive: true, force: true });
       await mkdir(root, { recursive: true });
       await cp(fixtureProject, dest, { recursive: true });
     }
-    const files = await readdir(dest);
-    const manifest = files.find((file) => file.endsWith(".eprj3"));
-    if (manifest) return join(dest, manifest);
+    return join(dest, sourceManifest);
   }
 
   if (caseId === "case-official") {

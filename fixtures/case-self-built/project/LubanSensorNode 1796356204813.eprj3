@@ -1,0 +1,105 @@
+{
+  "name": "LubanSensorNode 1796356204813",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-03 19:50:14",
+  "updated_at": "2026-12-03 19:50:14",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "USB-C powered STM32F103 sensor node (self-built, 25 parts)",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "93379f8adb8398a1",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "e81ffe1b357c1b3d": {
+        "uuid": "e81ffe1b357c1b3d",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "71ee80d7ae4d9bc0": {
+        "uuid": "71ee80d7ae4d9bc0",
+        "name": "Schematic2",
+        "board": "e81ffe1b357c1b3d",
+        "source": "",
+        "version": "1796356241216",
+        "updateTime": 1796356241216
+      }
+    },
+    "sheets": {
+      "59c3d48aa5733f94": {
+        "uuid": "59c3d48aa5733f94",
+        "title": "P1",
+        "schematic_uuid": "71ee80d7ae4d9bc0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796356241216",
+        "updateTime": 1796356241216
+      }
+    },
+    "pcbs": {
+      "e2c5f0bf96f06d1c": {
+        "uuid": "e2c5f0bf96f06d1c",
+        "title": "PCB1",
+        "board": "",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796356581656",
+        "updateTime": 1796356581656
+      },
+      "2a02c0930a0fc802": {
+        "uuid": "2a02c0930a0fc802",
+        "title": "PCB2",
+        "board": "e81ffe1b357c1b3d",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796356218679",
+        "updateTime": 1796356218679
+      }
+    },
+    "panels": {
+      "89a049fe8a583e79": {
+        "uuid": "89a049fe8a583e79",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "93379f8adb8398a1",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

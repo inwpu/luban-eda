@@ -165,7 +165,7 @@ Pi Extension: eda_* / eco_*
 | 案例 | 来源 | 内容 | 已采集效果 |
 | --- | --- | --- | --- |
 | `case-official` | 客户端官方示例 | 波形产生与变换（33 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
-| `case-self-built` | 本仓库脚本创建 | R1 + LED（VCC / LED_A / GND） | 网表、BOM、PNG、DRC 0 error / 2 warning |
+| `case-self-built` | 本仓库脚本创建 | USB-C 供电的 STM32F103 传感器节点（25 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |
