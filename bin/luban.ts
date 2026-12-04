@@ -485,6 +485,26 @@ async function main(): Promise<void> {
     case "report":
       process.exitCode = await reportCase(args);
       return;
+    case "bench": {
+      const { runBenchmark } = await import("../packages/benchmark/src/index.ts");
+      const live = args.includes("--live");
+      const caseIds = (argOf(args, "--cases") ?? "case-self-built,case-sensor-node,case-mcu-substitution")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      const outDir = argOf(args, "--out") ?? join(repoRoot, "artifacts", "benchmark");
+      const report = await runBenchmark({
+        cases: caseIds.map((id) => ({ id, mode: live ? "live" : "mock" })),
+        outDir
+      });
+      for (const result of report.results) {
+        console.log(`${result.matched ? "✓" : "✗"} ${result.caseId.padEnd(24)} ${result.status.padEnd(8)} ${result.durationMs}ms ${result.mismatch.join("; ")}`);
+      }
+      console.log(`
+${report.passed}/${report.results.length} matched -> ${outDir}/result.json + report.xml`);
+      process.exitCode = report.failed === 0 ? 0 : 1;
+      return;
+    }
     default:
       console.log(`Luban EDA
 Usage:
@@ -495,6 +515,7 @@ Usage:
   luban plan --case <id>   dry-run: show contract, locks and allowed changes
   luban verify --before <netlist> [--after <netlist>] [--case <id>]
   luban report --case <id> | --run <runId>  write ECO report from the event store
+  luban bench [--live] [--cases a,b]  run the benchmark (mock by default) -> result.json + JUnit
   luban run --case <id>    run through the local server
   luban run --live         DeepSeek read-only smoke run
   luban test [--mock]      unit tests, or mock main cases through the server

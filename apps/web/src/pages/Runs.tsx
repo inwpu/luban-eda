@@ -40,9 +40,14 @@ export function Runs() {
         title="运行记录"
         description="每次运行都有事件、验证、产物与模型记录。"
         actions={
-          <Link className="btn" to="/workbench">
-            新建运行
-          </Link>
+          <div className="header-actions">
+            <Link className="btn ghost" to="/compare">
+              对比运行
+            </Link>
+            <Link className="btn" to="/workbench">
+              新建运行
+            </Link>
+          </div>
         }
       />
 

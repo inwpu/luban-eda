@@ -490,6 +490,7 @@ export class RunManager {
             "Steps:",
             "1. eda_open the project headless.",
             "2. eco_parse_project. Use Board2 / Schematic2 / P1.",
+            "2b. Optionally call eco_reuse (op/target/net) to review previously verified patches; use them as precedent, never as proof.",
             "3. eco_snapshot label industrial-input.",
             "4. eco_export before to artifacts/eco-industrial-input/before prefix before.",
             "5. eco_remove_component J1, R7, R8.",
