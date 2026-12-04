@@ -173,7 +173,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 7 | 故障注入 E | ✅ 真实运行中止 → 关闭会话 → 快照回滚 → 半成品清除 → 重跑 passed |
 | 8 | Web 实时 | ✅ M0 |
 | 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
-| 10 | 多模型 | ⬜ M3 |
+| 10 | 多模型 | 🟡 接口就绪（`docs/MODELS.md`）；DeepSeek 已实测，其他厂商待评审 Key |
 | 11 | 证据闭环 | ✅ 118 个文件 SHA-256 清单（`docs/evidence.json`，`npm run evidence`） |
 | 12 | 可复现 | ✅ 两次只读巡检：网表/DRC/PNG 字节一致；BOM 内容一致（仅 xlsx 导出时间戳不同），`docs/rerun-diff.json` |
 | 13 | 开源合规 | ✅ 工作区/历史扫描干净 |

@@ -32,7 +32,7 @@
 | 8.8 | ECO 可回滚 | 快照/回滚工具可用，失败不保留半成品 | `eco_snapshot` / `eco_rollback` | M0 |
 | 8.9 | MCP 生态 | 6 个工具可被任意 MCP 宿主调用：列案例/验证/打开/导出/快照/回滚 | `apps/server/src/mcp.ts` + MCP 冒烟 | ✅ 实测打开工程与导出网表 |
 | 9 | DeepSeek 主模型 | 3 案例至少 1 轮完整通过 | 运行记录 | M2 |
-| 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | docs/model-matrix.md | M3 |
+| 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | `docs/MODELS.md` | 🟡 接口就绪，DeepSeek 已实测；其余需外部 Key |
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | `docs/evidence.json`（118 文件 SHA-256）+ 运行产物表 | ✅ |
 | 12 | 可复现 | 同输入同镜像重复运行结果一致 | `docs/rerun-diff.json`：4 个产物内容一致 | ✅ |
 | 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹 | CI hygiene + git log | M0 |

@@ -308,6 +308,8 @@ Claude Code 配置示例（`.mcp.json`）：
 
 Key 不会出现在事件流、SQLite、日志或返回给浏览器的 JSON 中（只返回 `sk-e…9574` 形式的掩码）。
 
+完整的模型矩阵与各厂商配置见 [`docs/MODELS.md`](docs/MODELS.md)：DeepSeek 为已实测主模型；OpenAI / Anthropic / Gemini / Qwen / GLM 通过 Pi provider 或自定义 `baseUrl` 接入，评审填入自己的 Key 即可复现同一条流水线。
+
 > 安全提示：这是本地演示服务，不要直接暴露到公网。若部署到公网，必须加 HTTPS、
 > 访问认证与限流；评审 Key 在服务重启后会清空，需要重新填写。
 
