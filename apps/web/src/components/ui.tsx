@@ -156,6 +156,7 @@ export function CaseCard({
           <span className={info.drcError > 0 ? "text-bad" : "text-good"}>
             DRC {info.drcError}E / {info.drcWarning}W
           </span>
+          {info.hasPcb && <span className="text-good">PCB ✓</span>}
         </div>
         <div className="case-actions">
           <Link className="btn ghost small" to={`/cases/${info.id}`}>

@@ -37,6 +37,8 @@ export interface CaseInfo {
   hasNetlist?: boolean;
   hasDrc?: boolean;
   hasContract?: boolean;
+  hasPcb?: boolean;
+  hasGerber?: boolean;
 }
 
 export interface SummaryComponent {
@@ -86,6 +88,21 @@ export interface Summary {
   changes?: SummaryChange[];
   locked?: { nets?: string[]; components?: string[] };
   verification?: SummaryVerification[];
+  pcb?: {
+    routed?: boolean;
+    layers?: number;
+    board_mm?: [number, number];
+    components?: number;
+    tracks?: number;
+    vias?: number;
+    drc?: string;
+    preview?: string;
+    gerber?: string;
+    pickAndPlace?: string;
+    bom?: string;
+    pdf?: string;
+    drcReport?: string;
+  };
 }
 
 export interface Stats {

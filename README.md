@@ -6,6 +6,8 @@
 >
 > 标签：`#嘉立创EDA AI生态热身赛`
 
+> **项目进度 / 验收状态**：[STATUS.md](STATUS.md)
+
 ---
 
 ## 这是什么
@@ -29,9 +31,14 @@
 ![运行详情：真实 ECO](docs/demo-run.png)
 
 **ECO 后的完整产品**：USB-C 环境监测节点（AHT20 + AO3400 输出），
-真实网表/BOM/PNG/DRC。
+真实网表/BOM/PNG/DRC，并已完成 **PCB 布局/布线/制造文件**。
 
 ![案例详情：完整产品](docs/demo-case.png)
+
+**PCB**：80 × 60 mm、2 层、32 封装、290 走线、23 过孔、DRC 0 违规；
+Gerber / Pick-and-Place / BOM / PDF 可下载。详见 [docs/PCB.md](docs/PCB.md)。
+
+![PCB 布局与制造文件](docs/demo-pcb.png)
 
 **工作台**：选择基线案例 → 审阅 ECO 契约 → 选择模型/任务 → 启动。
 
@@ -196,7 +203,7 @@ Pi Extension: eda_* / eco_*
 | `packages/contracts` | Zod schema：契约 / patch / 事件 |
 | `packages/eda` | EDA CLI 封装 |
 | `packages/pi-luban` | Pi 扩展 + Skills + Prompts |
-| `fixtures` | 测试案例、真实网表/BOM/PNG/DRC、契约 |
+| `fixtures` | 测试案例、真实网表/BOM/PNG/DRC、PCB/Gerber、契约 |
 | `scripts/capture-case.ts` | 从本地 `.eprj3/.eprj2` 采集 Web 展示数据 |
 | `docker` | Ubuntu 24.04 + lceda + Pi 1.7.0 |
 | `tests` | 单元 / E2E |
@@ -207,7 +214,7 @@ Pi Extension: eda_* / eco_*
 | --- | --- | --- | --- |
 | `case-official` | 客户端官方示例 | 波形产生与变换（33 器件 / 16 网络） | 网表、BOM、PNG、DRC 0 error / 1 warning |
 | `case-self-built` | 本仓库脚本创建 | USB-C 供电的 STM32F103 传感器节点（25 器件 / 16 网络），作为 ECO 基线 | 网表、BOM、PNG、DRC 0 error / 1 warning |
-| `case-sensor-node` | Agent 真实 ECO 生成 | 同板新增 AHT20 温湿度传感器 + AO3400 低边输出（**32 器件 / 18 网络**） | 网表、BOM、PNG、DRC 0 error / 2 warning；`eco_verify` 0 意外变更 |
+| `case-sensor-node` | Agent 真实 ECO 生成 | 同板新增 AHT20 温湿度传感器 + AO3400 低边输出（**32 器件 / 18 网络**） | 网表、BOM、PNG、DRC 0 error / 2 warning；**PCB 290 走线 / 23 过孔 / DRC 0 违规**；`eco_verify` 0 意外变更 |
 | `case-01` | 改版演示 | 12V → 24V 电源板 | 契约 + diff + V0–V5 演示 |
 | `case-02` | 计划中 | STM32F103 → GD32F303 | M1 加入 |
 | `case-03` | 计划中 | USB-C 连接器降本替代 | M1 加入 |

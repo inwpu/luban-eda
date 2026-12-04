@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, type Contract, type Summary } from "../api.ts";
 import { useLive } from "../live.tsx";
 import {
@@ -20,13 +20,14 @@ import {
   SummaryOverview
 } from "../components/Panels.tsx";
 
-type Tab = "overview" | "components" | "nets" | "drc" | "artifacts" | "contract";
+type Tab = "overview" | "components" | "nets" | "drc" | "pcb" | "artifacts" | "contract";
 
 const TABS: Array<[Tab, string]> = [
   ["overview", "概览"],
   ["components", "器件"],
   ["nets", "网络"],
   ["drc", "DRC"],
+  ["pcb", "PCB"],
   ["artifacts", "产物"],
   ["contract", "契约"]
 ];
@@ -37,7 +38,11 @@ export function CaseDetail() {
   const [summary, setSummary] = useState<Summary | undefined>();
   const [contract, setContract] = useState<Contract | undefined>();
   const [error, setError] = useState<string | undefined>();
-  const [tab, setTab] = useState<Tab>("overview");
+  const [params] = useSearchParams();
+  const requestedTab = params.get("tab") as Tab | null;
+  const [tab, setTab] = useState<Tab>(
+    requestedTab && TABS.some(([value]) => value === requestedTab) ? requestedTab : "overview"
+  );
   const { cases } = useLive();
   const info = cases.find((item) => item.id === id);
   const canPreview = info?.hasPreview ?? true;
@@ -95,6 +100,15 @@ export function CaseDetail() {
             <Stat label="DRC warning" value={String(summary.drc.warning)} tone={summary.drc.warning ? "warn" : ""} />
           </div>
           <SummaryOverview summary={summary} />
+          {summary.pcb?.routed && (
+            <div className="pcb-badge-row">
+              <Badge tone="good">PCB 已布线</Badge>
+              <span>
+                {summary.pcb.layers} 层 · {summary.pcb.tracks} 走线 · {summary.pcb.vias} 过孔 · DRC{" "}
+                {summary.pcb.drc}
+              </span>
+            </div>
+          )}
           <div className="lock-summary">
             <h4>锁定约束</h4>
             <div className="pill-row">
@@ -179,6 +193,52 @@ export function CaseDetail() {
       {tab === "drc" && (
         <Card title="DRC 结果" subtitle="SCH_Drc.check(true,false,true)">
           <DrcList drc={summary.drc} />
+        </Card>
+      )}
+
+      {tab === "pcb" && (
+        <Card title="PCB 布局与制造文件" subtitle="80 × 60 mm · 2 层 · 自动布局 + 经典引擎自动布线">
+          {!summary.pcb?.routed ? (
+            <Empty title="该案例还没有布线 PCB" description="原理图级案例不包含 PCB 制造文件。" />
+          ) : (
+            <div className="pcb-panel">
+              <div className="pcb-preview">
+                <img src={`/api/cases/${id}/pcb-preview`} alt="PCB preview" />
+                <div className="image-note">
+                  顶层丝印 / 器件 / 板框预览；铜层见 Gerber。
+                </div>
+              </div>
+              <div className="pcb-side">
+                <div className="stat-grid compact">
+                  <Stat label="层数" value={String(summary.pcb.layers)} />
+                  <Stat label="走线" value={String(summary.pcb.tracks)} />
+                  <Stat label="过孔" value={String(summary.pcb.vias)} />
+                  <Stat label="DRC" value={summary.pcb.drc ?? "—"} tone={summary.pcb.drc === "passed" ? "good" : "bad"} />
+                </div>
+                <div className="artifact-grid">
+                  {[
+                    ["Gerber ZIP", "gerber"],
+                    ["坐标 CSV", "pick-and-place"],
+                    ["PCB BOM", "pcb-bom"],
+                    ["PCB PDF", "pcb-pdf"],
+                    ["PCB DRC", "pcb-drc"]
+                  ].map(([label, route]) => (
+                    <a key={route} className="artifact-card" href={`/api/cases/${id}/${route}`} target="_blank" rel="noreferrer">
+                      <span className="artifact-icon">▧</span>
+                      <div>
+                        <strong>{label}</strong>
+                        <small>{route}</small>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+                <p className="muted pcb-note">
+                  布线引擎：经典引擎（optimization=1）；DRC 0 违规。极速引擎在该板上返回 0 走线，
+                  因此保留可复现的经典引擎结果。
+                </p>
+              </div>
+            </div>
+          )}
         </Card>
       )}
 

@@ -91,7 +91,9 @@ async function caseList(): Promise<
         hasBom: await has("bom.xlsx"),
         hasNetlist: await has("netlist.json"),
         hasDrc: await has("drc.json"),
-        hasContract: await has("contract.json")
+        hasContract: await has("contract.json"),
+        hasPcb: await has("pcb/preview.png"),
+        hasGerber: await has("pcb/gerber.zip")
       });
     }
     return result.sort((a, b) => a.id.localeCompare(b.id));
@@ -218,6 +220,31 @@ app.get<{ Params: { id: string } }>("/api/cases/:id/bom", async (request, reply)
     return reply.code(404).send({ error: "bom not found" });
   }
 });
+
+const caseFiles: Array<[string, string, string, string]> = [
+  ["pcb-preview", "pcb/preview.png", "image/png", "inline"],
+  ["gerber", "pcb/gerber.zip", "application/zip", "attachment"],
+  ["pick-and-place", "pcb/pick-and-place.csv", "text/csv", "attachment"],
+  ["pcb-bom", "pcb/pcb-bom.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "attachment"],
+  ["pcb-pdf", "pcb/pcb.pdf", "application/pdf", "inline"],
+  ["pcb-drc", "pcb/drc.json", "application/json", "inline"]
+];
+for (const [route, file, type, disposition] of caseFiles) {
+  app.get<{ Params: { id: string } }>(`/api/cases/:id/${route}`, async (request, reply) => {
+    const id = safeCaseId(request.params.id);
+    if (!id) return reply.code(400).send({ error: "invalid case id" });
+    try {
+      const data = await readFile(join(config.fixturesDir, id, file));
+      const filename = `${id}-${file.split("/").pop() ?? "artifact"}`;
+      return reply
+        .type(type)
+        .header("content-disposition", `${disposition}; filename="${filename}"`)
+        .send(data);
+    } catch {
+      return reply.code(404).send({ error: "artifact not found" });
+    }
+  });
+}
 
 app.get("/api/model-config", async (request) => modelConfigs.masked(sidOf(request)));
 

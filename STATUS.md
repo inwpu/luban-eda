@@ -1,0 +1,133 @@
+# 项目进度与验收状态
+
+> 更新：2026-12-04
+>
+> 仓库：<https://github.com/inwpu/luban-eda>
+>
+> 当前阶段：M1 完成（真实 ECO + PCB 布局/布线/制造文件），准备进入 M2
+
+---
+
+## 1. 里程碑总览
+
+| 阶段 | 状态 | 说明 |
+| --- | --- | --- |
+| M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
+| M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
+| M2 案例 B/C + 故障注入 | ⬜ 待开始 | STM32→GD32、USB-C 降本替代、错误引脚/分压拦截、中断回滚 |
+| M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
+| M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
+
+## 2. 已完成且可复现
+
+### 2.1 运行底座
+
+- Pi **1.7.0**（本地锁版本，npm overrides 固定）；
+- DeepSeek 主模型（`deepseek-flash` / `deepseek-v4-pro`）；
+- 评审 BYOK：前端填写 provider/model/API Key，服务端内存保存，不写库/日志/仓库；
+- 运行前契约审批、拒绝、终止；
+- 实时事件：工具调用、DAG、Markdown 输出、验证阶梯、产物。
+
+### 2.2 真实工程
+
+| 案例 | 规模 | 状态 |
+| --- | --- | --- |
+| `case-official` | 官方 33 器件 / 16 网络 | ✅ 真实网表、BOM、PNG、DRC（0 error / 1 warning） |
+| `case-self-built` | 自建 25 器件 / 16 网络 | ✅ USB-C → AMS1117-3.3 → STM32F103 最小系统 |
+| `case-sensor-node` | ECO 后 32 器件 / 18 网络 | ✅ 新增 AHT20 + AO3400 输出，真实网表/BOM/PNG/DRC |
+
+### 2.3 Agent 真实 ECO
+
+基线 `case-self-built` → 结果 `case-sensor-node`：
+
+```text
+eco_parse_project → eco_snapshot → eco_export(before)
+→ eco_add_component × 7
+→ eco_connect_net × 6
+→ eco_export(after) → eco_verify → ECO.md
+```
+
+| 验证项 | 结果 |
+| --- | --- |
+| 器件数 | 32 / 32 通过 |
+| 变更网络 | 3V3、GND、I2C_SCL、I2C_SDA、FAN_GATE、LOAD_NEG |
+| 意外网络变更 | 0 |
+| 锁定项缺失 | 0 |
+| DRC | 0 error |
+| 产物 | before/after 网表、BOM、PNG、DRC、ECO.md |
+
+### 2.4 Web 控制台
+
+- 概览：运行统计、系统健康、最近运行、案例；
+- 案例：官方 / 自建 / ECO 后产品；原理图、器件、网络、DRC、产物、契约；
+- 运行：筛选/搜索；
+- 运行详情：实时 DAG、事件、Markdown、验证、变更、产物、审批；
+- 工作台：案例 → 契约 → 任务/模型 → 启动；
+- 设置：BYOK、健康检查、运行时、隐私边界。
+
+### 2.5 工程质量
+
+- `npm run typecheck` 通过；
+- `npm test` 7/7 通过；
+- `npm run build:web` 通过；
+- `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
+- `npm run self-test` 真实 EDA 无头闭环通过；
+- 开源目录无 Key、无本地绝对路径、无私有推演工具痕迹。
+
+## 3. 已完成：PCB 布局 / 布线 / 制造文件
+
+`case-sensor-node` 已并入 PCB：
+
+- 80 × 60 mm 板框，2 层；
+- 32/32 封装从原理图导入；
+- 自动布局完成；
+- 经典引擎自动布线：**290 段走线、23 个过孔**；
+- PCB DRC：**passed，0 违规**；
+- 产物：Gerber ZIP、Pick-and-Place CSV、PCB BOM、PCB PDF、PCB DRC JSON；
+- Web 案例页新增 **PCB** 页，可预览与下载。
+
+> 极速引擎在该板上返回 0 走线，改用经典引擎 `optimization=1` 后成功。
+> 详见 `docs/PCB.md`。
+
+## 4. 待办
+
+1. **案例 B**：STM32F103 → GD32F303（引脚映射、BOM、锁定网络）；
+2. **案例 C**：USB-C 连接器降本替代（非 Pin-to-Pin、CC 配置、成本）；
+3. **故障注入 D/E**：错误引脚/分压拦截、中断回滚；
+4. **12–24V 工业输入变体**：AMS1117 → MP2359 Buck、端子、保险丝、TVS、反馈重算；
+5. **多模型矩阵**：OpenAI / Anthropic / Gemini / Qwen；
+6. **MCP Server**：把 EDA/ECO 工具暴露给其他 Agent 宿主；
+7. **Docker 全量构建**：Ubuntu 24.04 + lceda + Pi 1.7.0 + 服务；
+8. **演示视频与最终验收表**。
+
+## 5. 关键提交
+
+| Commit | 内容 |
+| --- | --- |
+| `fc40b4a` | 真实 ECO：AHT20 + MOSFET 输出，32 器件 / 18 网络 |
+| 待提交 | PCB 板框/布局/布线/DRC/Gerber + Web PCB 页 |
+| `bfdaaf7` | 自建板上调为 25 器件 USB-C STM32 节点 |
+| `6e92380` | Web 重构为六页面控制台 |
+| `d4a2792` | 统计 / 健康检查 / 案例产物接口 |
+| `9bb74f0` | 官方 + 自建真实工程采集 |
+| `a525c85` | M0 初始版本 |
+
+## 6. 验收状态
+
+| # | 验收项 | 状态 |
+| --- | --- | --- |
+| 1 | 环境可复现 | ✅ M0 |
+| 2 | EDA 真接入 | ✅ M0 |
+| 3 | 案例 A | ✅ 原理图 ECO + PCB 布线 + DRC 0 违规 + Gerber 已通过 |
+| 4 | 案例 B | ⬜ M2 |
+| 5 | 案例 C | ⬜ M2 |
+| 6 | 故障注入 D | ⬜ M2 |
+| 7 | 故障注入 E | ⬜ M2 |
+| 8 | Web 实时 | ✅ M0 |
+| 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
+| 10 | 多模型 | ⬜ M3 |
+| 11 | 证据闭环 | 🟡 事件/产物已有；哈希清单待补全 |
+| 12 | 可复现 | 🟡 同任务已重复一次；正式两次 diff 待补 |
+| 13 | 开源合规 | ✅ 工作区/历史扫描干净 |
+| 14 | 文档完整 | 🟡 README/STATUS/验收表持续更新 |
+| 15 | 赛事合规 | 🟡 真实 commit 持续提交，视频待做 |

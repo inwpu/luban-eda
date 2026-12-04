@@ -1,6 +1,6 @@
 {
   "id": "case-sensor-node",
-  "title": "完整产品：USB-C 环境监测节点（AHT20 + MOSFET 输出）",
+  "title": "完整产品：USB-C 环境监测节点（AHT20 + MOSFET 输出，已布线 PCB）",
   "project": "LubanSensorNode 1796356204813",
   "board": "Board2",
   "schematic": "Schematic2",
@@ -1169,5 +1169,23 @@
       "status": "skipped",
       "detail": "reference baseline"
     }
-  ]
+  ],
+  "pcb": {
+    "routed": true,
+    "layers": 2,
+    "board_mm": [
+      80,
+      60
+    ],
+    "components": 32,
+    "tracks": 290,
+    "vias": 23,
+    "drc": "passed",
+    "preview": "pcb/preview.png",
+    "gerber": "pcb/gerber.zip",
+    "pickAndPlace": "pcb/pick-and-place.csv",
+    "bom": "pcb/pcb-bom.xlsx",
+    "pdf": "pcb/pcb.pdf",
+    "drcReport": "pcb/drc.json"
+  }
 }

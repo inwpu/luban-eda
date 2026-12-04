@@ -4,7 +4,11 @@
 | --- | --- | --- | --- | --- |
 | 1 | 环境可复现 | 新机器按 README 构建并跑通 `npm run doctor` | 构建日志 + doctor 输出 | M0 |
 | 2 | EDA 真接入 | 所有读写经 `lceda-pro` CLI，工程为真实 `.eprj3` | 命令记录 + 工程文件 | M0 |
-| 3 | 案例 A | 锁定项 0 改动、ERC 0 新增 error、BOM delta 符合预期、V3 通过 | `artifacts/` + result.json | M1 |
+| 3 | 案例 A | 锁定项 0 改动、ERC 0 新增 error、BOM delta 符合预期、V3 通过 | `artifacts/` + result.json | ✅ 原理图 ECO + PCB 通过 |
+| 3.1 | PCB 板框 | 80×60mm 板框，32 个封装导入 | `fixtures/case-sensor-node/pcb` | ✅ 已完成 |
+| 3.2 | PCB 布局 | 自动布局完成，32/32 封装在板内 | PCB 文档 | ✅ 已完成 |
+| 3.3 | PCB 布线 | 290 走线 / 23 过孔，DRC 0 违规 | PCB 文档 + DRC | ✅ 已完成 |
+| 3.4 | 制造文件 | Gerber / Pick-and-Place / PDF / BOM | `fixtures/case-sensor-node/pcb` | ✅ 已完成（STEP 未导出） |
 | 4 | 案例 B | 引脚映射正确、锁定网络不变、ERC 通过 | 引脚对照表 + 产物 | M2 |
 | 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | diff + BOM | M2 |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | 验证报告 | M2 |
@@ -20,8 +24,8 @@
 | 8.8 | ECO 可回滚 | 快照/回滚工具可用，失败不保留半成品 | `eco_snapshot` / `eco_rollback` | M0 |
 | 9 | DeepSeek 主模型 | 3 案例至少 1 轮完整通过 | 运行记录 | M2 |
 | 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | docs/model-matrix.md | M3 |
-| 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | 事件库 + artifacts | M2 |
-| 12 | 可复现 | 同输入同镜像重复运行结果一致 | 两次运行 diff | M3 |
+| 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | 事件库 + artifacts | 🟡 事件/产物已有，哈希清单待补 |
+| 12 | 可复现 | 同输入同镜像重复运行结果一致 | 两次运行 diff | 🟡 真实 ECO 已重复一次，正式 diff 待补 |
 | 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹 | CI hygiene + git log | M0 |
 | 14 | 文档完整 | 中文 README、安装/运行/预期结果、视频 | 仓库链接 | M4 |
 | 15 | 赛事合规 | 新立项、真实连续 commit、话题标签 | git log + README | M4 |
