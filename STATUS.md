@@ -151,6 +151,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | `8c56f0d` | 引脚级 ECO 验证 + 6 个故障注入单测（13/13） |
 | `9f481ac` | 案例 B：STM32F103 → GD32F303CCT6，0 网络变化 + BOM/PCB 更新 |
 | `7f09f43` | 案例 C：USB-C 16P → 6P 降本，引脚 -13，0 意外网络 |
+| `28c8323` | 工业输入案例：12–24V 端子 + LM2596 Buck，40 器件 / 20 网络 + 120×80 PCB 336 走线 / DRC 0 |
 | `bfdaaf7` | 自建板上调为 25 器件 USB-C STM32 节点 |
 | `6e92380` | Web 重构为六页面控制台 |
 | `d4a2792` | 统计 / 健康检查 / 案例产物接口 |
