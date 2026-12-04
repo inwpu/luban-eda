@@ -1,4 +1,4 @@
-import { access, cp, mkdir, readdir, rm } from "node:fs/promises";
+import { access, cp, mkdir, readdir, rm, stat } from "node:fs/promises";
 import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -30,7 +30,16 @@ export async function resolveCaseProject(caseId: string): Promise<string | undef
     const sourceManifest = sourceFiles.find((file) => file.endsWith(".eprj3"));
     if (!sourceManifest) return undefined;
 
-    const destFiles = (await exists(dest)) ? await readdir(dest) : [];
+    let destFiles: string[] = [];
+    if (await exists(dest)) {
+      const info = await stat(dest);
+      if (info.isDirectory()) {
+        destFiles = await readdir(dest);
+      } else {
+        // A stale .eprj2/file with the same name must not shadow the folder copy.
+        await rm(dest, { force: true });
+      }
+    }
     if (!destFiles.includes(sourceManifest)) {
       // Keep the editor copy in sync with the verified fixture.
       if (destFiles.length > 0) await rm(dest, { recursive: true, force: true });
