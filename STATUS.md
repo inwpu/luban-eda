@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 工业输入 | 🟡 部分完成 | 案例 B/C、12–24V 工业输入已完成；故障注入 E 待做 |
+| M2 案例 B/C + 工业输入 + 回滚 | ✅ 完成 | 案例 B/C、12–24V 工业输入、中断回滚 E 已完成 |
 | M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -168,7 +168,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 4 | 案例 B | ✅ STM32F103→GD32F303CCT6，0 网络变化 + BOM 更新 |
 | 5 | 案例 C | ✅ 16P→6P 降本，0 意外网络 |
 | 6 | 故障注入 D | ✅ 验证器单测已覆盖错误引脚/意外网络 |
-| 7 | 故障注入 E | ⬜ 中断回滚的真实运行待做 |
+| 7 | 故障注入 E | ✅ 真实运行中止 → 关闭会话 → 快照回滚 → 半成品清除 → 重跑 passed |
 | 8 | Web 实时 | ✅ M0 |
 | 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
 | 10 | 多模型 | ⬜ M3 |

@@ -20,7 +20,7 @@
 | 6.2 | 工业输入验证 | 40 器件 / 20 网络，0 意外网络，0 DRC error | `eco_verify` | ✅ |
 | 6.3 | 工业输入 PCB | 120×80mm 功能分区布局，336 走线 / 20 过孔 / DRC 0 | `fixtures/case-industrial-node/pcb` | ✅ |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | `packages/pi-luban/test/verify.test.ts` | ✅ 单测覆盖 |
-| 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |
+| 7 | 故障注入 E | 中断可恢复、回滚无半成品：关闭会话 → 快照恢复 → SHA-256 比对 → 重跑 passed | `apps/server/test/rollback.test.ts` + 真实运行事件 | ✅ |
 | 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |
 | 8.1 | 工程效果 | 真实原理图 PNG + 器件/网络/DRC/diff 可查看 | `fixtures/*/summary.json` + preview | M0 |
 | 8.2 | 官方案例 | 打开官方示例并导出网表/BOM/PNG/DRC | `fixtures/case-official` | M0 |

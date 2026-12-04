@@ -164,6 +164,30 @@ Agent 在 6P 产品上执行：
 
 ![工业输入板 PCB](fixtures/case-industrial-node/pcb/preview.png)
 
+## 中断与回滚
+
+ECO 运行可以随时中止，服务端按以下顺序收尾：
+
+1. 终止 Pi 子进程和当前步骤；
+2. 关闭该运行打开的 EDA 会话（避免旧会话指向被替换的工程目录）；
+3. 用 `eco_snapshot` 的快照替换工程目录；
+4. 对快照与恢复后的工程逐文件做 SHA-256 比对，发出 `rollback_completed` 事件；
+5. 有差异（半成品、多余文件）时把事件标记为 `clean=false` 并追加错误详情。
+
+实测（DeepSeek，工业输入案例）：
+
+```text
+live 运行 → eco_snapshot
+→ 注入半成品 half-written.eco.tmp
+→ abort
+→ editor_closed (closed=true)
+→ rollback_completed (clean=true, mismatched=[], extra=[])
+→ 半成品文件已清除
+→ 重新运行 inspect：passed
+```
+
+单元测试 `apps/server/test/rollback.test.ts` 覆盖快照恢复、差异检测、多余文件检测，以及缺失快照时拒绝删除工程。
+
 ## 为什么不是换壳
 
 2026 年的板级 AI 工作（HWE-Bench、PCBSchemaGen、ChatSCH）主要解决“从零生成”；RTL 层的增量改版（IncreRTL、Spec-driven Hardware Evolution）已经有人做，但**板级 `.eprj3` 的增量改版 + 约束保持 + 可验证性仍是空白**。鲁班的切入点是：
