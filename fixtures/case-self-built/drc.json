@@ -1,0 +1,20 @@
+{
+  "error": 0,
+  "warning": 2,
+  "items": [
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        "$1N3"
+      ]
+    },
+    {
+      "type": "warn",
+      "rule": "SHOWDANDLING",
+      "primitives": [
+        "$1N2"
+      ]
+    }
+  ]
+}

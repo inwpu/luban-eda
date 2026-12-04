@@ -1,0 +1,889 @@
+{
+  "id": "case-official",
+  "title": "官方示例：波形产生与变换",
+  "project": "示例工程_快速入门",
+  "board": "波形变换电路",
+  "schematic": "波形产生与变换",
+  "page": "P1",
+  "componentCount": 33,
+  "netCount": 16,
+  "components": [
+    {
+      "designator": "DC1",
+      "device": "DC005-T20",
+      "value": "外径:6.3mm B级 全铜",
+      "manufacturer": "SOFNG(硕方)",
+      "manufacturerPart": "DC005-T20",
+      "supplierPart": "C111567",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC_IN"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        },
+        {
+          "pin": "3",
+          "name": "3",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "D1",
+      "device": "1N4148TR",
+      "value": "100V 200mA 4ns",
+      "manufacturer": "onsemi(安森美)",
+      "manufacturerPart": "1N4148TR",
+      "supplierPart": "C84410",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "C",
+          "net": "VCC"
+        },
+        {
+          "pin": "2",
+          "name": "A",
+          "net": "VCC_IN"
+        }
+      ]
+    },
+    {
+      "designator": "U1",
+      "device": "DB301V-5.0-2P-BU-P",
+      "value": "5mm 排数:1 每排P数:2 直针",
+      "manufacturer": "DIBO(地博电气)",
+      "manufacturerPart": "DB301V-5.0-2P-BU-P",
+      "supplierPart": "C430621",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VCC_IN"
+        }
+      ]
+    },
+    {
+      "designator": "R1",
+      "device": "MFR-25JT-52-1K",
+      "value": "1k",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "MFR-25JT-52-1K",
+      "supplierPart": "C176465",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC_IN"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N6954"
+        }
+      ]
+    },
+    {
+      "designator": "R2",
+      "device": "MFR0W4F2002A50",
+      "value": "20k",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "MFR0W4F2002A50",
+      "supplierPart": "C58594",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N13796"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N13327"
+        }
+      ]
+    },
+    {
+      "designator": "R3",
+      "device": "MFR0W4F1003A50",
+      "value": "100k",
+      "manufacturer": "UNI-ROYAL(厚声)",
+      "manufacturerPart": "MFR0W4F1003A50",
+      "supplierPart": "C58597",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N13796"
+        }
+      ]
+    },
+    {
+      "designator": "R6",
+      "device": "MFR-25FTE52-47K",
+      "value": "47k",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "MFR-25FTE52-47K",
+      "supplierPart": "C173021",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N15740"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "R7",
+      "device": "MF1/4W ±1% 16K STB5",
+      "value": "16k",
+      "manufacturer": "VO(翔胜)",
+      "manufacturerPart": "MF1/4W ±1% 16K STB5",
+      "supplierPart": "C337151",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N15445"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N15475"
+        }
+      ]
+    },
+    {
+      "designator": "R8",
+      "device": "3296W-1-103",
+      "value": "10k",
+      "manufacturer": "BOCHEN(博晨)",
+      "manufacturerPart": "3296W-1-103",
+      "supplierPart": "C330432",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N10436"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N10436"
+        },
+        {
+          "pin": "3",
+          "name": "3",
+          "net": "VCC"
+        }
+      ]
+    },
+    {
+      "designator": "R10",
+      "device": "3296W-1-101LF",
+      "value": "100",
+      "manufacturer": "BOURNS",
+      "manufacturerPart": "3296W-1-101LF",
+      "supplierPart": "C83688",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N14821"
+        },
+        {
+          "pin": "3",
+          "name": "3",
+          "net": "$1N14821"
+        }
+      ]
+    },
+    {
+      "designator": "LED1",
+      "device": "204-10SDRD/S530-A3-L",
+      "value": "3MM  红发红光",
+      "manufacturer": "EVERLIGHT(台湾亿光)",
+      "manufacturerPart": "204-10SDRD/S530-A3-L",
+      "supplierPart": "C84774",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "A",
+          "net": "$1N6954"
+        },
+        {
+          "pin": "2",
+          "name": "C",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "P2",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "P1",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC_IN"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VCC_IN"
+        }
+      ]
+    },
+    {
+      "designator": "P5",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "P3",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VO1"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VO1"
+        }
+      ]
+    },
+    {
+      "designator": "P6",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "P4",
+      "device": "2.54-1*2P母",
+      "value": "2.54mm",
+      "manufacturer": "BOOMELE(博穆精密)",
+      "manufacturerPart": "2.54-1*2P母",
+      "supplierPart": "C49661",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VO2"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VO2"
+        }
+      ]
+    },
+    {
+      "designator": "C1",
+      "device": "CD1H473KC9BER1E000",
+      "value": "47nF",
+      "manufacturer": "Dersonic(德尔创)",
+      "manufacturerPart": "CD1H473KC9BER1E000",
+      "supplierPart": "C263197",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N22192"
+        }
+      ]
+    },
+    {
+      "designator": "C2",
+      "device": "CT4-0805B103K500F1",
+      "value": "10nF",
+      "manufacturer": "FH(风华)",
+      "manufacturerPart": "CT4-0805B103K500F1",
+      "supplierPart": "C169112",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N9962"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "C4",
+      "device": "DCS104M26Y5UF6FJ5A0",
+      "value": "100nF",
+      "manufacturer": "SHM(南方宏明)",
+      "manufacturerPart": "DCS104M26Y5UF6FJ5A0",
+      "supplierPart": "C2896063",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VO1"
+        }
+      ]
+    },
+    {
+      "designator": "C5",
+      "device": "RF063M101LO8*16TA-1A1E",
+      "value": "100uF",
+      "manufacturer": "BERYL(绿宝石)",
+      "manufacturerPart": "RF063M101LO8*16TA-1A1E",
+      "supplierPart": "C516329",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "GND"
+        }
+      ]
+    },
+    {
+      "designator": "D3",
+      "device": "1N4148TR",
+      "value": "100V 200mA 4ns",
+      "manufacturer": "onsemi(安森美)",
+      "manufacturerPart": "1N4148TR",
+      "supplierPart": "C84410",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "C",
+          "net": "$1N22192"
+        },
+        {
+          "pin": "2",
+          "name": "A",
+          "net": "$1N10436"
+        }
+      ]
+    },
+    {
+      "designator": "R5",
+      "device": "3296W-1-103",
+      "value": "10k",
+      "manufacturer": "BOCHEN(博晨)",
+      "manufacturerPart": "3296W-1-103",
+      "supplierPart": "C330432",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N10660"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N10660"
+        },
+        {
+          "pin": "3",
+          "name": "3",
+          "net": "$1N10436"
+        }
+      ]
+    },
+    {
+      "designator": "D2",
+      "device": "1N4148TR",
+      "value": "100V 200mA 4ns",
+      "manufacturer": "onsemi(安森美)",
+      "manufacturerPart": "1N4148TR",
+      "supplierPart": "C84410",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "C",
+          "net": "$1N10660"
+        },
+        {
+          "pin": "2",
+          "name": "A",
+          "net": "$1N22192"
+        }
+      ]
+    },
+    {
+      "designator": "C6",
+      "device": "LW100M2501017PV4",
+      "value": "10uF",
+      "manufacturer": "UNITED(怡德)",
+      "manufacturerPart": "LW100M2501017PV4",
+      "supplierPart": "C2847239",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VO1"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N13327"
+        }
+      ]
+    },
+    {
+      "designator": "U3",
+      "device": "TL072CP",
+      "value": "TL072CP",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TL072CP",
+      "supplierPart": "C7236",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "OUT1",
+          "net": "$1N15445"
+        },
+        {
+          "pin": "2",
+          "name": "IN1-",
+          "net": "$1N15475"
+        },
+        {
+          "pin": "3",
+          "name": "IN1+",
+          "net": "$1N15740"
+        },
+        {
+          "pin": "4",
+          "name": "VCC-",
+          "net": "GND"
+        },
+        {
+          "pin": "5",
+          "name": "IN2+",
+          "net": ""
+        },
+        {
+          "pin": "6",
+          "name": "IN2-",
+          "net": ""
+        },
+        {
+          "pin": "7",
+          "name": "OUT2",
+          "net": ""
+        },
+        {
+          "pin": "8",
+          "name": "VCC+",
+          "net": "VCC"
+        }
+      ]
+    },
+    {
+      "designator": "R11",
+      "device": "MF1/4W-8.2KΩ±1%T52_1",
+      "value": "8.2kΩ",
+      "manufacturer": "华星机电",
+      "manufacturerPart": "MF1/4W-8.2KΩ±1%T52",
+      "supplierPart": "C714014",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N13796"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N14821"
+        }
+      ]
+    },
+    {
+      "designator": "C3",
+      "device": "DCS104M26Y5UF6FJ5A0",
+      "value": "100nF",
+      "manufacturer": "SHM(南方宏明)",
+      "manufacturerPart": "DCS104M26Y5UF6FJ5A0",
+      "supplierPart": "C2896063",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N15475"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N14821"
+        }
+      ]
+    },
+    {
+      "designator": "C7",
+      "device": "DCS104M26Y5UF6FJ5A0",
+      "value": "100nF",
+      "manufacturer": "SHM(南方宏明)",
+      "manufacturerPart": "DCS104M26Y5UF6FJ5A0",
+      "supplierPart": "C2896063",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N15445"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N14821"
+        }
+      ]
+    },
+    {
+      "designator": "R4",
+      "device": "MFR-25FTE52-47K",
+      "value": "47k",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "MFR-25FTE52-47K",
+      "supplierPart": "C173021",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "$1N15740"
+        }
+      ]
+    },
+    {
+      "designator": "C8",
+      "device": "LW100M2501017PV4",
+      "value": "10uF",
+      "manufacturer": "UNITED(怡德)",
+      "manufacturerPart": "LW100M2501017PV4",
+      "supplierPart": "C2847239",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "$1N15445"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VO2"
+        }
+      ]
+    },
+    {
+      "designator": "R9",
+      "device": "MFR-25JT-52-1K",
+      "value": "1k",
+      "manufacturer": "YAGEO(国巨)",
+      "manufacturerPart": "MFR-25JT-52-1K",
+      "supplierPart": "C176465",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "VO2"
+        }
+      ]
+    },
+    {
+      "designator": "U4",
+      "device": "NE555DR",
+      "value": "100kHz",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "NE555DR",
+      "supplierPart": "C7593",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "GND",
+          "net": "GND"
+        },
+        {
+          "pin": "2",
+          "name": "TRIG",
+          "net": "$1N22192"
+        },
+        {
+          "pin": "3",
+          "name": "OUT",
+          "net": "VO1"
+        },
+        {
+          "pin": "4",
+          "name": "RST",
+          "net": "VCC"
+        },
+        {
+          "pin": "5",
+          "name": "CONT",
+          "net": "$1N9962"
+        },
+        {
+          "pin": "6",
+          "name": "THRES",
+          "net": "$1N22192"
+        },
+        {
+          "pin": "7",
+          "name": "DISCH",
+          "net": "$1N10436"
+        },
+        {
+          "pin": "8",
+          "name": "VCC",
+          "net": "VCC"
+        }
+      ]
+    }
+  ],
+  "nets": {
+    "VCC_IN": [
+      "DC1.1",
+      "D1.2",
+      "U1.2",
+      "R1.1",
+      "P1.1",
+      "P1.2"
+    ],
+    "GND": [
+      "DC1.2",
+      "DC1.3",
+      "U1.1",
+      "R3.1",
+      "R6.2",
+      "R10.1",
+      "LED1.2",
+      "P2.1",
+      "P2.2",
+      "P5.1",
+      "P5.2",
+      "P6.1",
+      "P6.2",
+      "C1.1",
+      "C2.2",
+      "C4.1",
+      "C5.2",
+      "U3.4",
+      "R9.1",
+      "U4.1"
+    ],
+    "VCC": [
+      "D1.1",
+      "R8.3",
+      "C5.1",
+      "U3.8",
+      "R4.1",
+      "U4.4",
+      "U4.8"
+    ],
+    "$1N6954": [
+      "R1.2",
+      "LED1.1"
+    ],
+    "$1N13796": [
+      "R2.1",
+      "R3.2",
+      "R11.1"
+    ],
+    "$1N13327": [
+      "R2.2",
+      "C6.2"
+    ],
+    "$1N15740": [
+      "R6.1",
+      "U3.3",
+      "R4.2"
+    ],
+    "$1N15445": [
+      "R7.1",
+      "U3.1",
+      "C7.1",
+      "C8.1"
+    ],
+    "$1N15475": [
+      "R7.2",
+      "U3.2",
+      "C3.1"
+    ],
+    "$1N10436": [
+      "R8.1",
+      "R8.2",
+      "D3.2",
+      "R5.3",
+      "U4.7"
+    ],
+    "$1N14821": [
+      "R10.2",
+      "R10.3",
+      "R11.2",
+      "C3.2",
+      "C7.2"
+    ],
+    "VO1": [
+      "P3.1",
+      "P3.2",
+      "C4.2",
+      "C6.1",
+      "U4.3"
+    ],
+    "VO2": [
+      "P4.1",
+      "P4.2",
+      "C8.2",
+      "R9.2"
+    ],
+    "$1N22192": [
+      "C1.2",
+      "D3.1",
+      "D2.2",
+      "U4.2",
+      "U4.6"
+    ],
+    "$1N9962": [
+      "C2.1",
+      "U4.5"
+    ],
+    "$1N10660": [
+      "R5.1",
+      "R5.2",
+      "D2.1"
+    ]
+  },
+  "drc": {
+    "error": 0,
+    "warning": 1,
+    "items": [
+      {
+        "type": "warn",
+        "rule": "ATTRMATCHCODE",
+        "primitives": [
+          "U1($1I4682)",
+          "R1($1I4807)",
+          "R2($1I4916)",
+          "R3($1I5028)",
+          "R6($1I5370)",
+          "R7($1I5483)",
+          "R8($1I5598)",
+          "R10($1I5839)",
+          "LED1($1I5968)",
+          "C1($1I8053)",
+          "C2($1I8169)",
+          "C5($1I8531)"
+        ]
+      }
+    ]
+  }
+}

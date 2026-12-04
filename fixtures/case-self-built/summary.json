@@ -1,0 +1,84 @@
+{
+  "id": "case-self-built",
+  "title": "自建示例：R1 + LED 指示电路",
+  "project": "LubanSelfBuilt3 1796354047240",
+  "board": "Board2",
+  "schematic": "Schematic2",
+  "page": "P1",
+  "componentCount": 2,
+  "netCount": 3,
+  "components": [
+    {
+      "designator": "R1",
+      "device": "0402",
+      "value": "0402",
+      "manufacturer": "",
+      "manufacturerPart": "0402",
+      "supplierPart": "C9900015844",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "1",
+          "net": "VCC"
+        },
+        {
+          "pin": "2",
+          "name": "2",
+          "net": "LED_A"
+        }
+      ]
+    },
+    {
+      "designator": "D1",
+      "device": "LED",
+      "value": "LED",
+      "manufacturer": "",
+      "manufacturerPart": "LED",
+      "supplierPart": "C9900015665",
+      "pins": [
+        {
+          "pin": "1",
+          "name": "+",
+          "net": "LED_A"
+        },
+        {
+          "pin": "2",
+          "name": "-",
+          "net": "GND"
+        }
+      ]
+    }
+  ],
+  "nets": {
+    "VCC": [
+      "R1.1"
+    ],
+    "LED_A": [
+      "R1.2",
+      "D1.1"
+    ],
+    "GND": [
+      "D1.2"
+    ]
+  },
+  "drc": {
+    "error": 0,
+    "warning": 2,
+    "items": [
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          "$1N3"
+        ]
+      },
+      {
+        "type": "warn",
+        "rule": "SHOWDANDLING",
+        "primitives": [
+          "$1N2"
+        ]
+      }
+    ]
+  }
+}

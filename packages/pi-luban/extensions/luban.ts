@@ -153,7 +153,7 @@ export default function lubanExtension(pi: ExtensionAPI): void {
       const code = String(params.code);
       const inline = process.platform === "darwin" && code.length <= 100_000;
       if (inline) {
-        const args = ["invoke", "--session", sessionId, "--code", code];
+        const args = ["invoke", "--session", sessionId, "--ext-uuid", "eda", "--code", code];
         if (params.args && typeof params.args === "object") {
           args.push("--args", JSON.stringify(params.args));
         }
@@ -164,7 +164,7 @@ export default function lubanExtension(pi: ExtensionAPI): void {
       const dir = await codeDir("pi-");
       const file = join(dir, "op.js");
       await writeFile(file, code, "utf8");
-      const args = ["invoke", "--session", sessionId, "--code-file", file];
+      const args = ["invoke", "--session", sessionId, "--ext-uuid", "eda", "--code-file", file];
       if (params.args && typeof params.args === "object") {
         args.push("--args", JSON.stringify(params.args));
       }
@@ -281,7 +281,7 @@ export default function lubanExtension(pi: ExtensionAPI): void {
         const code = String(params.checkCode);
         if (process.platform === "darwin" && code.length <= 100_000) {
           results.check = await runCli(
-            ["invoke", "--session", String(params.sessionId), "--code", code, "--timeout", "60000"],
+            ["invoke", "--session", String(params.sessionId), "--ext-uuid", "eda", "--code", code, "--timeout", "60000"],
             70_000
           );
         } else {
@@ -290,7 +290,7 @@ export default function lubanExtension(pi: ExtensionAPI): void {
           await writeFile(file, code, "utf8");
           try {
             results.check = await runCli(
-              ["invoke", "--session", String(params.sessionId), "--code-file", file, "--timeout", "60000"],
+              ["invoke", "--session", String(params.sessionId), "--ext-uuid", "eda", "--code-file", file, "--timeout", "60000"],
               70_000
             );
           } finally {

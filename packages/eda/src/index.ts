@@ -122,7 +122,7 @@ export class LcedaCli {
     // keep the file around long enough for the editor to read it.
     const inline = process.platform === "darwin" && code.length <= 100_000;
     if (inline) {
-      const cliArgs = ["invoke", "--session", sessionId, "--code", code];
+      const cliArgs = ["invoke", "--session", sessionId, "--ext-uuid", "eda", "--code", code];
       if (args) cliArgs.push("--args", JSON.stringify(args));
       cliArgs.push("--timeout", String(timeoutMs));
       return this.json<T>(cliArgs, timeoutMs + 10_000);
@@ -135,7 +135,7 @@ export class LcedaCli {
     const dir = await mkdtemp(join(base, "edacode-"));
     const file = join(dir, "op.js");
     await writeFile(file, code, "utf8");
-    const cliArgs = ["invoke", "--session", sessionId, "--code-file", file];
+    const cliArgs = ["invoke", "--session", sessionId, "--ext-uuid", "eda", "--code-file", file];
     if (args) cliArgs.push("--args", JSON.stringify(args));
     cliArgs.push("--timeout", String(timeoutMs));
     try {
