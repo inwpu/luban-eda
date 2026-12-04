@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 案例 B（STM32→GD32）、案例 C（USB-C 16P→6P）已完成；故障注入 E 待做 |
+| M2 案例 B/C + 工业输入 | 🟡 部分完成 | 案例 B/C、12–24V 工业输入已完成；故障注入 E 待做 |
 | M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -37,6 +37,7 @@
 | `case-sensor-node` | ECO 后 32 器件 / 18 网络 | ✅ 新增 AHT20 + AO3400 输出，真实网表/BOM/PNG/DRC |
 | `case-usbc-16p` | 32 器件 / 18 网络 | ✅ USB-C 16P 基线 |
 | `case-connector-costdown` | 32 器件 / 18 网络 | ✅ 16P→6P 降本结果，引脚 -13 |
+| `case-industrial-node` | 40 器件 / 20 网络 | ✅ 12–24V 输入 + LM2596 5V Buck |
 
 ### 2.3 Agent 真实 ECO
 
@@ -78,7 +79,19 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - PCB 复用已验证 6P 布局：290 走线 / 23 过孔 / DRC 0；
 - 结果工程：`fixtures/case-connector-costdown/`。
 
-### 2.6 Web 控制台
+### 2.6 工业输入变体：12–24V
+
+- 移除 USB-C J1/R7/R8；
+- 新增 J5 2P 端子、F1 保险丝、D5 SMBJ24A TVS；
+- 新增 U5 LM2596S-ADJ + 33uH + SS34 + 100uF/50V + 220uF/16V + 反馈 10k/3.24k；
+- 保留 AMS1117-3.3 与全部 3.3V 负载；
+- 32→40 器件、18→20 网络；
+- 0 意外网络、0 DRC error；
+- PCB：120×80mm、2 层，按功能分区手工布局后重布线：336 走线 / 20 过孔 / DRC 0；
+- Gerber / Pick-and-Place / BOM / PDF / 预览图已导出；
+- 结果工程：`fixtures/case-industrial-node/`（含 `pcb/`）。
+
+### 2.7 Web 控制台
 
 - 概览：运行统计、系统健康、最近运行、案例；
 - 案例：官方 / 自建 / ECO 后产品；原理图、器件、网络、DRC、产物、契约；
@@ -87,14 +100,14 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 工作台：案例 → 契约 → 任务/模型 → 启动；
 - 设置：BYOK、健康检查、运行时、隐私边界。
 
-### 2.7 验证器与故障注入
+### 2.8 验证器与故障注入
 
 - V0–V3 分层验证；
 - `eco_verify` 支持**引脚级期望网络**，能拦截 SDA/SCL 接反；
 - 单元测试覆盖：SDA/SCL 接反、锁定器件删除、意外网络、器件数不符、DRC error；
 - 文档：`docs/VERIFICATION.md`。
 
-### 2.8 工程质量
+### 2.9 工程质量
 
 - `npm run typecheck` 通过；
 - `npm test` **13/13** 通过（含 ECO 验证器故障注入）；

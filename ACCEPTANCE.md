@@ -16,6 +16,9 @@
 | 5.1 | 16P 基线 | 32 器件 / 18 网络，VBUS/GND/CC 连通 | `case-usbc-16p` | ✅ |
 | 5.2 | 非 Pin-to-Pin 替换 | 20 pin → 7 pin，CC1/CC2 保持 5.1k | 网表 + 契约 | ✅ |
 | 5.3 | 降本后 PCB | 复用 6P 布局，290 走线 / 23 过孔 / DRC 0 | PCB 文档 | ✅ |
+| 6.1 | 工业输入 | 12–24V 端子 + 保险丝 + TVS + LM2596 5V Buck | `fixtures/case-industrial-node` | ✅ |
+| 6.2 | 工业输入验证 | 40 器件 / 20 网络，0 意外网络，0 DRC error | `eco_verify` | ✅ |
+| 6.3 | 工业输入 PCB | 120×80mm 功能分区布局，336 走线 / 20 过孔 / DRC 0 | `fixtures/case-industrial-node/pcb` | ✅ |
 | 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | `packages/pi-luban/test/verify.test.ts` | ✅ 单测覆盖 |
 | 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |
 | 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |
