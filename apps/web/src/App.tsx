@@ -182,7 +182,12 @@ export default function App() {
             return [...prev, event].sort((a, b) => a.seq - b.seq);
           });
         }
-        if (event.type === "run_started" || event.type === "run_finished") {
+        if (
+          event.type === "run_started" ||
+          event.type === "run_finished" ||
+          event.type === "approval_required" ||
+          event.type === "plan_created"
+        ) {
           void refreshRuns();
         }
       } catch {
@@ -201,9 +206,9 @@ export default function App() {
   const selected = runs.find((r) => r.id === selectedId);
   const lastApproval = [...events].reverse().find((e) => e.type === "approval_required");
   const approvalPending =
-    selected?.status === "waiting_approval" &&
     Boolean(lastApproval) &&
-    !("decision" in (lastApproval?.payload ?? {}));
+    !("decision" in (lastApproval?.payload ?? {})) &&
+    !["passed", "failed", "aborted"].includes(selected?.status ?? "");
   const contract = lastApproval?.payload?.contract as Record<string, unknown> | undefined;
 
   const startRun = async (mode: "mock" | "live", requireApproval: boolean) => {
