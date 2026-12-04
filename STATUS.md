@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | M0 底座 | ✅ 完成 | Pi 1.7.0、DeepSeek、BYOK、审批、Web 六页面、SQLite 事件库、Dockerfile、自检 |
 | M1 工具层与真实工程 | ✅ 完成 | 官方案例、自建 25 器件基线、Agent 真实 ECO（32 器件）、PCB 布局/布线/Gerber 已完成 |
-| M2 案例 B/C + 故障注入 | ⬜ 待开始 | STM32→GD32、USB-C 降本替代、错误引脚/分压拦截、中断回滚 |
+| M2 案例 B/C + 故障注入 | 🟡 部分完成 | 故障注入 D 已由验证器单测覆盖；案例 B/C、故障注入 E 待做 |
 | M3 多模型 + MCP | ⬜ 待开始 | OpenAI / Anthropic / Gemini / Qwen 矩阵；MCP Server |
 | M4 提交 | ⬜ 待开始 | 视频、最终验收表、站点/复现说明、提交 |
 
@@ -65,10 +65,17 @@ eco_parse_project → eco_snapshot → eco_export(before)
 - 工作台：案例 → 契约 → 任务/模型 → 启动；
 - 设置：BYOK、健康检查、运行时、隐私边界。
 
-### 2.5 工程质量
+### 2.5 验证器与故障注入
+
+- V0–V3 分层验证；
+- `eco_verify` 支持**引脚级期望网络**，能拦截 SDA/SCL 接反；
+- 单元测试覆盖：SDA/SCL 接反、锁定器件删除、意外网络、器件数不符、DRC error；
+- 文档：`docs/VERIFICATION.md`。
+
+### 2.6 工程质量
 
 - `npm run typecheck` 通过；
-- `npm test` 7/7 通过；
+- `npm test` **13/13** 通过（含 ECO 验证器故障注入）；
 - `npm run build:web` 通过；
 - `npm run doctor` 6/6（本机 Mac + lceda 4.1.123）；
 - `npm run self-test` 真实 EDA 无头闭环通过；
@@ -121,8 +128,8 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 3 | 案例 A | ✅ 原理图 ECO + PCB 布线 + DRC 0 违规 + Gerber 已通过 |
 | 4 | 案例 B | ⬜ M2 |
 | 5 | 案例 C | ⬜ M2 |
-| 6 | 故障注入 D | ⬜ M2 |
-| 7 | 故障注入 E | ⬜ M2 |
+| 6 | 故障注入 D | ✅ 验证器单测已覆盖错误引脚/意外网络 |
+| 7 | 故障注入 E | ⬜ 中断回滚的真实运行待做 |
 | 8 | Web 实时 | ✅ M0 |
 | 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
 | 10 | 多模型 | ⬜ M3 |

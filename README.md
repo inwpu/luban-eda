@@ -83,6 +83,9 @@ eco_parse_project → eco_snapshot → eco_export(before)
 
 结果工程见 `fixtures/case-sensor-node/`。
 
+验证体系与故障注入（SDA/SCL 接反、锁定器件删除、意外网络、DRC error）
+见 [docs/VERIFICATION.md](docs/VERIFICATION.md)；当前单元测试 **13/13** 通过。
+
 ## 为什么不是换壳
 
 2026 年的板级 AI 工作（HWE-Bench、PCBSchemaGen、ChatSCH）主要解决“从零生成”；RTL 层的增量改版（IncreRTL、Spec-driven Hardware Evolution）已经有人做，但**板级 `.eprj3` 的增量改版 + 约束保持 + 可验证性仍是空白**。鲁班的切入点是：

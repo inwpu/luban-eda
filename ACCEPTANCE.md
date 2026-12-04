@@ -11,7 +11,7 @@
 | 3.4 | 制造文件 | Gerber / Pick-and-Place / PDF / BOM | `fixtures/case-sensor-node/pcb` | ✅ 已完成（STEP 未导出） |
 | 4 | 案例 B | 引脚映射正确、锁定网络不变、ERC 通过 | 引脚对照表 + 产物 | M2 |
 | 5 | 案例 C | USB 拓扑不变、CC 配置正确、成本下降 | diff + BOM | M2 |
-| 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | 验证报告 | M2 |
+| 6 | 故障注入 D | V3 拦截错误引脚/分压，给出定位 | `packages/pi-luban/test/verify.test.ts` | ✅ 单测覆盖 |
 | 7 | 故障注入 E | 中断可恢复、回滚无半成品 | 事件回放 + 快照 | M2 |
 | 8 | Web 实时 | DAG/日志/diff/验证/审批实时更新 | 录屏 | M0 |
 | 8.1 | 工程效果 | 真实原理图 PNG + 器件/网络/DRC/diff 可查看 | `fixtures/*/summary.json` + preview | M0 |

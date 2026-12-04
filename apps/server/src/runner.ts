@@ -18,7 +18,7 @@ export interface StartRunInput {
   autoApprove?: boolean;
   requireApproval?: boolean;
   modelConfig?: ModelConfig;
-  task?: "inspect" | "eco-sensor-output";
+  task?: "inspect" | "eco-sensor-output" | "eco-fault-injection";
 }
 
 interface PendingApproval {
@@ -286,12 +286,17 @@ export class RunManager {
 
   private async runLive(run: Run, input: StartRunInput): Promise<void> {
     const projectPath = await resolveCaseProject(input.caseId);
+    const isEcoTask =
+      input.task === "eco-sensor-output" || input.task === "eco-fault-injection";
+    const isFault = input.task === "eco-fault-injection";
     const ecoPrompt =
-      projectPath && input.task === "eco-sensor-output"
+      projectPath && isEcoTask
         ? [
             "Use the hardware-eco skill and the eco_* tools.",
             `Project: ${projectPath}`,
-            "Task: ECO-SENSOR-OUTPUT. Add an AHT20 temperature/humidity sensor and a low-side MOSFET output to the existing 25-part USB-C STM32F103 sensor node.",
+            (isFault
+              ? "Task: ECO-FAULT-INJECTION. This is an intentional negative test: add the same AHT20 + MOSFET output, but deliberately swap the AHT20 I2C SDA and SCL connections. The verifier must reject it and you must roll back. Never leave the project modified."
+              : "Task: ECO-SENSOR-OUTPUT. Add an AHT20 temperature/humidity sensor and a low-side MOSFET output to the existing 25-part USB-C STM32F103 sensor node."),
             "Locked invariants: USB_5V, 3V3, GND, NRST, OSC_IN, OSC_OUT, SWDIO, SWCLK, I2C_SCL, I2C_SDA, LED_PWR, LED_USER, LED_USER_A; components J1, U1, U2, Y1, J2, J3, R5, R6. Do not remove or move existing components.",
             "Steps:",
             "1. eda_open the project headless.",
@@ -299,11 +304,17 @@ export class RunManager {
             "3. eco_snapshot with projectPath and label sensor-output.",
             "4. eco_export before to artifacts/eco-sensor-output/before with prefix before. Record beforeNetlistPath, beforeDrcPath.",
             "5. eco_add_component: U4 device AHT20 at x=280 y=400 value=AHT20; C9 device 0603 at x=400 y=400 value=100nF; Q1 device AO3400 at x=280 y=550 value=AO3400; R9 device 0402 at x=400 y=520 value=100; R10 device 0402 at x=400 y=580 value=10k; D4 device 1N4148 at x=480 y=550 value=1N4148; J4 device KF2EDGK-5.08-2P at x=600 y=680 value=LOAD.",
-            "6. eco_connect_net: net 3V3 pins U4.2 C9.1 D4.1 J4.1; net GND pins U4.5 C9.2 Q1.2 R10.2; net I2C_SCL pin U4.3; net I2C_SDA pin U4.4; net FAN_GATE pins U2.16 R9.1 R10.1; net LOAD_NEG pins Q1.3 D4.2 J4.2.",
+            (isFault
+              ? "6. eco_connect_net: net 3V3 pins U4.2 C9.1 D4.1 J4.1; net GND pins U4.5 C9.2 Q1.2 R10.2; for the negative test connect net I2C_SCL to U4.4 (SDA) and net I2C_SDA to U4.3 (SCL); net FAN_GATE pins U2.16 R9.1 R10.1; net LOAD_NEG pins Q1.3 D4.2 J4.2."
+              : "6. eco_connect_net: net 3V3 pins U4.2 C9.1 D4.1 J4.1; net GND pins U4.5 C9.2 Q1.2 R10.2; net I2C_SCL pin U4.3; net I2C_SDA pin U4.4; net FAN_GATE pins U2.16 R9.1 R10.1; net LOAD_NEG pins Q1.3 D4.2 J4.2."),
             "7. eco_export after to artifacts/eco-sensor-output/after with prefix after. Record afterNetlistPath and afterDrcPath.",
-            '8. eco_verify with beforeNetlistPath, afterNetlistPath, drcPath=afterDrcPath, expectedComponentCount=32, expectedNets=["FAN_GATE","LOAD_NEG","I2C_SCL","I2C_SDA","3V3","GND"], allowedChangedNets=["3V3","GND","I2C_SCL","I2C_SDA","FAN_GATE","LOAD_NEG"], lockedComponents=["J1","U1","U2","Y1","J2","J3","R5","R6"].',
-            "9. If passed, eda_close the session and summarize the added sensor/output with the verification checks.",
-            "10. If failed, eco_rollback with snapshotPath and projectPath, eda_close, and report the failing check. Do not claim success without eco_verify passing."
+            '8. eco_verify with beforeNetlistPath, afterNetlistPath, drcPath=afterDrcPath, expectedComponentCount=32, expectedNets=["FAN_GATE","LOAD_NEG","I2C_SCL","I2C_SDA","3V3","GND"], allowedChangedNets=["3V3","GND","I2C_SCL","I2C_SDA","FAN_GATE","LOAD_NEG"], lockedComponents=["J1","U1","U2","Y1","J2","J3","R5","R6"], expectedNetPins={"FAN_GATE":["R10.1","R9.1","U2.16"],"LOAD_NEG":["D4.2","J4.2","Q1.3"],"I2C_SCL":["J3.2","R5.2","U2.42","U4.3"],"I2C_SDA":["J3.3","R6.2","U2.43","U4.4"]}.',
+            (isFault
+              ? "9. The correct expectedNetPins must make eco_verify fail on pin-level expectations. Call eco_rollback with snapshotPath and projectPath, then eda_close."
+              : "9. If passed, eda_close the session and summarize the added sensor/output with the verification checks."),
+            (isFault
+              ? "10. Report the failing V3 check and confirm the project was rolled back. This negative test must end as failed, not passed."
+              : "10. If failed, eco_rollback with snapshotPath and projectPath, eda_close, and report the failing check. Do not claim success without eco_verify passing.")
           ].join(" ")
         : undefined;
     const prompt =
@@ -509,10 +520,10 @@ export class RunManager {
         settled = true;
         clearTimeout(timeout);
         flushText();
-        if (input.task === "eco-sensor-output" && !this.verified.has(run.id)) {
+        if (isEcoTask && !this.verified.has(run.id)) {
           this.failures.add(run.id);
           this.emit(run.id, "error", {
-            message: "ECO task finished without a passing eco_verify"
+            message: "ECO task finished without a passing eco_verify (expected for fault injection)"
           });
         }
         const result = this.failures.has(run.id) ? "failed" : "passed";

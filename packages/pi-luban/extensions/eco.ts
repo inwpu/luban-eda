@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 import { Type } from "typebox";
 import type { ExtensionAPI, ToolResult } from "./types.ts";
+import { buildNetMap, verifyEco, type NetlistFile } from "./verify.ts";
 
 const execFileAsync = promisify(execFile);
 
@@ -77,29 +78,6 @@ function ok(value: unknown, details: Record<string, unknown> = {}): ToolResult {
     content: [{ type: "text", text: JSON.stringify(value, null, 2) }],
     details: { ok: true, ...details }
   };
-}
-
-interface NetlistComponent {
-  props?: Record<string, string>;
-  pinInfoMap?: Record<string, { net?: string }>;
-}
-
-interface NetlistFile {
-  components?: Record<string, NetlistComponent>;
-}
-
-function netMap(netlist: NetlistFile): Record<string, string[]> {
-  const nets: Record<string, string[]> = {};
-  for (const component of Object.values(netlist.components ?? {})) {
-    const designator = String(component.props?.Designator ?? "");
-    for (const [pin, info] of Object.entries(component.pinInfoMap ?? {})) {
-      const net = info.net;
-      if (!net) continue;
-      (nets[net] ??= []).push(`${designator}.${pin}`);
-    }
-  }
-  for (const pins of Object.values(nets)) pins.sort();
-  return nets;
 }
 
 export function registerEcoTools(pi: ExtensionAPI): void {
@@ -386,7 +364,7 @@ return { netlist, bom, png, drc };
       try {
         const netlist = JSON.parse(await readFile(netlistPath, "utf8")) as NetlistFile;
         components = Object.keys(netlist.components ?? {}).length;
-        nets = Object.keys(netMap(netlist)).length;
+        nets = Object.keys(buildNetMap(netlist)).length;
       } catch {
         // counts are diagnostic
       }
@@ -409,7 +387,8 @@ return { netlist, bom, png, drc };
       expectedComponentCount: Type.Number(),
       expectedNets: Type.Array(Type.String()),
       allowedChangedNets: Type.Array(Type.String()),
-      lockedComponents: Type.Array(Type.String())
+      lockedComponents: Type.Array(Type.String()),
+      expectedNetPins: Type.Optional(Type.Record(Type.String(), Type.Array(Type.String())))
     }),
     async execute(_id, params) {
       const before = JSON.parse(await readFile(String(params.beforeNetlistPath), "utf8")) as NetlistFile;
@@ -417,69 +396,17 @@ return { netlist, bom, png, drc };
       const drc = JSON.parse(await readFile(String(params.drcPath), "utf8")) as Array<{
         type?: string;
       }>;
-      const beforeNets = netMap(before);
-      const afterNets = netMap(after);
-      const expectedNets = new Set(params.expectedNets as string[]);
-      const allowed = new Set(params.allowedChangedNets as string[]);
-      const expectedComponents = Number(params.expectedComponentCount);
-      const componentCount = Object.keys(after.components ?? {}).length;
-      const designators = new Set(
-        Object.values(after.components ?? {}).map((c) => String(c.props?.Designator ?? ""))
-      );
-
-      const changedNets: string[] = [];
-      let unexpectedNets = 0;
-      for (const net of new Set([...Object.keys(beforeNets), ...Object.keys(afterNets)])) {
-        const a = JSON.stringify(beforeNets[net] ?? []);
-        const b = JSON.stringify(afterNets[net] ?? []);
-        if (a === b) continue;
-        changedNets.push(net);
-        if (!allowed.has(net) && !expectedNets.has(net)) unexpectedNets += 1;
-      }
-      const missingNets = [...expectedNets].filter((net) => !(net in afterNets));
-      const missingComponents = (params.lockedComponents as string[]).filter(
-        (ref) => !designators.has(ref)
-      );
-      const drcErrors = Array.isArray(drc)
-        ? drc.filter((item) => item.type === "error" || item.type === "fatalError").length
-        : 0;
-
-      const checks = [
-        {
-          level: "V1",
-          name: "ERC/DRC",
-          status: drcErrors === 0 ? "passed" : "failed",
-          detail: `${drcErrors} error(s); ${Array.isArray(drc) ? drc.length : 0} item(s)`
-        },
-        {
-          level: "V2",
-          name: "netlist diff",
-          status: unexpectedNets === 0 ? "passed" : "failed",
-          detail: `changed: ${changedNets.join(", ") || "none"}; unexpected: ${unexpectedNets}`
-        },
-        {
-          level: "V3",
-          name: "locks / expected nets",
-          status:
-            missingNets.length === 0 && missingComponents.length === 0
-              ? "passed"
-              : "failed",
-          detail:
-            `missing nets: ${missingNets.join(", ") || "none"}; ` +
-            `missing components: ${missingComponents.join(", ") || "none"}`
-        },
-        {
-          level: "V2",
-          name: "component count",
-          status: componentCount === expectedComponents ? "passed" : "failed",
-          detail: `${componentCount} (expected ${expectedComponents})`
-        }
-      ];
-      const passed = checks.every((check) => check.status === "passed");
-      return ok(
-        { passed, checks, changedNets, missingNets, missingComponents, componentCount },
-        { phase: "verify", passed, checks }
-      );
+      const result = verifyEco({
+        before,
+        after,
+        drc,
+        expectedComponentCount: Number(params.expectedComponentCount),
+        expectedNets: params.expectedNets as string[],
+        allowedChangedNets: params.allowedChangedNets as string[],
+        lockedComponents: params.lockedComponents as string[],
+        expectedNetPins: params.expectedNetPins as Record<string, string[]> | undefined
+      });
+      return ok(result, { phase: "verify", passed: result.passed, checks: result.checks });
     }
   });
 

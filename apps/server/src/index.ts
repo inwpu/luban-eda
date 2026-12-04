@@ -282,7 +282,7 @@ app.post<{
     prompt?: string;
     autoApprove?: boolean;
     requireApproval?: boolean;
-    task?: "inspect" | "eco-sensor-output";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection";
   };
 }>("/api/runs", async (request, reply) => {
   const body = request.body ?? {};
@@ -294,7 +294,10 @@ app.post<{
     prompt: body.prompt,
     autoApprove: Boolean(body.autoApprove),
     requireApproval: Boolean(body.requireApproval),
-    task: body.task === "eco-sensor-output" ? "eco-sensor-output" : "inspect",
+    task:
+      body.task === "eco-sensor-output" || body.task === "eco-fault-injection"
+        ? body.task
+        : "inspect",
     modelConfig: mode === "live" ? modelConfigs.get(sidOf(request)) : undefined
   });
   return reply.code(201).send(run);

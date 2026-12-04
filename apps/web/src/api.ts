@@ -203,7 +203,7 @@ export const api = {
     mode: "mock" | "live";
     requireApproval?: boolean;
     prompt?: string;
-    task?: "inspect" | "eco-sensor-output";
+    task?: "inspect" | "eco-sensor-output" | "eco-fault-injection";
   }) =>
     request<Run>("/api/runs", {
       method: "POST",
