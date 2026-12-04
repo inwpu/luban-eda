@@ -397,6 +397,10 @@ LUBAN_PI_MODEL=<model-id>
 - `npm run rerun-diff -- <runA> <runB>` 比较两次运行的导出产物：工业案例两次只读巡检的网表 / DRC / PNG **字节一致**；BOM 内容哈希一致（xlsx 内嵌导出时间戳，`docs/rerun-diff.json` 记录了归一化对比）；
 - 对照清单即可确认评审看到的产物与仓库内容一致。
 
+## 演示脚本
+
+分镜、命令和录制提示见 [`docs/DEMO.md`](docs/DEMO.md)：自检 → 案例与 PCB → 真实 ECO → 中断回滚 → MCP → 证据。
+
 ## 安全与合规
 
 - API Key 只放在 `.env.local`，`.gitignore` 排除；
