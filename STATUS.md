@@ -168,6 +168,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | `a38e090` | 中断回滚：关闭会话 + 快照恢复 + SHA-256 比对（17 个单测） |
 | `f9d36e7` | MCP Server：6 个工具，被任意 MCP 宿主调用 |
 | `c8f5cbc` | 产物哈希与重跑对比：118 文件证据清单、两次巡检内容一致 |
+| `be8ed3f` | 从零建板：OpenWrt MT7688 五口路由开发板（39 器件 / 43 网络 / PCB / 3D） |
 | `bfdaaf7` | 自建板上调为 25 器件 USB-C STM32 节点 |
 | `6e92380` | Web 重构为六页面控制台 |
 | `d4a2792` | 统计 / 健康检查 / 案例产物接口 |
