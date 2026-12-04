@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-04T06:49:43.155Z",
+  "runA": "run-1796366828642-5f2cfea6",
+  "runB": "run-1796366878741-aaf964b8",
+  "compared": 4,
+  "identicalBytes": false,
+  "identicalContent": true,
+  "entries": [
+    {
+      "name": "inspect-bom.xlsx",
+      "same": false,
+      "sameContent": true,
+      "bytes": 8670,
+      "sha256": {
+        "runA": "65d5f8f4d4cdd4bf73525ea77c120220b4c4ba21262aa37627bf690917ae8b84",
+        "runB": "a6b8cb92fafa26ba5bd7a8a961864d606d8f7fc33027b0e10c166360407b01b7"
+      },
+      "contentSha256": "a5a5c221d9d90ba117bd463ce0de5ad9d7eac4f55e6996b96caec6526a57cde0",
+      "note": "xlsx export timestamp differs; content hash compared without docProps/core.xml"
+    },
+    {
+      "name": "inspect-drc.json",
+      "same": true,
+      "sameContent": true,
+      "bytes": 2021,
+      "sha256": "0ecaf85d27a4942a506eec9c95c0834d93ec70326488808b76c55d5ce3916e4a",
+      "contentSha256": "0ecaf85d27a4942a506eec9c95c0834d93ec70326488808b76c55d5ce3916e4a"
+    },
+    {
+      "name": "inspect-netlist.json",
+      "same": true,
+      "sameContent": true,
+      "bytes": 110275,
+      "sha256": "625868bd9e00ce8b56cac2eedfa078236ac7ab528c21130123355afd123788a0",
+      "contentSha256": "625868bd9e00ce8b56cac2eedfa078236ac7ab528c21130123355afd123788a0"
+    },
+    {
+      "name": "inspect-schematic.png",
+      "same": true,
+      "sameContent": true,
+      "bytes": 593436,
+      "sha256": "54c65c98da9cb8d35423f3d3c62d324c4d78c9698958995d5f17231afab7ec3d",
+      "contentSha256": "54c65c98da9cb8d35423f3d3c62d324c4d78c9698958995d5f17231afab7ec3d"
+    }
+  ]
+}

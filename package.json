@@ -18,7 +18,9 @@
     "typecheck": "tsc --noEmit",
     "doctor": "tsx bin/luban.ts doctor",
     "self-test": "tsx bin/luban.ts self-test",
-    "luban": "tsx bin/luban.ts"
+    "luban": "tsx bin/luban.ts",
+    "evidence": "tsx scripts/evidence.ts",
+    "rerun-diff": "tsx scripts/rerun-diff.ts"
   },
   "devDependencies": {
     "@earendil-works/pi-ai": "1.7.0",

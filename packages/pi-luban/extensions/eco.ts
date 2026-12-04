@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
@@ -434,9 +435,17 @@ return { netlist, bom, png, drc };
       } catch {
         // counts are diagnostic
       }
+      const hashes: Record<string, string> = {};
+      for (const [name, path] of Object.entries({ netlistPath, bomPath, pngPath, drcPath })) {
+        try {
+          hashes[name] = createHash("sha256").update(await readFile(path)).digest("hex");
+        } catch {
+          // A missing artifact is reported by the caller as an empty hash.
+        }
+      }
       return ok(
-        { netlistPath, bomPath, pngPath, drcPath, components, nets },
-        { phase: "export", artifacts: { netlistPath, bomPath, pngPath, drcPath } }
+        { netlistPath, bomPath, pngPath, drcPath, components, nets, hashes },
+        { phase: "export", artifacts: { netlistPath, bomPath, pngPath, drcPath }, hashes }
       );
     }
   });

@@ -460,7 +460,7 @@ export class RunManager {
           ? [
               `This is a read-only inspection of the real project at ${projectPath}.`,
               "Call eda_detect, eda_doctor and eda_mode first.",
-              "Then eda_open the project headless, read dmt_Project.getCurrentProjectInfo and dmt_Schematic.getAllSchematicsInfo, open the first schematic page, export the netlist and BOM with sch_ManufactureData.getNetlistFile/getBomFile, run sch_Drc.check(true,false,true), and close the session with eda_close.",
+              `Then eda_open the project headless, call eco_parse_project to get projectId and pageUuid, call eco_export with outDir 'artifacts/${run.id}/inspect' and prefix 'inspect' to export netlist/BOM/PNG/DRC, read the component and net counts, and close the session with eda_close.`,
               "Do not modify or save anything. Summarize the real component, net and DRC counts."
             ]
           : [
@@ -653,8 +653,18 @@ export class RunManager {
           });
         } else if (toolName === "eco_export") {
           const artifacts = (toolDetails.artifacts ?? {}) as Record<string, string>;
+          const hashes = (toolDetails.hashes ?? {}) as Record<string, string>;
           for (const [name, path] of Object.entries(artifacts)) {
-            this.emit(run.id, "artifact_written", { name, path });
+            const sha256 = hashes[name] ?? "";
+            this.store.addArtifact({
+              id: randomUUID(),
+              runId: run.id,
+              name,
+              path,
+              sha256,
+              createdAt: new Date().toISOString()
+            });
+            this.emit(run.id, "artifact_written", { name, path, sha256 });
           }
         } else if (toolName === "eco_verify") {
           const checks = (toolDetails.checks ?? []) as Array<Record<string, unknown>>;

@@ -1,0 +1,597 @@
+{
+  "generatedAt": "2026-12-04T06:45:50.544Z",
+  "count": 118,
+  "totalBytes": 16189353,
+  "entries": [
+    {
+      "path": "apps/server/test/rollback.test.ts",
+      "bytes": 3392,
+      "sha256": "a12c3109569ddac2014425e837a5cdb7bc51c315a65c7a6f7fd162a445ad7cd3"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/bom.xlsx",
+      "bytes": 8153,
+      "sha256": "51191124444f30920a6a3a6ec81dca937fe39ff8c1d2c0d424c740fb49e6bd77"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/contract.json",
+      "bytes": 1156,
+      "sha256": "c00a133b40f5d55b1591122f4a10815c49bba87ded456dbca84c0127a6323b0a"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/drc.json",
+      "bytes": 311,
+      "sha256": "cc7c27374d713304ec01a83fd4602b06e33528b4d2bd7a0c9a109a5e238aedfb"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/netlist.json",
+      "bytes": 92368,
+      "sha256": "155b3dff77dcc22f013d185f8b04bcb971d24c8f2c1fad92e209d9484ff53972"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/drc.json",
+      "bytes": 180,
+      "sha256": "ae15a8af0b02f9bc7f468b3f248d3a823ff52530ff3ce658b41ead4401563dcf"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/gerber.zip",
+      "bytes": 56328,
+      "sha256": "3a0aed5b34d6f212084be8f970448cd189bbed8ff34ffb7acf0c25933e6333e2"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/pcb-bom.xlsx",
+      "bytes": 8160,
+      "sha256": "2d578c17dd9302268de21dc11ec963e16e3de12a95d3f0126e15572fa485e35f"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/pcb.pdf",
+      "bytes": 519233,
+      "sha256": "2df09a7827a2088e2c2688b294666a5d056aec34060e882e112b0b9e2c0191cc"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/pick-and-place.csv",
+      "bytes": 9776,
+      "sha256": "1c50c57500358890bf019a34f544b54f021ec243acd17c1e988dcd1587b09c30"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/pcb/preview.png",
+      "bytes": 12996,
+      "sha256": "46772d81a549b6ad17df185d27f963e947860a42a80572b68bc1db49f2724f9f"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/preview.png",
+      "bytes": 495053,
+      "sha256": "d9b696c87090811d0eec6e6e2f9ab3397cf7dccdd4bf9a51e7d8035e28db0a06"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "7a249bc37dd6ef00f21e4a3a1ab9e2d4add7faac2b3b4b4f985206db64b5cbb4"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/pcb/PCB2.epcb2",
+      "bytes": 661646,
+      "sha256": "1dba977ecfd55ff0956bbb28276e052b429c49d6b016637b6fff4d93578b9edb"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/sch/Schematic2/P1.esch2",
+      "bytes": 912495,
+      "sha256": "550bb7565d7a6e2bd79c76b67f105fb180e901c12d0526d18840a815315a024b"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/README.md",
+      "bytes": 744,
+      "sha256": "fa60cb0cfb3b8e51f46c8a0291dbd1745a6dcfd272d13a0fd0798faa3ce0568f"
+    },
+    {
+      "path": "fixtures/case-connector-costdown/summary.json",
+      "bytes": 22335,
+      "sha256": "4796d0e2f147c098c7c5c8994cb8a9a0932c488d8ef19fd0f4a5f06dd66ee02b"
+    },
+    {
+      "path": "fixtures/case-industrial-node/bom.xlsx",
+      "bytes": 8670,
+      "sha256": "807eff23e752947baa0c52ff6f10481d90adf0a6bfd248bf7f31739b26cf6864"
+    },
+    {
+      "path": "fixtures/case-industrial-node/contract.json",
+      "bytes": 1534,
+      "sha256": "79e03babe877b72c840a1b8ac9ec2e27ab219d1035821e7d865645631800e9d8"
+    },
+    {
+      "path": "fixtures/case-industrial-node/drc.json",
+      "bytes": 639,
+      "sha256": "52d4a689689da8778ca2f77199971e168581d16871f44f320fcf97a6aec98aca"
+    },
+    {
+      "path": "fixtures/case-industrial-node/netlist.json",
+      "bytes": 110275,
+      "sha256": "43c58f8eb25ee1a7243aef2e83beacea37c00bc240232de23da564f078b8942c"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/drc.json",
+      "bytes": 79,
+      "sha256": "59abdff37b9ad1703cd6ab830f753b864e679f8b9f1f650a623131978a1b6809"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/gerber.zip",
+      "bytes": 55393,
+      "sha256": "9275a0fbc7075cba7ea030e7bddab0ddf887913b46d552eb243e3c29b4d99cb6"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/pcb-bom.xlsx",
+      "bytes": 8676,
+      "sha256": "5a8d937a65cf84b77fe4e87c2e35450ab7d6d463d701033de7fffa07afd60b90"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/pcb.pdf",
+      "bytes": 546776,
+      "sha256": "76084d8568a87ac666696ab7a0b169d2808d48664a19a27db94688cbc6fd0058"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/pick-and-place.csv",
+      "bytes": 10589,
+      "sha256": "cd6855614b9632eab629e98bbabb8f022ee460a640b4240d83627ce60c197911"
+    },
+    {
+      "path": "fixtures/case-industrial-node/pcb/preview.png",
+      "bytes": 11187,
+      "sha256": "35596f22b736bbd7bd08fc31fad560f2af8b666a4183becccc4f84aa6293b3fc"
+    },
+    {
+      "path": "fixtures/case-industrial-node/preview.png",
+      "bytes": 523804,
+      "sha256": "813ddeec95f48631db8da601104b840d60bb1931dd3681c68651d26f6feceac3"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "99eb4ee60e6b08407350e41a844671ca319dea4fa5b0c4ad235141889bd12afc"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/pcb/PCB2.epcb2",
+      "bytes": 886546,
+      "sha256": "7aa08ed16e36d76b8fa672f955d4bfa86b3b85a28874746f389d523a224b796c"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/sch/Schematic2/P1.esch2",
+      "bytes": 1120005,
+      "sha256": "2f7e90f0633f9e927399352d5a75ffeb197f9bc6217cdfa904c784a5a91d121d"
+    },
+    {
+      "path": "fixtures/case-industrial-node/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-industrial-node/README.md",
+      "bytes": 982,
+      "sha256": "515cd0d06cb63c3dbad52b6712de06241db4b463887707574d7b8add309bb50a"
+    },
+    {
+      "path": "fixtures/case-industrial-node/summary.json",
+      "bytes": 26394,
+      "sha256": "c6e779cf6367a3a2b6c364961dc003364c0072c8359f9e0b0b637f960a02a047"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/bom.xlsx",
+      "bytes": 8155,
+      "sha256": "e5319c51efff81401eb89971be3abadf544dfe338f722609eaa91994ba9ef916"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/contract.json",
+      "bytes": 1182,
+      "sha256": "a31df8132faeed32f151235d2607629681992d87747ceea3c2d94cf09678546b"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/drc.json",
+      "bytes": 557,
+      "sha256": "f60a9fcecd877548d557ecb823f08d74d4a9596b4e3f3fffcf83465c0fff9daf"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/netlist.json",
+      "bytes": 92388,
+      "sha256": "0ae051d0eec576fa2fb109a93952a41647083a83d53b2780ef95f30cd6b28259"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/drc.json",
+      "bytes": 180,
+      "sha256": "b524bdb248c425e057c61e4c734f363b248b7c264835567b81625109cc768967"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/gerber.zip",
+      "bytes": 56302,
+      "sha256": "758a111feec336c99a1168f410db76b403369a34623818d6806819b09fa29808"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/pcb-bom.xlsx",
+      "bytes": 8151,
+      "sha256": "58b5cccc775bfc5682b6458738f2877f8ce8baa29a36caee4ae3a33718a88748"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/pcb.pdf",
+      "bytes": 522266,
+      "sha256": "59bb4cdaee45d436322c84cd9f8ad44f8fe022f0e8314054ee10ab6aa8281a14"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/pick-and-place.csv",
+      "bytes": 9766,
+      "sha256": "5f114cd33881e7eb4b20621d38e9beea1aafb1fa52767f910907d12ae8357fa7"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/pcb/preview.png",
+      "bytes": 12996,
+      "sha256": "46772d81a549b6ad17df185d27f963e947860a42a80572b68bc1db49f2724f9f"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/preview.png",
+      "bytes": 483901,
+      "sha256": "10d14ae4e91f1b495abd4e1b9679d71242da1f2ba932cc7bc2441186121903db"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "24a89297cb4b98403ac615df373e8a217f582ba60f9385055adb4f44abefae80"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/pcb/PCB2.epcb2",
+      "bytes": 661646,
+      "sha256": "1dba977ecfd55ff0956bbb28276e052b429c49d6b016637b6fff4d93578b9edb"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/sch/Schematic2/P1.esch2",
+      "bytes": 887346,
+      "sha256": "50a58af8a8907fa5527d5ab8ca541f49203b949acaaa2b218901e02a75333e4a"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/README.md",
+      "bytes": 735,
+      "sha256": "eb13d88692ae55a0c0e5742d1fa93dc5db834ab257aa605f5d22655b54362233"
+    },
+    {
+      "path": "fixtures/case-mcu-substitution/summary.json",
+      "bytes": 22546,
+      "sha256": "cb5e4f3e57d4060968a18e719af9e9676a05e2ed22f0007b9c4f80afb49839f9"
+    },
+    {
+      "path": "fixtures/case-official/bom.xlsx",
+      "bytes": 8485,
+      "sha256": "50e5882a0f376e3664404603400985196f0354db41fd966eceff03fb8c8348a3"
+    },
+    {
+      "path": "fixtures/case-official/contract.json",
+      "bytes": 839,
+      "sha256": "1005ce21ef94cff74b2dc0026b27401cd3030aba452eaae371b0f5a79daba6ec"
+    },
+    {
+      "path": "fixtures/case-official/drc.json",
+      "bytes": 423,
+      "sha256": "f183d7a9685e0b369f009739e5b8effd670b43b4f7fc8b14483c497395801b16"
+    },
+    {
+      "path": "fixtures/case-official/netlist.json",
+      "bytes": 95152,
+      "sha256": "48e89bfb9893a4892e661c13882edd617d16c3e8db6058bccc5eb5a8e29bac55"
+    },
+    {
+      "path": "fixtures/case-official/preview.png",
+      "bytes": 863503,
+      "sha256": "402cd55d451d6bfd53ce45d9b65a5e7463f3d4f35502c482a220a388fbd8af0f"
+    },
+    {
+      "path": "fixtures/case-official/README.md",
+      "bytes": 962,
+      "sha256": "d8dff089e7cad33f7909d8a2f8937718146a2811d9b1f16ff72d60b19e995250"
+    },
+    {
+      "path": "fixtures/case-official/summary.json",
+      "bytes": 18412,
+      "sha256": "1531b70c8d0e7e286ef9ba7a8cd68b9de9f1ec8073c7667738ae72026a2f0502"
+    },
+    {
+      "path": "fixtures/case-self-built/bom.xlsx",
+      "bytes": 7763,
+      "sha256": "ac248b273b665a1cc977e6194eeeae52918d7e927cca958de24de72f938f6484"
+    },
+    {
+      "path": "fixtures/case-self-built/contract.json",
+      "bytes": 2086,
+      "sha256": "5a20adc1e2c331a7668fc8b1474009e02dd6531cb2fd39965b6c9d52d8eb532b"
+    },
+    {
+      "path": "fixtures/case-self-built/drc.json",
+      "bytes": 164,
+      "sha256": "01e671144290e88a7cfa18b3c81acdba3a2178f5cedfc1dafd610de60d75205d"
+    },
+    {
+      "path": "fixtures/case-self-built/netlist.json",
+      "bytes": 75235,
+      "sha256": "4b7e3d45df72398c5151e207264e8242db2899b56779f9efdf35b2229eb69806"
+    },
+    {
+      "path": "fixtures/case-self-built/preview.png",
+      "bytes": 459217,
+      "sha256": "8831d47480eb3afdaba20127b1ddac2fd29bec30b3c2015ed9572f0a05a33a63"
+    },
+    {
+      "path": "fixtures/case-self-built/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-self-built/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "e1bfc6f44b071fb30cd4ee56a9c397eaa35ecad86bd3b3357502d2ad63b091b2"
+    },
+    {
+      "path": "fixtures/case-self-built/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-self-built/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-self-built/project/pcb/PCB2.epcb2",
+      "bytes": 314,
+      "sha256": "c4624dec8b733f56b935d56c214cfd4417c6334279844e65ef032c7e1d0de80b"
+    },
+    {
+      "path": "fixtures/case-self-built/project/sch/Schematic2/P1.esch2",
+      "bytes": 696060,
+      "sha256": "b4427959e128f1c6c9398f3ab1fb5ee3b5b22450e1284d3e7d1f55ea66bbc681"
+    },
+    {
+      "path": "fixtures/case-self-built/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-self-built/README.md",
+      "bytes": 1572,
+      "sha256": "60b0002ad2b63304d06ff6af667f28081aef940b5fd80f2614d70b84b3da5476"
+    },
+    {
+      "path": "fixtures/case-self-built/summary.json",
+      "bytes": 18000,
+      "sha256": "c3e7e60cd9b415d7a4860217c9b8c157dcddfa44de3e34985c02b8a82c7ddc83"
+    },
+    {
+      "path": "fixtures/case-sensor-node/bom.xlsx",
+      "bytes": 8154,
+      "sha256": "1ce946a382917323636a0c2dc319b9dfac831dfec11354cd6a95e20985d39763"
+    },
+    {
+      "path": "fixtures/case-sensor-node/contract.json",
+      "bytes": 1179,
+      "sha256": "78e555b04cd42ee8e2d2eb29045f7533684cd99f08c2d2c477db76037963812c"
+    },
+    {
+      "path": "fixtures/case-sensor-node/drc.json",
+      "bytes": 311,
+      "sha256": "cc7c27374d713304ec01a83fd4602b06e33528b4d2bd7a0c9a109a5e238aedfb"
+    },
+    {
+      "path": "fixtures/case-sensor-node/netlist.json",
+      "bytes": 92365,
+      "sha256": "0a1cf8012d4cee07e54d2ba3b6c116be5cbfd7d28d73ebfcb65d8faaa6ac0d4e"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/drc.json",
+      "bytes": 180,
+      "sha256": "ae15a8af0b02f9bc7f468b3f248d3a823ff52530ff3ce658b41ead4401563dcf"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/gerber.zip",
+      "bytes": 56328,
+      "sha256": "3a0aed5b34d6f212084be8f970448cd189bbed8ff34ffb7acf0c25933e6333e2"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/pcb-bom.xlsx",
+      "bytes": 8160,
+      "sha256": "2d578c17dd9302268de21dc11ec963e16e3de12a95d3f0126e15572fa485e35f"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/pcb.pdf",
+      "bytes": 519233,
+      "sha256": "2df09a7827a2088e2c2688b294666a5d056aec34060e882e112b0b9e2c0191cc"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/pick-and-place.csv",
+      "bytes": 9776,
+      "sha256": "1c50c57500358890bf019a34f544b54f021ec243acd17c1e988dcd1587b09c30"
+    },
+    {
+      "path": "fixtures/case-sensor-node/pcb/preview.png",
+      "bytes": 12996,
+      "sha256": "46772d81a549b6ad17df185d27f963e947860a42a80572b68bc1db49f2724f9f"
+    },
+    {
+      "path": "fixtures/case-sensor-node/preview.png",
+      "bytes": 484958,
+      "sha256": "8f4135ef687f5d8e235cb3436e12d6f3dc5072d5c18ccaa1953a453da48d8d36"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "7235d465aa7895a78671fa713c6dfac92ddb0833a2fd42909ddf8f5e45105e4d"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/pcb/PCB2.epcb2",
+      "bytes": 661646,
+      "sha256": "1dba977ecfd55ff0956bbb28276e052b429c49d6b016637b6fff4d93578b9edb"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/sch/Schematic2/P1.esch2",
+      "bytes": 894181,
+      "sha256": "5580625b61ae0721c0b8081256c8c1b4db8c05beebf71334e492c4ad55331b6c"
+    },
+    {
+      "path": "fixtures/case-sensor-node/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-sensor-node/README.md",
+      "bytes": 1078,
+      "sha256": "60ab1a82a53428897ff3afe9b336bee716a848a3bdfb36171731cd843bfb5f8c"
+    },
+    {
+      "path": "fixtures/case-sensor-node/summary.json",
+      "bytes": 22114,
+      "sha256": "4df5e31f009d82daac49bef7ea0b54e358ab91541a9a0949a167c971e5e9b31d"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/bom.xlsx",
+      "bytes": 8149,
+      "sha256": "f8c8a15c51f6c069a1b859437fc2994cc1bdd7b94d4637e94adf96250929442e"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/contract.json",
+      "bytes": 1396,
+      "sha256": "4f265574f77ac582fcb649a9e4c1a48b6c0c87694a6614a6f101c9ee6c7269e9"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/drc.json",
+      "bytes": 311,
+      "sha256": "cc7c27374d713304ec01a83fd4602b06e33528b4d2bd7a0c9a109a5e238aedfb"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/netlist.json",
+      "bytes": 96424,
+      "sha256": "6de70b5ed1411875db25f1e2afe18f6b4acfec5d2d1bc55127eda9460b12e4d3"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/preview.png",
+      "bytes": 504456,
+      "sha256": "17826f7289207f7f724159c19957ff4e0f28fe07c98105b7dc24d94d07a9b86e"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/eprj3-intro.md",
+      "bytes": 5831,
+      "sha256": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/LubanSensorNode 1796356204813.eprj3",
+      "bytes": 2761,
+      "sha256": "335633498dcda3a3c05398ce0a83fae0ddea83e13735b07539a99acc88f56b0f"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/panel/Panel1.epan2",
+      "bytes": 269,
+      "sha256": "df66a8e3f545f2c05870971175237c6355fc9d38b293b3809363b04351f8d1a9"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/pcb/PCB1.epcb2",
+      "bytes": 298,
+      "sha256": "8ab5194108d94e5c728bc0bb2ed930fbeb245ab721fe8c6237ced3e0f947cead"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/pcb/PCB2.epcb2",
+      "bytes": 661646,
+      "sha256": "1dba977ecfd55ff0956bbb28276e052b429c49d6b016637b6fff4d93578b9edb"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/sch/Schematic2/P1.esch2",
+      "bytes": 923296,
+      "sha256": "4e09663b0f7cbaabb476826dfa7775690d179fee3b244850d70259b14fbe835c"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/project/sch/Schematic2/Schematic2.ecfg",
+      "bytes": 308,
+      "sha256": "4cf6cca8de45b1bbefc28a534f8bd5eb329d6d057e48cabe82c87ad4eb8a6915"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/README.md",
+      "bytes": 490,
+      "sha256": "98e70a57a6150053080e0b05bef6ae1a243b421094afded2aece242b12251d91"
+    },
+    {
+      "path": "fixtures/case-usbc-16p/summary.json",
+      "bytes": 23290,
+      "sha256": "5a4de0e908e6707b423e289bd530edf7a4161395233cacfce71db75f586367b3"
+    },
+    {
+      "path": "packages/pi-luban/extensions/verify.ts",
+      "bytes": 4876,
+      "sha256": "b23d4b6a3d3af9892d0d90b704c8202ed1155ed035a167469112b04c34abcf71"
+    },
+    {
+      "path": "packages/pi-luban/test/verify.test.ts",
+      "bytes": 3379,
+      "sha256": "b9d68ffaa5e0ff9f0d9a675c743cadc5f7bb7a4d832fd3f4463353b8723b61dc"
+    }
+  ]
+}
