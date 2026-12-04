@@ -17,3 +17,13 @@
 | F10 | 差分对引脚数不平衡 | failed | 拦截 | passed | pin-level expectations: HDMI1_SCL: expected [J2.47, J7.15], got [J7.15] |
 | F11 | 意外网络（未允许） | failed | 拦截 | passed | netlist diff: changed: PMIC_EN, BOGUS_NET; unexpected: BOGUS_NET; pin-level expectations: PMIC_EN: expected [Q2.1, U1.99], got [Q2.1] |
 | F12 | 器件数错误 | failed | 拦截 | passed | component count: 146 (expected 145) |
+
+## PCB 阶段结果与规模边界
+
+- 板框 160×100mm、**4 层**，`importChanges` 导入 **145/145 封装**；
+- 自动布局完成（基线布局，器件密集）；
+- **自动布线的真实边界**：全量 145 器件 / 151 网络在 100 分钟后仍未返回（EDA 持续 100% CPU）；分组布线中仅 5 个网络超过 3 分钟仍为 running。结论：立创经典布线器在当前密度/层数下不具备可用的时间预算，这是工具边界，不是验证逻辑问题。
+- **手工差分布线工具可用**：`pcb_PrimitiveLine.create(net, layer, x1,y1,x2,y2,width)` 按焊盘坐标落线，已布 6 条（PCIe TX/RX、USB3_0 TX）；自动避障仍需布线器。
+- PCB DRC 如实记录：**107 项间距 + 582 项未连接**（布局密集 + 未完成布线），不伪造 0 DRC。
+- 制造文件已导出：Gerber、Pick-and-Place、BOM、PDF；3D：STEP 72MB（gzip 13.9MB）+ OBJ 7.2MB。
+- 3D 截图未采集（EDA 窗口无法稳定前置）；STEP/OBJ 作为 3D 证据。
