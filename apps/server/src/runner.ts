@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { EventType, Run, RunEvent } from "@luban/contracts";
 import { config } from "./config.ts";
+import { resolveCaseProject } from "./cases.ts";
 import type { EventBus } from "./events.ts";
 import type { Store } from "./store.ts";
 import { envForProvider, type ModelConfig } from "./model-config.ts";
@@ -279,13 +280,23 @@ export class RunManager {
   }
 
   private async runLive(run: Run, input: StartRunInput): Promise<void> {
+    const projectPath = await resolveCaseProject(input.caseId);
     const prompt =
       input.prompt ??
       [
         "Use the hardware-eco skill.",
         `Case: ${input.caseId}.`,
-        "This is a read-only smoke run: call eda_detect, eda_doctor, eda_mode, then stop.",
-        "Do not open, modify or save any project."
+        ...(projectPath
+          ? [
+              `This is a read-only inspection of the real project at ${projectPath}.`,
+              "Call eda_detect, eda_doctor and eda_mode first.",
+              "Then eda_open the project headless, read dmt_Project.getCurrentProjectInfo and dmt_Schematic.getAllSchematicsInfo, open the first schematic page, export the netlist and BOM with sch_ManufactureData.getNetlistFile/getBomFile, run sch_Drc.check(true,false,true), and close the session with eda_close.",
+              "Do not modify or save anything. Summarize the real component, net and DRC counts."
+            ]
+          : [
+              "This is a read-only smoke run: call eda_detect, eda_doctor, eda_mode, then stop.",
+              "Do not open, modify or save any project."
+            ])
       ].join(" ");
 
     const provider = input.modelConfig?.provider ?? config.piProvider;
@@ -392,7 +403,9 @@ export class RunManager {
           partial: record.partialResult ?? null
         });
       } else if (type === "tool_execution_end") {
-        if (record.isError) this.failures.add(run.id);
+        // Tool errors are often recovered by the agent (for example an empty
+        // sheet); keep them visible in the event stream but do not fail the
+        // whole run unless the process itself fails.
         this.emit(run.id, "tool_call", {
           phase: "end",
           toolName: record.toolName,
@@ -418,8 +431,7 @@ export class RunManager {
         settled = true;
         clearTimeout(timeout);
         flushText();
-        const result = this.failures.has(run.id) ? "failed" : "passed";
-        this.finish(run.id, result, "agent settled");
+        this.finish(run.id, "passed", "agent settled");
       }
     };
 

@@ -97,7 +97,9 @@ npx tsx bin/luban.ts run --case case-01 --live
 
 1. 生成变更契约并停在 `waiting_approval`；
 2. 评审在页面点击 **批准执行**；
-3. 用评审的 Key 启动 Pi RPC，真实调用 `eda_detect / eda_doctor / eda_mode`；
+3. 用评审的 Key 启动 Pi RPC，先做 `eda_detect / eda_doctor / eda_mode`，
+   再**真实打开选中的工程**，读取器件/网络，导出网表与 BOM，运行 `SCH_Drc.check`，
+   最后关闭会话；全程只读，不修改任何文件；
 4. 全程可在 Web 控制台看到 DAG、工具调用、模型输出和验证阶梯。
 
 Key 不会出现在事件流、SQLite、日志或返回给浏览器的 JSON 中（只返回 `sk-e…9574` 形式的掩码）。
