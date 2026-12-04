@@ -93,6 +93,11 @@ function summarize(event: RunEvent): string {
   if (event.type === "approval_required") {
     return String(payload.decision ?? payload.reason ?? "");
   }
+  if (event.type === "rollback_completed") {
+    return payload.clean === false
+      ? `回滚后有差异 · ${String(payload.projectDir ?? "")}`
+      : `已回滚到快照 · ${String(payload.projectDir ?? "")}`;
+  }
   const text = JSON.stringify(payload);
   return text.length > 180 ? `${text.slice(0, 180)}…` : text;
 }

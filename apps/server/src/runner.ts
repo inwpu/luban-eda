@@ -7,6 +7,7 @@ import type { EventType, Run, RunEvent } from "@luban/contracts";
 import { config } from "./config.ts";
 import { resolveCaseProject } from "./cases.ts";
 import type { EventBus } from "./events.ts";
+import { closeEditorSession, restoreSnapshot, type SnapshotRef } from "./rollback.ts";
 import type { Store } from "./store.ts";
 import { envForProvider, type ModelConfig } from "./model-config.ts";
 
@@ -39,6 +40,10 @@ export class RunManager {
   private aborted = new Set<string>();
   private failures = new Set<string>();
   private verified = new Set<string>();
+  private finished = new Set<string>();
+  private snapshots = new Map<string, SnapshotRef>();
+  private edaSessions = new Map<string, string>();
+  private rollbackOnExit = new Set<string>();
 
   constructor(
     private store: Store,
@@ -139,6 +144,62 @@ export class RunManager {
     this.pendingApprovals.get(runId)?.resolve(false);
     this.pendingApprovals.delete(runId);
     this.finish(runId, "aborted", "aborted by user");
+
+    const snapshot = this.snapshots.get(runId);
+    if (!snapshot) {
+      this.emit(runId, "error", {
+        message: "aborted before a project snapshot existed; the project was not modified"
+      });
+      return;
+    }
+    this.rollbackOnExit.add(runId);
+    if (!this.children.has(runId)) {
+      this.rollbackOnExit.delete(runId);
+      void this.rollbackAfterAbort(runId, snapshot);
+    }
+  }
+
+  /**
+   * Restore the pre-run snapshot after an abort. The editor session is already
+   * gone, so the project folder is replaced file-by-file and then compared with
+   * the snapshot to prove no half-written source survived.
+   */
+  private async rollbackAfterAbort(runId: string, snapshot: SnapshotRef): Promise<void> {
+    this.emit(runId, "eda_operation", {
+      op: "rollback_started",
+      snapshotPath: snapshot.snapshotPath
+    });
+    await sleep(1500);
+    try {
+      // Destroy the interrupted session first: it still points at the folder
+      // that is about to be replaced, and a stale session blocks the next open.
+      const sessionId = this.edaSessions.get(runId);
+      this.edaSessions.delete(runId);
+      if (sessionId) {
+        const closed = await closeEditorSession(sessionId);
+        this.emit(runId, "eda_operation", { op: "editor_closed", sessionId, closed });
+      }
+      const result = await restoreSnapshot(snapshot);
+      this.emit(runId, "rollback_completed", {
+        projectDir: result.projectDir,
+        snapshotPath: result.snapshotPath,
+        filesCompared: result.mismatched.length + result.missing.length + result.extra.length,
+        mismatched: result.mismatched,
+        missing: result.missing,
+        extra: result.extra,
+        clean: result.clean
+      });
+      if (!result.clean) {
+        this.emit(runId, "error", {
+          message: "rollback completed but the project tree differs from the snapshot",
+          mismatched: result.mismatched,
+          missing: result.missing,
+          extra: result.extra
+        });
+      }
+    } catch (error) {
+      this.emit(runId, "error", { message: `rollback failed: ${String(error)}` });
+    }
   }
 
   private emit(runId: string, type: EventType, payload: Record<string, unknown>): RunEvent {
@@ -155,6 +216,8 @@ export class RunManager {
   }
 
   private finish(runId: string, result: "passed" | "failed" | "aborted", reason?: string): void {
+    if (this.finished.has(runId)) return;
+    this.finished.add(runId);
     const status = result === "passed" ? "passed" : result === "aborted" ? "aborted" : "failed";
     this.store.updateRun(runId, {
       status,
@@ -531,7 +594,29 @@ export class RunManager {
         const toolDetails = ((record.result as { details?: Record<string, unknown> })?.details ??
           {}) as Record<string, unknown>;
 
-        if (toolName === "eco_add_component") {
+        if (toolName === "eda_open") {
+          const text = String(
+            (record.result as { content?: Array<{ text?: string }> })?.content?.[0]?.text ?? ""
+          );
+          try {
+            const parsed = JSON.parse(text) as { value?: { sessionId?: string } };
+            const sessionId = parsed?.value?.sessionId;
+            if (sessionId) this.edaSessions.set(run.id, sessionId);
+          } catch {
+            // The open result was not JSON; the snapshot path is still recorded later.
+          }
+        } else if (toolName === "eco_snapshot") {
+          const snapshotPath = String(toolDetails.snapshotPath ?? "");
+          const projectPath = String(toolDetails.projectPath ?? toolArgs.projectPath ?? "");
+          if (snapshotPath && projectPath) {
+            this.snapshots.set(run.id, { snapshotPath, projectPath });
+            this.emit(run.id, "eda_operation", {
+              op: "snapshot",
+              snapshotPath,
+              projectPath
+            });
+          }
+        } else if (toolName === "eco_add_component") {
           this.emit(run.id, "patch_applied", {
             patch: {
               op: "add_component",
@@ -653,11 +738,19 @@ export class RunManager {
       this.children.delete(run.id);
       if (!settled) {
         flushText();
-        this.emit(run.id, "error", {
-          message: `pi exited with code ${code ?? "unknown"}`,
-          stderr: stderrBuffer.slice(-2000)
-        });
-        this.finish(run.id, this.aborted.has(run.id) ? "aborted" : "failed");
+        if (this.aborted.has(run.id)) {
+          this.finish(run.id, "aborted", "pi stopped after abort");
+        } else {
+          this.emit(run.id, "error", {
+            message: `pi exited with code ${code ?? "unknown"}`,
+            stderr: stderrBuffer.slice(-2000)
+          });
+          this.finish(run.id, "failed");
+        }
+      }
+      if (this.rollbackOnExit.delete(run.id)) {
+        const snapshot = this.snapshots.get(run.id);
+        if (snapshot) void this.rollbackAfterAbort(run.id, snapshot);
       }
     });
 

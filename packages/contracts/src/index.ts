@@ -111,6 +111,7 @@ export const EventTypeSchema = z.enum([
   "artifact_written",
   "approval_required",
   "assistant_text",
+  "rollback_completed",
   "run_finished",
   "error"
 ]);

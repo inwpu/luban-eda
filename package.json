@@ -14,7 +14,7 @@
     "dev:web": "vite --config apps/web/vite.config.ts",
     "build:web": "vite build --config apps/web/vite.config.ts",
     "start": "tsx apps/server/src/index.ts",
-    "test": "tsx --test packages/*/test/*.test.ts",
+    "test": "tsx --test packages/*/test/*.test.ts apps/server/test/*.test.ts",
     "typecheck": "tsc --noEmit",
     "doctor": "tsx bin/luban.ts doctor",
     "self-test": "tsx bin/luban.ts self-test",

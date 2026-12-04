@@ -17,6 +17,7 @@
   },
   "include": [
     "apps/server/src/**/*.ts",
+    "apps/server/test/**/*.ts",
     "packages/**/*.ts",
     "bin/**/*.ts",
     "tests/**/*.ts"
