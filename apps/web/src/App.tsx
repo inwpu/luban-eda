@@ -310,7 +310,10 @@ export default function App() {
             <button
               key={run.id}
               className={`run-item ${run.id === selectedId ? "active" : ""}`}
-              onClick={() => setSelectedId(run.id)}
+              onClick={() => {
+                setSelectedId(run.id);
+                if (cases.some((c) => c.id === run.caseId)) setSelectedCaseId(run.caseId);
+              }}
             >
               <span className={`dot ${run.status}`} />
               <span className="run-case">{run.caseId}</span>
