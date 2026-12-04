@@ -388,6 +388,13 @@ LUBAN_PI_MODEL=<model-id>
 如果使用 Pi 的自定义 provider，请确保 `~/.pi/agent/models.json` 中已配置
 `baseUrl`、`api`、`apiKey`。不要把 `models.json` 或真实 Key 提交到仓库。
 
+## 证据与可复现
+
+- `npm run evidence` 重新生成 `docs/evidence.json`：118 个已采集文件（网表、BOM、DRC、PCB 制造文件、验证器与测试）的 SHA-256 清单；
+- 清单只含仓库相对路径，不含本机绝对路径；
+- `npm run rerun-diff -- <runA> <runB>` 比较两次运行的导出产物：工业案例两次只读巡检的网表 / DRC / PNG **字节一致**；BOM 内容哈希一致（xlsx 内嵌导出时间戳，`docs/rerun-diff.json` 记录了归一化对比）；
+- 对照清单即可确认评审看到的产物与仓库内容一致。
+
 ## 安全与合规
 
 - API Key 只放在 `.env.local`，`.gitignore` 排除；

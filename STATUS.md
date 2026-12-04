@@ -142,8 +142,7 @@ eco_parse_project → eco_snapshot → eco_export(before)
 
 1. **多模型矩阵**：OpenAI / Anthropic / Gemini / Qwen（DeepSeek 主模型已实测）；
 2. **Docker 全量构建**：Ubuntu 24.04 + lceda + Pi 1.7.0 + 服务；
-3. **证据哈希清单与重复运行 diff**：把两次同任务运行的产物哈希写进 artifacts；
-4. **演示视频与最终验收表**。
+3. **演示视频与最终验收表**。
 
 ## 5. 关键提交
 
@@ -175,8 +174,8 @@ eco_parse_project → eco_snapshot → eco_export(before)
 | 8 | Web 实时 | ✅ M0 |
 | 9 | DeepSeek 主模型 | ✅ 真实 ECO 通过 |
 | 10 | 多模型 | ⬜ M3 |
-| 11 | 证据闭环 | 🟡 事件/产物已有；哈希清单待补全 |
-| 12 | 可复现 | 🟡 同任务已重复一次；正式两次 diff 待补 |
+| 11 | 证据闭环 | ✅ 118 个文件 SHA-256 清单（`docs/evidence.json`，`npm run evidence`） |
+| 12 | 可复现 | ✅ 两次只读巡检：网表/DRC/PNG 字节一致；BOM 内容一致（仅 xlsx 导出时间戳不同），`docs/rerun-diff.json` |
 | 13 | 开源合规 | ✅ 工作区/历史扫描干净 |
 | 14 | 文档完整 | 🟡 README/STATUS/验收表持续更新 |
 | 15 | 赛事合规 | 🟡 真实 commit 持续提交，视频待做 |
