@@ -478,7 +478,8 @@ LUBAN_PI_MODEL=<model-id>
 
 ## 演示脚本
 
-分镜、命令和录制提示见 [`docs/DEMO.md`](docs/DEMO.md)：自检 → 案例与 PCB → 真实 ECO → 中断回滚 → MCP → 证据。
+- **动态演示网页**：[`docs/demo-player.html`](docs/demo-player.html)（浏览器打开，自动播放 9 个场景：案例 → 从零建板 → 复杂板 → 故障注入 → 验证阶梯 → 回滚 → 边界 → 仓库；空格暂停 / R 重播 / F 全屏，可直接录屏）；
+- 分镜与命令见 [`docs/DEMO.md`](docs/DEMO.md)：自检 → 案例与 PCB → 真实 ECO → 中断回滚 → MCP → 证据。
 
 ## 安全与合规
 

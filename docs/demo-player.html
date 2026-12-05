@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Luban EDA · 动态演示</title>
+<style>
+  :root {
+    --bg: #05080f; --panel: #0b1220; --line: #1e2b44; --text: #e6edf7;
+    --muted: #8aa0bd; --cyan: #22d3ee; --green: #34d399; --amber: #fbbf24; --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--text);
+    font-family: "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif; overflow: hidden; }
+  #stage { position: relative; width: 100vw; height: 100vh; }
+  .scene { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 28px; padding: 48px 64px; opacity: 0; transform: translateY(16px);
+    transition: opacity .7s ease, transform .7s ease; pointer-events: none; }
+  .scene.active { opacity: 1; transform: none; pointer-events: auto; }
+  h1 { font-size: 54px; letter-spacing: .5px; }
+  h2 { font-size: 38px; color: var(--cyan); }
+  .sub { font-size: 20px; color: var(--muted); max-width: 900px; text-align: center; line-height: 1.7; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo { width: 58px; height: 58px; border-radius: 14px; background: linear-gradient(135deg, #38bdf8, #6366f1);
+    display: grid; place-items: center; font-size: 30px; font-weight: 800; }
+  .stats { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+  .stat { min-width: 180px; padding: 20px 24px; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; text-align: center; }
+  .stat b { display: block; font-size: 40px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .media { display: flex; gap: 24px; align-items: center; justify-content: center; max-width: 1500px; }
+  .media img { max-height: 58vh; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+  .media.two img { max-width: 46vw; }
+  .list { width: min(900px, 90vw); display: flex; flex-direction: column; gap: 10px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; border-radius: 10px;
+    background: var(--panel); border: 1px solid var(--line); font-size: 16px; opacity: 0; transform: translateX(-12px);
+    transition: opacity .35s ease, transform .35s ease; }
+  .row.show { opacity: 1; transform: none; }
+  .row .ok { color: var(--green); font-weight: 700; }
+  .row .note { color: var(--muted); font-size: 13px; }
+  .ladder { display: flex; gap: 14px; }
+  .step { padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--muted); font-weight: 700; transition: all .4s ease; }
+  .step.done { border-color: var(--green); color: var(--green); box-shadow: 0 0 18px rgba(52,211,153,.25); }
+  .footer { position: absolute; left: 64px; right: 64px; bottom: 28px; display: flex; align-items: center; gap: 18px; }
+  .bar { flex: 1; height: 4px; background: #16233a; border-radius: 2px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), #6366f1); }
+  .caption { color: var(--muted); font-size: 15px; min-width: 280px; }
+  .hint { position: absolute; right: 24px; top: 20px; color: #526480; font-size: 12px; }
+  .kicker { color: var(--amber); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+  code { color: var(--cyan); }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--muted); font-size: 13px; margin: 0 4px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="hint">空格暂停 / R 重播 / F 全屏</div>
+
+  <section class="scene" data-scene="0">
+    <div class="brand"><div class="logo">L</div><div><h1>Luban EDA</h1><div class="sub">验证门控的板级改版智能体</div></div></div>
+    <p class="sub">在工程师已验证的嘉立创EDA专业版 <code>.eprj3</code> 工程上，做最小、可证明、可回滚的增量改版；也能从空工程构建完整载板。</p>
+    <div class="stats">
+      <div class="stat"><b data-count="7">0</b><span>真实案例</span></div>
+      <div class="stat"><b data-count="33">0</b><span>连续单测</span></div>
+      <div class="stat"><b data-count="12">0</b><span>故障注入 / 全部拦截</span></div>
+      <div class="stat"><b data-count="40">0</b><span>+ 次真实提交</span></div>
+    </div>
+  </section>
+
+  <section class="scene" data-scene="1">
+    <div class="kicker">Case · 工业输入</div>
+    <h2>12–24V 工业输入变体</h2>
+    <div class="media"><img src="../fixtures/case-industrial-node/preview.png" alt="industrial schematic" /></div>
+    <p class="sub">40 器件 / 20 网络 · LM2596 5V Buck + AMS1117 3.3V · 0 意外网络 · 0 DRC error · 120×80mm PCB 336 走线 / DRC 0</p>
+  </section>
+
+  <section class="scene" data-scene="2">
+    <div class="kicker">From Scratch · 从零建板</div>
+    <h2>OpenWrt MT7688 五口路由开发板</h2>
+    <div class="media two">
+      <img src="../docs/demo-router-3d.png" alt="router 3d" />
+      <img src="../fixtures/case-router/pcb/preview.png" alt="router pcb" />
+    </div>
+    <p class="sub">空工程 → 39 器件 / 43 网络 → 160×100mm PCB → 539 走线 / 47 过孔 → 3D 预览 + STEP / OBJ</p>
+  </section>
+
+  <section class="scene" data-scene="3">
+    <div class="kicker">Stress · 复杂载板</div>
+    <h2>CM5 工业边缘网关载板</h2>
+    <div class="media two">
+      <img src="../fixtures/case-cm5-carrier/preview.png" alt="cm5 schematic" />
+      <img src="../fixtures/case-cm5-carrier/pcb/preview.png" alt="cm5 pcb" />
+    </div>
+    <p class="sub">145 器件 / 151 网络 / 30 对差分 · 4 层 160×100mm · 145 封装导入 · 制造文件与 STEP/OBJ 已导出</p>
+  </section>
+
+  <section class="scene" data-scene="4">
+    <div class="kicker">Verification · 故障注入</div>
+    <h2>12 类故障，12/12 拦截</h2>
+    <div class="list" id="faultList"></div>
+  </section>
+
+  <section class="scene" data-scene="5">
+    <div class="kicker">Ladder · 分层验证</div>
+    <h2>V0 → V3 逐级亮灯</h2>
+    <div class="ladder">
+      <div class="step" data-step="0">V0 格式</div>
+      <div class="step" data-step="1">V1 ERC/DRC</div>
+      <div class="step" data-step="2">V2 网表 diff</div>
+      <div class="step" data-step="3">V3 引脚级 + 电气</div>
+    </div>
+    <div class="list" id="eventList"></div>
+  </section>
+
+  <section class="scene" data-scene="6">
+    <div class="kicker">Rollback · 中断回滚</div>
+    <h2>中止后 clean=true</h2>
+    <div class="list" id="rollbackList"></div>
+    <p class="sub">关闭 EDA 会话 → 快照恢复 → 逐文件 SHA-256 比对 → 半成品文件清除</p>
+  </section>
+
+  <section class="scene" data-scene="7">
+    <div class="kicker">Boundary · 诚实边界</div>
+    <h2>4 层布线器：规模边界</h2>
+    <div class="stats">
+      <div class="stat"><b>25 min</b><span>2 层 39 器件完整布通</span></div>
+      <div class="stat"><b>4 h+</b><span>4 层 76 器件未完成</span></div>
+      <div class="stat"><b>0 伪造</b><span>DRC 与未布线如实记录</span></div>
+    </div>
+    <p class="sub">对照实验：145 器件与 76 器件的 4 层板都超出布线器时间预算；瓶颈在层数/实现，不在器件数。</p>
+  </section>
+
+  <section class="scene" data-scene="8">
+    <h1>Luban EDA</h1>
+    <p class="sub">Pi 1.7.0 · DeepSeek · 嘉立创EDA 4.1.123 · MCP / CLI / Web</p>
+    <div class="stats">
+      <div class="stat"><b>33/33</b><span>测试通过</span></div>
+      <div class="stat"><b>12/12</b><span>故障拦截</span></div>
+      <div class="stat"><b>100%</b><span>结论有证据</span></div>
+    </div>
+    <p class="sub"><code>github.com/inwpu/luban-eda</code> · topics: ai-agent / eda / jlcpcb / hardware-design / deepseek / mcp</p>
+  </section>
+
+  <div class="footer">
+    <div class="bar"><i id="progress"></i></div>
+    <div class="caption" id="caption">Luban EDA · 验证门控的板级改版</div>
+  </div>
+</div>
+
+<script>
+const scenes = [...document.querySelectorAll('.scene')];
+const captions = [
+  'Luban EDA · 验证门控的板级改版',
+  '案例：12–24V 工业输入，真实 ECO 与 PCB',
+  '从零建板：OpenWrt 路由开发板 + 3D',
+  '复杂载板：145 器件 / 30 对差分',
+  '故障注入：12 类全部拦截',
+  '分层验证：V0–V3 逐级亮灯',
+  '中断回滚：快照恢复 clean=true',
+  '诚实边界：4 层布线器的时间预算',
+  '仓库与证据：github.com/inwpu/luban-eda'
+];
+const durations = [7000, 11000, 12000, 12000, 14000, 14000, 11000, 12000, 9000];
+const faults = [
+  ['USB3 SSTX P/N 反', 'pin-level expectations'],
+  ['PCIE RX P/N 反', 'pin-level expectations'],
+  ['HDMI 对交换', 'pin-level expectations'],
+  ['2.5G MDI 线序', 'pin-level expectations'],
+  ['3V3 分压错误', 'divider 2.502V ≠ 3.3V'],
+  ['1.6V 电容上 3V3', 'max voltage 3.3V > 1.6V'],
+  ['I2C 上拉缺失', 'pull-up missing'],
+  ['1V8 早于 3V3', 'power: order'],
+  ['EEPROM_WP 缺失', 'pin-level expectations'],
+  ['差分引脚不平衡', 'pin-level expectations'],
+  ['意外网络', 'netlist diff'],
+  ['器件数错误', 'component count 146 ≠ 145']
+];
+const events = [
+  ['run_started', 'case-industrial-node · live'],
+  ['eco_snapshot', 'snapshot industrial-input'],
+  ['eco_remove_component', 'J1 / R7 / R8'],
+  ['eco_add_component', 'J5 · F1 · D5 · U5 · L1 · D7 …'],
+  ['eco_connect_net', 'VIN_24V · BUCK_SW · BUCK_FB · USB_5V'],
+  ['eco_verify', 'V1 passed · V2 passed · V3 passed'],
+  ['artifact_written', 'netlist / BOM / PNG / DRC'],
+  ['run_finished', 'passed']
+];
+const rollback = [
+  ['abort', 'aborted by user'],
+  ['editor_closed', 'session destroyed'],
+  ['rollback_started', 'restore snapshot'],
+  ['rollback_completed', 'clean=true · 0 mismatch · 0 extra'],
+  ['rerun', 'inspect passed']
+];
+
+let index = 0, timer = null, paused = false, startAt = 0, elapsed = 0;
+const progress = document.getElementById('progress');
+const caption = document.getElementById('caption');
+const faultList = document.getElementById('faultList');
+const eventList = document.getElementById('eventList');
+const rollbackList = document.getElementById('rollbackList');
+
+function clearTimers() {
+  if (timer) { clearTimeout(timer); timer = null; }
+  document.querySelectorAll('.row').forEach((row) => row.remove());
+  document.querySelectorAll('.step').forEach((step) => step.classList.remove('done'));
+}
+
+function countUp(el, target) {
+  if (el.dataset.done === '1') { el.textContent = String(target); return; }
+  const start = performance.now(), dur = 900;
+  let finished = false;
+  setTimeout(() => { if (!finished) { finished = true; el.dataset.done = '1'; el.textContent = String(target); } }, 1300);
+  function tick(now) {
+    if (finished) return;
+    const t = Math.max(0, Math.min(1, (now - start) / dur));
+    el.textContent = String(Math.round(target * t));
+    if (t < 1) requestAnimationFrame(tick);
+    else { finished = true; el.dataset.done = '1'; el.textContent = String(target); }
+  }
+  requestAnimationFrame(tick);
+}
+
+function addRows(container, rows, delay, className = '') {
+  rows.forEach((row, i) => {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'row ' + className;
+      el.innerHTML = `<span>${row[0]}</span><span class="ok">${row[1]}</span>`;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+    }, delay + i * 420);
+  });
+}
+
+function enter(sceneIndex) {
+  clearTimers();
+  scenes.forEach((scene, i) => scene.classList.toggle('active', i === sceneIndex));
+  caption.textContent = captions[sceneIndex];
+  document.querySelectorAll('.stat b[data-count]').forEach((el) => {
+    const target = Number(el.dataset.count);
+    if (target) countUp(el, target);
+  });
+  if (sceneIndex === 4) {
+    addRows(faultList, faults.map((f) => [f[0], '✓ ' + f[1]]), 600);
+  }
+  if (sceneIndex === 5) {
+    document.querySelectorAll('.step').forEach((step, i) => {
+      setTimeout(() => step.classList.add('done'), 900 + i * 1100);
+    });
+    addRows(eventList, events, 1400);
+  }
+  if (sceneIndex === 6) {
+    addRows(rollbackList, rollback.map((r) => [r[0], r[1]]), 700);
+  }
+}
+
+function tick() {
+  if (paused) return;
+  const now = performance.now();
+  const pct = Math.min(1, (now - startAt) / durations[index]);
+  progress.style.width = (pct * 100).toFixed(1) + '%';
+  if (pct >= 1) {
+    index = (index + 1) % scenes.length;
+    enter(index);
+    startAt = performance.now();
+  }
+  requestAnimationFrame(tick);
+}
+
+function start() {
+  clearTimers();
+  enter(index);
+  startAt = performance.now();
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('keydown', (event) => {
+  if (event.code === 'Space') {
+    paused = !paused;
+    if (!paused) startAt = performance.now() - elapsed * 1000;
+  }
+  if (event.key.toLowerCase() === 'r') { index = 0; start(); }
+  if (event.key.toLowerCase() === 'f') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  }
+  if (event.key === 'ArrowRight') { index = (index + 1) % scenes.length; start(); }
+  if (event.key === 'ArrowLeft') { index = (index - 1 + scenes.length) % scenes.length; start(); }
+});
+
+start();
+</script>
+</body>
+</html>
