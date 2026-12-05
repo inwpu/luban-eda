@@ -1,0 +1,127 @@
+{
+  "name": "LubanCM5Lite03026",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-04 14:25:03",
+  "updated_at": "2026-12-04 14:25:03",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "CM5 industrial edge gateway carrier",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "d955e49328eae2e2",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "112dfcd2a07c8ad9": {
+        "uuid": "112dfcd2a07c8ad9",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "0da3e9ce0d17b331": {
+        "uuid": "0da3e9ce0d17b331",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "178ad9de226a1318": {
+        "uuid": "178ad9de226a1318",
+        "name": "Schematic1",
+        "board": "112dfcd2a07c8ad9",
+        "source": "",
+        "version": "1796423108220",
+        "updateTime": 1796423108220
+      },
+      "1909174c0e877ba0": {
+        "uuid": "1909174c0e877ba0",
+        "name": "Schematic2",
+        "board": "0da3e9ce0d17b331",
+        "source": "",
+        "version": "1796423144319",
+        "updateTime": 1796423144319
+      }
+    },
+    "sheets": {
+      "ae6a5d83e3ac35d4": {
+        "uuid": "ae6a5d83e3ac35d4",
+        "title": "P1",
+        "schematic_uuid": "178ad9de226a1318",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796423108220",
+        "updateTime": 1796423108220
+      },
+      "c83d8816f7b4d604": {
+        "uuid": "c83d8816f7b4d604",
+        "title": "P1",
+        "schematic_uuid": "1909174c0e877ba0",
+        "zIndex": 1,
+        "source": "",
+        "version": "1796423144319",
+        "updateTime": 1796423144319
+      }
+    },
+    "pcbs": {
+      "ad08adb414680fec": {
+        "uuid": "ad08adb414680fec",
+        "title": "PCB1",
+        "board": "112dfcd2a07c8ad9",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796423106539",
+        "updateTime": 1796423106539
+      },
+      "93563a3e45931151": {
+        "uuid": "93563a3e45931151",
+        "title": "PCB2",
+        "board": "0da3e9ce0d17b331",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1796424442239",
+        "updateTime": 1796424442239
+      }
+    },
+    "panels": {
+      "dcee0e90445c813a": {
+        "uuid": "dcee0e90445c813a",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "d955e49328eae2e2",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1266 @@
+{
+ "name": "CM5-Lite",
+ "title": "CM5 工业网关可布线验证板",
+ "boardMm": {
+  "width": 120,
+  "height": 80
+ },
+ "parts": [
+  {
+   "designator": "U1",
+   "supplierId": "C42394220",
+   "value": "CM5 4GB/32GB",
+   "x": 150,
+   "y": 120
+  },
+  {
+   "designator": "J1",
+   "supplierId": "C3642394",
+   "value": "DF40C-100DS B",
+   "x": 420,
+   "y": 110
+  },
+  {
+   "designator": "U4",
+   "supplierId": "C41376388",
+   "value": "RTL8156BG",
+   "x": 150,
+   "y": 280
+  },
+  {
+   "designator": "U5",
+   "supplierId": "C626759",
+   "value": "MCP2518FD",
+   "x": 150,
+   "y": 380
+  },
+  {
+   "designator": "U6",
+   "supplierId": "C23069945",
+   "value": "TJA1050T",
+   "x": 150,
+   "y": 470
+  },
+  {
+   "designator": "U7",
+   "supplierId": "C5328760",
+   "value": "MAX3485",
+   "x": 150,
+   "y": 540
+  },
+  {
+   "designator": "U9",
+   "supplierId": "C1348827",
+   "value": "24LC256",
+   "x": 150,
+   "y": 610
+  },
+  {
+   "designator": "U10",
+   "supplierId": "C970725",
+   "value": "CH224K",
+   "x": 150,
+   "y": 680
+  },
+  {
+   "designator": "U11",
+   "supplierId": "C3200405",
+   "value": "TPS62933 3V3",
+   "x": 330,
+   "y": 280
+  },
+  {
+   "designator": "U12",
+   "supplierId": "C351432",
+   "value": "AMS1117-1.8",
+   "x": 330,
+   "y": 380
+  },
+  {
+   "designator": "U15",
+   "supplierId": "C3200405",
+   "value": "TPS62933 0V9",
+   "x": 330,
+   "y": 470
+  },
+  {
+   "designator": "J3",
+   "supplierId": "C9900279875",
+   "value": "M.2 M-Key",
+   "x": 510,
+   "y": 280
+  },
+  {
+   "designator": "J4",
+   "supplierId": "C9900010004",
+   "value": "RJ45 GbE",
+   "x": 510,
+   "y": 380
+  },
+  {
+   "designator": "J5",
+   "supplierId": "C9900125412",
+   "value": "RJ45 2.5G",
+   "x": 510,
+   "y": 470
+  },
+  {
+   "designator": "J8",
+   "supplierId": "C9900007668",
+   "value": "USB3-A",
+   "x": 510,
+   "y": 540
+  },
+  {
+   "designator": "J10",
+   "supplierId": "C9900005029",
+   "value": "USB2-A",
+   "x": 510,
+   "y": 610
+  },
+  {
+   "designator": "J11",
+   "supplierId": "C9900008801",
+   "value": "USB-C PD",
+   "x": 510,
+   "y": 680
+  },
+  {
+   "designator": "J16",
+   "supplierId": "C9900000528",
+   "value": "CAN",
+   "x": 690,
+   "y": 280
+  },
+  {
+   "designator": "J17",
+   "supplierId": "C9900000528",
+   "value": "RS485",
+   "x": 690,
+   "y": 380
+  },
+  {
+   "designator": "J18",
+   "supplierId": "C9900236824",
+   "value": "FAN",
+   "x": 690,
+   "y": 470
+  },
+  {
+   "designator": "Y2",
+   "supplierId": "C9900008798",
+   "value": "25M",
+   "x": 690,
+   "y": 540
+  },
+  {
+   "designator": "D1",
+   "supplierId": "C20235791",
+   "value": "PESD4USB5U",
+   "x": 690,
+   "y": 610
+  },
+  {
+   "designator": "D2",
+   "supplierId": "C20235791",
+   "value": "PESD4USB5U",
+   "x": 690,
+   "y": 680
+  },
+  {
+   "designator": "D3",
+   "supplierId": "C46414",
+   "value": "PESD5V0",
+   "x": 870,
+   "y": 280
+  },
+  {
+   "designator": "D4",
+   "supplierId": "C46414",
+   "value": "PESD5V0",
+   "x": 870,
+   "y": 380
+  },
+  {
+   "designator": "F1",
+   "supplierId": "C9900027127",
+   "value": "0.5A",
+   "x": 870,
+   "y": 470
+  },
+  {
+   "designator": "Q1",
+   "supplierId": "C9900008520",
+   "value": "AO3401",
+   "x": 870,
+   "y": 540
+  },
+  {
+   "designator": "Q2",
+   "supplierId": "C9900008520",
+   "value": "AO3401",
+   "x": 870,
+   "y": 610
+  },
+  {
+   "designator": "Q3",
+   "supplierId": "C9900008520",
+   "value": "AO3401",
+   "x": 870,
+   "y": 680
+  },
+  {
+   "designator": "Q4",
+   "supplierId": "C9900008520",
+   "value": "AO3401",
+   "x": 1050,
+   "y": 280
+  },
+  {
+   "designator": "L1",
+   "supplierId": "C9900095446",
+   "value": "4.7uH",
+   "x": 1050,
+   "y": 380
+  },
+  {
+   "designator": "L2",
+   "supplierId": "C9900009031",
+   "value": "2.2uH",
+   "x": 1050,
+   "y": 470
+  },
+  {
+   "designator": "D5",
+   "supplierId": "C9900015665",
+   "value": "LED0",
+   "x": 870,
+   "y": 800
+  },
+  {
+   "designator": "D6",
+   "supplierId": "C9900015665",
+   "value": "LED1",
+   "x": 990,
+   "y": 800
+  },
+  {
+   "designator": "D7",
+   "supplierId": "C9900015665",
+   "value": "LED2",
+   "x": 1110,
+   "y": 800
+  },
+  {
+   "designator": "D8",
+   "supplierId": "C9900015665",
+   "value": "LED3",
+   "x": 1230,
+   "y": 800
+  },
+  {
+   "designator": "SW1",
+   "supplierId": "C2733615",
+   "value": "PWR",
+   "x": 870,
+   "y": 920
+  },
+  {
+   "designator": "SW2",
+   "supplierId": "C2733615",
+   "value": "USER",
+   "x": 990,
+   "y": 920
+  },
+  {
+   "designator": "R1",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 870,
+   "y": 1000
+  },
+  {
+   "designator": "R2",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 970,
+   "y": 1000
+  },
+  {
+   "designator": "R3",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1070,
+   "y": 1000
+  },
+  {
+   "designator": "R4",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1170,
+   "y": 1000
+  },
+  {
+   "designator": "R5",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1270,
+   "y": 1000
+  },
+  {
+   "designator": "R6",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1370,
+   "y": 1000
+  },
+  {
+   "designator": "R7",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 870,
+   "y": 1070
+  },
+  {
+   "designator": "R8",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 970,
+   "y": 1070
+  },
+  {
+   "designator": "R9",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1070,
+   "y": 1070
+  },
+  {
+   "designator": "R10",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1170,
+   "y": 1070
+  },
+  {
+   "designator": "R11",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1270,
+   "y": 1070
+  },
+  {
+   "designator": "R12",
+   "supplierId": "C9900015844",
+   "value": "10k",
+   "x": 1370,
+   "y": 1070
+  },
+  {
+   "designator": "C1",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 150,
+   "y": 1000
+  },
+  {
+   "designator": "C2",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 250,
+   "y": 1000
+  },
+  {
+   "designator": "C3",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 350,
+   "y": 1000
+  },
+  {
+   "designator": "C4",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 450,
+   "y": 1000
+  },
+  {
+   "designator": "C5",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 550,
+   "y": 1000
+  },
+  {
+   "designator": "C6",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 150,
+   "y": 1070
+  },
+  {
+   "designator": "C7",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 250,
+   "y": 1070
+  },
+  {
+   "designator": "C8",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 350,
+   "y": 1070
+  },
+  {
+   "designator": "C9",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 450,
+   "y": 1070
+  },
+  {
+   "designator": "C10",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 550,
+   "y": 1070
+  },
+  {
+   "designator": "C11",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 150,
+   "y": 1140
+  },
+  {
+   "designator": "C12",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 250,
+   "y": 1140
+  },
+  {
+   "designator": "C13",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 350,
+   "y": 1140
+  },
+  {
+   "designator": "C14",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 450,
+   "y": 1140
+  },
+  {
+   "designator": "C15",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 550,
+   "y": 1140
+  },
+  {
+   "designator": "C16",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 150,
+   "y": 1210
+  },
+  {
+   "designator": "C17",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 250,
+   "y": 1210
+  },
+  {
+   "designator": "C18",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 350,
+   "y": 1210
+  },
+  {
+   "designator": "C19",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 450,
+   "y": 1210
+  },
+  {
+   "designator": "C20",
+   "supplierId": "C9900021180",
+   "value": "100nF",
+   "x": 550,
+   "y": 1210
+  },
+  {
+   "designator": "TP1",
+   "supplierId": "C2906765",
+   "value": "TP1",
+   "x": 870,
+   "y": 1200
+  },
+  {
+   "designator": "TP2",
+   "supplierId": "C2906765",
+   "value": "TP2",
+   "x": 950,
+   "y": 1200
+  },
+  {
+   "designator": "TP3",
+   "supplierId": "C2906765",
+   "value": "TP3",
+   "x": 1030,
+   "y": 1200
+  },
+  {
+   "designator": "TP4",
+   "supplierId": "C2906765",
+   "value": "TP4",
+   "x": 1110,
+   "y": 1200
+  },
+  {
+   "designator": "TP5",
+   "supplierId": "C2906765",
+   "value": "TP5",
+   "x": 1190,
+   "y": 1200
+  },
+  {
+   "designator": "TP6",
+   "supplierId": "C2906765",
+   "value": "TP6",
+   "x": 1270,
+   "y": 1200
+  }
+ ],
+ "nets": {
+  "5V": [
+   "U1.77",
+   "U1.79",
+   "U1.81",
+   "U1.83",
+   "U1.85",
+   "U1.87",
+   "J11.A4",
+   "J11.A9",
+   "J11.B4",
+   "J11.B9",
+   "U10.VBUS",
+   "F1.1",
+   "Q1.1",
+   "U11.3",
+   "J8.1",
+   "C9.1",
+   "C10.1",
+   "C11.1",
+   "C12.1"
+  ],
+  "3V3": [
+   "U1.84",
+   "U1.86",
+   "L1.2",
+   "U12.3",
+   "U15.3",
+   "U4.DVDD33",
+   "U4.U2VDD33",
+   "U5.VDD",
+   "U9.VCC",
+   "R1.2",
+   "R2.2",
+   "R3.2",
+   "R5.1",
+   "R6.1",
+   "R7.1",
+   "R8.1",
+   "R9.1",
+   "C1.1",
+   "C2.1",
+   "C3.1",
+   "C4.1",
+   "C5.1",
+   "C6.1",
+   "C7.1",
+   "C8.1"
+  ],
+  "1V8": [
+   "U1.88",
+   "U1.90",
+   "U12.2",
+   "C17.1",
+   "C18.1",
+   "C19.1",
+   "C20.1"
+  ],
+  "0V9": [
+   "L2.2",
+   "U4.DVDD09",
+   "U4.AVDD09",
+   "U4.U3VDD09",
+   "U4.U2VDD09",
+   "U4.DVDD09_UPS",
+   "R11.1",
+   "C13.1",
+   "C14.1",
+   "C15.1",
+   "C16.1"
+  ],
+  "M2_3V3": [
+   "Q3.2",
+   "J3.2",
+   "J3.4",
+   "J3.12",
+   "J3.14",
+   "J3.16",
+   "J3.18",
+   "J3.70",
+   "J3.72",
+   "J3.74"
+  ],
+  "GND": [
+   "U1.2",
+   "U1.7",
+   "U1.8",
+   "U1.13",
+   "U1.14",
+   "U1.22",
+   "U1.23",
+   "U1.32",
+   "U1.33",
+   "U1.42",
+   "U1.43",
+   "U1.52",
+   "U1.53",
+   "U1.59",
+   "U1.60",
+   "U1.65",
+   "U1.66",
+   "U1.71",
+   "U1.74",
+   "U1.98",
+   "J1.7",
+   "J1.8",
+   "J1.13",
+   "J1.14",
+   "J1.19",
+   "J1.20",
+   "J1.25",
+   "J1.26",
+   "J1.31",
+   "J1.32",
+   "J1.37",
+   "J1.38",
+   "J1.44",
+   "J1.50",
+   "J1.55",
+   "J1.56",
+   "J1.61",
+   "J1.62",
+   "J1.67",
+   "J1.68",
+   "J1.73",
+   "J1.74",
+   "J1.79",
+   "J1.80",
+   "J1.85",
+   "J1.86",
+   "J1.91",
+   "J1.92",
+   "J1.97",
+   "J1.98",
+   "J3.1",
+   "J3.3",
+   "J3.9",
+   "J3.15",
+   "J3.21",
+   "J3.27",
+   "J3.33",
+   "J3.39",
+   "J3.45",
+   "J3.51",
+   "J3.57",
+   "J3.71",
+   "J3.73",
+   "J3.75",
+   "J4.8",
+   "J4.SH1",
+   "J4.SH2",
+   "J5.9",
+   "J5.10",
+   "J8.4",
+   "J8.7",
+   "J8.10",
+   "J10.4",
+   "J10.5",
+   "J11.A1",
+   "J11.A12",
+   "J11.B1",
+   "J11.B12",
+   "J16.2",
+   "J17.2",
+   "J18.1",
+   "U4.GND",
+   "U5.VSS",
+   "U6.GND",
+   "U7.GND",
+   "U9.VSS",
+   "U10.GND",
+   "U11.4",
+   "U12.1",
+   "U15.4",
+   "D1.2",
+   "D2.2",
+   "D3.2",
+   "D4.2",
+   "F1.2",
+   "Q1.3",
+   "Q2.3",
+   "Q3.3",
+   "Q4.3",
+   "R10.2",
+   "R12.2",
+   "R4.2",
+   "C1.2",
+   "C2.2",
+   "C3.2",
+   "C4.2",
+   "C5.2",
+   "C6.2",
+   "C7.2",
+   "C8.2",
+   "C9.2",
+   "C10.2",
+   "C11.2",
+   "C12.2",
+   "C13.2",
+   "C14.2",
+   "C15.2",
+   "C16.2",
+   "C17.2",
+   "C18.2",
+   "C19.2",
+   "C20.2"
+  ],
+  "PCIE_TX_P": [
+   "J1.22",
+   "J3.49"
+  ],
+  "PCIE_TX_N": [
+   "J1.24",
+   "J3.47"
+  ],
+  "PCIE_RX_P": [
+   "J1.16",
+   "J3.43"
+  ],
+  "PCIE_RX_N": [
+   "J1.18",
+   "J3.41"
+  ],
+  "PCIE_CLK_P": [
+   "J1.10",
+   "J3.55"
+  ],
+  "PCIE_CLK_N": [
+   "J1.12",
+   "J3.53"
+  ],
+  "PCIE_RST": [
+   "J1.9",
+   "J3.50"
+  ],
+  "PCIE_CLKREQ": [
+   "J1.2",
+   "J3.52"
+  ],
+  "PCIE_PWR_EN": [
+   "J1.6",
+   "Q3.1"
+  ],
+  "USB3_0_TX_P": [
+   "J1.42",
+   "J8.9"
+  ],
+  "USB3_0_TX_N": [
+   "J1.40",
+   "J8.8"
+  ],
+  "USB3_0_RX_P": [
+   "J1.30",
+   "J8.6"
+  ],
+  "USB3_0_RX_N": [
+   "J1.28",
+   "J8.5"
+  ],
+  "USB3_0_DP": [
+   "J1.34",
+   "J8.3"
+  ],
+  "USB3_0_DM": [
+   "J1.36",
+   "J8.2"
+  ],
+  "USB3_1_TX_P": [
+   "J1.71",
+   "U4.U3SSRXP"
+  ],
+  "USB3_1_TX_N": [
+   "J1.69",
+   "U4.U3SSRXN"
+  ],
+  "USB3_1_RX_P": [
+   "J1.59",
+   "U4.U3SSTXP"
+  ],
+  "USB3_1_RX_N": [
+   "J1.57",
+   "U4.U3SSTXN"
+  ],
+  "USB2_DP": [
+   "J1.5",
+   "J10.3",
+   "J11.A6"
+  ],
+  "USB2_DM": [
+   "J1.3",
+   "J10.2",
+   "J11.A7"
+  ],
+  "MDI1G_TX_P": [
+   "U1.Ethernet_Pair0_P",
+   "J4.1"
+  ],
+  "MDI1G_TX_N": [
+   "U1.Ethernet_Pair0_N",
+   "J4.2"
+  ],
+  "MDI1G_RX_P": [
+   "U1.Ethernet_Pair1_P",
+   "J4.3"
+  ],
+  "MDI1G_RX_N": [
+   "U1.Ethernet_Pair1_N",
+   "J4.6"
+  ],
+  "MDI2G_TX_P": [
+   "U4.MDIP0",
+   "J5.1"
+  ],
+  "MDI2G_TX_N": [
+   "U4.MDIN0",
+   "J5.2"
+  ],
+  "MDI2G_RX_P": [
+   "U4.MDIP1",
+   "J5.3"
+  ],
+  "MDI2G_RX_N": [
+   "U4.MDIN1",
+   "J5.6"
+  ],
+  "MDI2G_BI0_P": [
+   "U4.MDIP2",
+   "J5.4"
+  ],
+  "MDI2G_BI0_N": [
+   "U4.MDIN2",
+   "J5.5"
+  ],
+  "MDI2G_BI1_P": [
+   "U4.MDIP3",
+   "J5.7"
+  ],
+  "MDI2G_BI1_N": [
+   "U4.MDIN3",
+   "J5.8"
+  ],
+  "SPI_CAN_CS": [
+   "U1.GPIO8",
+   "U5.nCS"
+  ],
+  "SPI_CAN_CLK": [
+   "U1.GPIO11",
+   "U5.SCK"
+  ],
+  "SPI_CAN_MOSI": [
+   "U1.GPIO10",
+   "U5.SDI"
+  ],
+  "SPI_CAN_MISO": [
+   "U1.GPIO9",
+   "U5.SDO"
+  ],
+  "CAN_TX": [
+   "U5.TXCAN",
+   "U6.TXD"
+  ],
+  "CAN_RX": [
+   "U5.RXCAN",
+   "U6.RXD"
+  ],
+  "RS485_A": [
+   "U7.A",
+   "J17.1"
+  ],
+  "RS485_B": [
+   "U7.B",
+   "J17.2"
+  ],
+  "RS485_DE": [
+   "U1.GPIO14",
+   "U7.DE"
+  ],
+  "I2C_ID_SC": [
+   "U1.ID_SC",
+   "U9.SCL"
+  ],
+  "I2C_ID_SD": [
+   "U1.ID_SD",
+   "U9.SDA"
+  ],
+  "FAN_PWM": [
+   "U1.Fan_PWM",
+   "J18.4"
+  ],
+  "FAN_TACH": [
+   "U1.Fan_Tacho",
+   "J18.3"
+  ],
+  "PWR_BUT": [
+   "U1.PWR_Button",
+   "SW1.1"
+  ],
+  "USER_KEY": [
+   "U1.GPIO21",
+   "SW2.1"
+  ],
+  "PMIC_EN": [
+   "U1.PMIC_Enable",
+   "Q2.1"
+  ],
+  "EEPROM_WP": [
+   "U1.EEPROM_nWP",
+   "U9.WP"
+  ],
+  "WL_DISABLE": [
+   "U1.WL_nDisable",
+   "R1.1"
+  ],
+  "BT_DISABLE": [
+   "U1.BT_nDisable",
+   "R2.1"
+  ],
+  "RPI_BOOT": [
+   "U1.nRPIBOOT",
+   "R3.1"
+  ],
+  "CC1": [
+   "U1.CC1",
+   "J11.A5",
+   "U10.CC1"
+  ],
+  "CC2": [
+   "U1.CC2",
+   "J11.B5",
+   "U10.CC2"
+  ],
+  "D5_K": [
+   "R5.2",
+   "D5.1"
+  ],
+  "D5_CTL": [
+   "D5.2",
+   "U1.LED_nPWR"
+  ],
+  "D6_K": [
+   "R6.2",
+   "D6.1"
+  ],
+  "D6_CTL": [
+   "D6.2",
+   "U1.LED_nACT"
+  ],
+  "D7_K": [
+   "R7.2",
+   "D7.1"
+  ],
+  "D7_CTL": [
+   "D7.2",
+   "U1.GPIO20"
+  ],
+  "D8_K": [
+   "R8.2",
+   "D8.1"
+  ],
+  "D8_CTL": [
+   "D8.2",
+   "U4.LED0/EEDI/SPISI"
+  ],
+  "3V3_FB": [
+   "U11.8",
+   "R9.2",
+   "R10.1"
+  ],
+  "0V9_FB": [
+   "U15.8",
+   "R11.2",
+   "R12.1"
+  ],
+  "RTL_XTAL1": [
+   "U4.CKXTAL1",
+   "Y2.1"
+  ],
+  "RTL_XTAL2": [
+   "U4.CKXTAL2",
+   "Y2.3"
+  ],
+  "RTL_RSET": [
+   "U4.RSET",
+   "R4.1"
+  ],
+  "TP_5V": [
+   "TP1.1"
+  ],
+  "TP_3V3": [
+   "TP2.1"
+  ],
+  "TP_1V8": [
+   "TP3.1"
+  ],
+  "TP_0V9": [
+   "TP4.1"
+  ],
+  "TP_M2_3V3": [
+   "TP5.1"
+  ],
+  "TP_GND": [
+   "TP6.1"
+  ],
+  "SW3V3": [
+   "U11.5",
+   "L1.1"
+  ],
+  "SW0V9": [
+   "U15.5",
+   "L2.1"
+  ]
+ },
+ "differentialPairs": [
+  {
+   "name": "PCIE_TX",
+   "p": "PCIE_TX_P",
+   "n": "PCIE_TX_N",
+   "impedance": 90,
+   "protocol": "pcie"
+  },
+  {
+   "name": "PCIE_RX",
+   "p": "PCIE_RX_P",
+   "n": "PCIE_RX_N",
+   "impedance": 90,
+   "protocol": "pcie"
+  },
+  {
+   "name": "USB3_0_TX",
+   "p": "USB3_0_TX_P",
+   "n": "USB3_0_TX_N",
+   "impedance": 90,
+   "protocol": "usb3"
+  },
+  {
+   "name": "USB3_0_RX",
+   "p": "USB3_0_RX_P",
+   "n": "USB3_0_RX_N",
+   "impedance": 90,
+   "protocol": "usb3"
+  },
+  {
+   "name": "USB3_1_TX",
+   "p": "USB3_1_TX_P",
+   "n": "USB3_1_TX_N",
+   "impedance": 90,
+   "protocol": "usb3"
+  },
+  {
+   "name": "USB3_1_RX",
+   "p": "USB3_1_RX_P",
+   "n": "USB3_1_RX_N",
+   "impedance": 90,
+   "protocol": "usb3"
+  },
+  {
+   "name": "MDI1G_TX",
+   "p": "MDI1G_TX_P",
+   "n": "MDI1G_TX_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  },
+  {
+   "name": "MDI1G_RX",
+   "p": "MDI1G_RX_P",
+   "n": "MDI1G_RX_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  },
+  {
+   "name": "MDI2G_TX",
+   "p": "MDI2G_TX_P",
+   "n": "MDI2G_TX_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  },
+  {
+   "name": "MDI2G_RX",
+   "p": "MDI2G_RX_P",
+   "n": "MDI2G_RX_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  },
+  {
+   "name": "MDI2G_BI0",
+   "p": "MDI2G_BI0_P",
+   "n": "MDI2G_BI0_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  },
+  {
+   "name": "MDI2G_BI1",
+   "p": "MDI2G_BI1_P",
+   "n": "MDI2G_BI1_N",
+   "impedance": 100,
+   "protocol": "ethernet"
+  }
+ ],
+ "powerSequence": {
+  "rails": [
+   "5V",
+   "3V3",
+   "1V8",
+   "0V9"
+  ],
+  "expectedOrder": [
+   "5V",
+   "3V3",
+   "1V8",
+   "0V9"
+  ],
+  "order": [
+   {
+    "rail": "5V",
+    "after": null
+   },
+   {
+    "rail": "3V3",
+    "after": "5V"
+   },
+   {
+    "rail": "1V8",
+    "after": "3V3"
+   },
+   {
+    "rail": "0V9",
+    "after": "3V3"
+   }
+  ]
+ },
+ "faults": [
+  {
+   "id": "F1",
+   "type": "diff_polarity",
+   "target": "USB3_0_TX"
+  },
+  {
+   "id": "F2",
+   "type": "diff_polarity",
+   "target": "PCIE_RX"
+  },
+  {
+   "id": "F3",
+   "type": "divider",
+   "target": "3V3"
+  },
+  {
+   "id": "F4",
+   "type": "power_sequence",
+   "target": "1V8"
+  }
+ ],
+ "pcbPlacements": {
+  "U1": [
+   2500,
+   1600,
+   0
+  ],
+  "J1": [
+   2000,
+   1500,
+   0
+  ],
+  "U4": [
+   3300,
+   1000,
+   0
+  ],
+  "J4": [
+   4400,
+   500,
+   0
+  ],
+  "J5": [
+   4400,
+   1300,
+   0
+  ],
+  "J8": [
+   3800,
+   2600,
+   0
+  ],
+  "J10": [
+   4300,
+   2600,
+   0
+  ],
+  "J11": [
+   600,
+   700,
+   0
+  ],
+  "U10": [
+   1200,
+   700,
+   0
+  ],
+  "U11": [
+   1200,
+   1400,
+   0
+  ],
+  "U12": [
+   1200,
+   1900,
+   0
+  ],
+  "J3": [
+   3300,
+   2600,
+   0
+  ],
+  "J16": [
+   2000,
+   2800,
+   0
+  ],
+  "J17": [
+   2400,
+   2800,
+   0
+  ]
+ }
+}
