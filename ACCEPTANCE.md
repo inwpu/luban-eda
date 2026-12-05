@@ -35,9 +35,9 @@
 | 10 | 多模型 | ≥3 家厂商模型完成至少 1 个案例 | `docs/MODELS.md` | 🟡 接口就绪，DeepSeek 已实测；其余需外部 Key |
 | 11 | 证据闭环 | 每条结论有命令/JSON/哈希 | `docs/evidence.json`（118 文件 SHA-256）+ 运行产物表 | ✅ |
 | 12 | 可复现 | 同输入同镜像重复运行结果一致 | `docs/rerun-diff.json`：4 个产物内容一致 | ✅ |
-| 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹 | 工作区与历史扫描干净 | ✅ |
+| 13 | 开源合规 | 仓库/文档/commit 无本地推演工具痕迹；CI hygiene | 扫描干净 + `.github/workflows/ci.yml` | ✅ |
 | 14 | 文档完整 | 中文 README、安装/运行/预期结果、视频 | README + `docs/DEMO.md` | 🟡 视频待录 |
-| 15 | 赛事合规 | 新立项、真实连续 commit、话题标签 | 持续 commit（见 STATUS 关键提交表） | 🟡 视频待录 |
+| 15 | 赛事合规 | 新立项、真实连续 commit、话题标签 | 持续 commit + GitHub topics（ai-agent/eda/jlcpcb/hardware-design/deepseek/mcp） | 🟡 视频待录 |
 | 16 | 从零建板 | 空工程 → 39 器件 / 43 网络 / PCB 布局布线 | `fixtures/case-router` + `designs/luban-router.json` | ✅ |
 | 16.1 | 路由板完整性 | MT7688 五口 PHY、USB、UART/I2C、12V→5V→3.3V 电源 | 网表 + `eco_verify` 等价检查 | ✅ |
 | 16.2 | 3D 模拟 | 嘉立创 3D 预览 + STEP/OBJ 导出 | `docs/demo-router-3d.png`、`pcb/board.step.gz`、`pcb/board.obj` | ✅ |
